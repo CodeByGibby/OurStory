@@ -235,7 +235,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -408,7 +408,8 @@ function body0(p,t){
   {let pan=0;if(PMN){try{const m=CX0.getTransform();pan=Math.max(-1,Math.min(1,((m.a*p.x+m.e)/CX0.canvas.width)*2-1))}catch(e){}p._pan=pan;p._pt=T}const st=p.moving&&!p.sit&&!p.dance?Math.floor(t*(p===abi?6.4:6)+(p===abi?.5:p===hunter?0:(p.x*.13)%1))%2:0;if(st&&!p._st&&AMBS[loc]!=='church'&&AMBS[loc]!=='car')footstep(p,pan);p._st=st}
   if(p.moving){if(!p._mv){p._mv=1;p._m0=T}}else if(p._mv){p._mv=0;if(T-p._m0>.4&&!p.sit&&DUSTY[AMBS[loc]])p._du={t:T,x,y}}
   if(p._du){const k=(T-p._du.t)/.32;if(k>=1)p._du=null;else{cx.globalAlpha=(1-k)*.35;const dx=Math.round(3+k*2),dy=Math.round(k*1.5);rN(p._du.x-dx,p._du.y-1-dy,1,1,'#efe6d6');rN(p._du.x+dx,p._du.y-1-dy,1,1,'#efe6d6');cx.globalAlpha=1}}}
- const wf=p.moving?Math.floor(t*10+(p.ph||0))%4:-1,s=wf>=0?wf>>1:0,up=p.dir==='u',hL=wf<0?4:[4,4,3,4][wf],hR=wf<0?3:[3,4,4,4][wf],aw=wf<0||p.dance?0:[-1,0,1,0][wf];
+ const wf=p.moving?Math.floor(t*10+(p.ph||0))%4:-1,_bob=wf>=0&&(wf&1)&&(p.dir==='l'||p.dir==='r')&&!p.sit&&!p.dance&&!p.kneel?1:0,s=wf>=0?wf>>1:0,up=p.dir==='u',hL=wf<0?4:[4,4,3,4][wf],hR=wf<0?3:[3,4,4,4][wf],aw=wf<0||p.dance?0:[-1,0,1,0][wf];
+ if(_bob)y-=1;
  const SE=p.dir==='l'?-1:p.dir==='r'?1:0;
  if(p.hl){if(SE)rN(SE>0?x-4:x-2,y-16,7,p.hl==2?9:5,p.hair);else r(x-4,y-16,8,p.hl==2?9:5,p.hair)}
  if(p.kneel){const f=p.dir==='l'?-1:1;if(f<0){r(x-4,y-5,4,2,p.pants);r(x-4,y-3,2,3,p.pants);r(x-5,y-1,3,1,p.shoe);r(x+1,y-4,2,3,p.pants);r(x+2,y-1,3,1,p.pants);r(x+5,y-1,1,1,p.shoe)}else{r(x,y-5,4,2,p.pants);r(x+2,y-3,2,3,p.pants);r(x+2,y-1,3,1,p.shoe);r(x-3,y-4,2,3,p.pants);r(x-5,y-1,3,1,p.pants);r(x-6,y-1,1,1,p.shoe)}}
@@ -10600,14 +10601,21 @@ function wHat(p,x,y,up){const c=p.hatC,d=sh(c,.72),l=sh(c,1.3),e=p.dir==='l'?-1:
  else if(h==='sun'){rN(x-2,y-19,5,1,l);rN(x-3,y-18,7,1,c);rN(x-3,y-17,7,1,p.hatP||'#1e1a22');rN(x-6,y-16,13,1,d)}
  else if(h==='band'){rN(x-3,y-16,7,1,c);rN(x+2,y-17,2,1,l)}}
 function armC(p){return p.slv&&p.top===p.wtC?p.slv:p.top}
-function wLegs(p,x,y,sd,hL,hR){const SW=p.wst&&p.shoe===p.wsC?p.wst:0,PJ=p.wps&&p.pants===p.wpC?p.wps:0;
- [[x-2+sd,hL,-1],[x+1-sd,hR,1]].forEach(([lx,h,o])=>{const fy=y-5+h;rN(lx,y-4,2,h,p.pants);
+function wLegs(p,x,y,sd,hL,hR){const SW=p.wst&&p.shoe===p.wsC?p.wst:0,PJ=p.wps&&p.pants===p.wpC?p.wps:0,SE=p.dir==='l'?-1:p.dir==='r'?1:0;
+ /* walking sideways (three-quarter view): a real stride. Wide step (near leg back, far leg forward), pass with the far foot
+    lifted, narrow step (near leg forward, far leg back), pass with the near foot lifted. The far leg is drawn first and shaded */
+ let L=[[x-2+sd,hL,-1],[x+1-sd,hR,1]],far=-1;
+ if(SE&&p.moving&&!p.sit){const wf=Math.floor((p._wt||0)*10+(p.ph||0))%4,M=(xx)=>SE>0?xx:2*x-xx-1,
+   nr=[x-3,x-2,x-1,x-2][wf],fr=[x+2,x+1,x,x+1][wf],nh=wf===3?3:4,fh=wf===1?3:4;
+  L=SE>0?[[M(fr),fh,1],[M(nr),nh,-1]]:[[M(fr),fh,-1],[M(nr),nh,1]];far=0}
+ L.forEach(([lx,h,o],li)=>{const fy=y-5+h;rN(lx,y-4,2,h,p.pants);
   if(PJ==='jog')rN(lx,fy-1,2,1,sh(p.pants,.76));else if(PJ==='jean')rN(lx,fy-1,2,1,sh(p.pants,1.45));
   else if(PJ==='shB'||PJ==='shC'){if(fy>y-2)rN(lx,y-2,2,fy-y+2,p.skin);rN(o<0?lx:lx+1,y-4,1,PJ==='shB'?2:1,PJ==='shB'?'#f4f4f8':sh(p.pants,.75));if(PJ==='shC')rN(o<0?lx:lx+1,y-3,1,1,sh(p.pants,.75))}
   else if(PJ==='pj')for(let yy=y-4;yy<fy;yy++)rN(lx+((yy+(o<0?0:1))&1),yy,1,1,sh(p.pants,1.6));
   if(SW==='boot'){rN(lx,y-3,2,fy-y+3,p.shoe);rN(lx,y-3,2,1,sh(p.shoe,1.9))}else if(SW==='hi'||SW==='hike')rN(lx,fy-1,2,1,p.shoe);else if(SW==='sock')rN(lx,fy-1,2,1,'#f4f4f8');
   if(SW==='clog'||SW==='clogC'){rN(o<0?lx-1:lx,fy,3,1,p.shoe);rN(o<0?lx:lx+1,fy,1,1,SW==='clog'?sh(p.shoe,1.3):'#5a3214')}
-  else{rN(lx,fy,2,1,p.shoe);if(SW==='hi')rN(o<0?lx+1:lx,fy,1,1,'#f4f4f8');if(SW==='hike')rN(o<0?lx+1:lx,fy-1,1,1,'#d8b878')}})}
+  else{rN(lx,fy,2,1,p.shoe);if(SW==='hi')rN(o<0?lx+1:lx,fy,1,1,'#f4f4f8');if(SW==='hike')rN(o<0?lx+1:lx,fy-1,1,1,'#d8b878')}
+  if(li===far&&!MONO)rN(lx-(SW==='clog'||SW==='clogC'?1:0),y-4,SW==='clog'||SW==='clogC'?4:2,h,'rgba(20,10,30,.2)')})}
 function wardApply(k){Object.assign(k==='abi'?abi:hunter,wardFields(k))}
 function wardGot(...ids){const nw=[];ids.forEach(id=>{if(!WS.un.includes(id)){WS.un.push(id);const it=['abi','hunter'].flatMap(k=>WSLOT.flatMap(([s])=>WARD[k][s])).find(i=>i.id===id);if(it)nw.push(it.n)}});
  if(!nw.length)return;wardSave();const e=$('wtoast');e.innerHTML='New outfit unlocked!<br><b>'+nw.join(', ')+'</b><br>Change clothes from the pause menu.';
