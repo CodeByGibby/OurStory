@@ -235,7 +235,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.1</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.2</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -10687,10 +10687,16 @@ function wardRoomBg(k){if(WRC[k])return WRC[k];const c=document.createElement('c
 /* where the mirror glass is, for the reflection */
 function wardGlass(k){return k==='abi'?{x0:31,x1:49,y0:7,y1:34,arch:1}:{x0:32,x1:49,y0:8,y1:34}}
 function wardFinish(){const e=$('ward');e.style.display='none';e.classList.remove('wcl','wnoc');const d=WO.done;WO=null;if(d)d()}
+/* behind the closed curtain: the next thing gets going (the chapter book, a fade to the next scene, or the paused scene resuming),
+   and the curtain only opens once it's ready, so nothing from before (the title menu, the pause menu) flashes up */
+function wardBehind(){const d=WO.done;WO.done=null;const ti=$('title');if(!ti.classList.contains('out')){ti.style.transition='none';ti.classList.add('out');requestAnimationFrame(()=>requestAnimationFrame(()=>{ti.style.transition=''}))}
+ if(WO.fromPause){try{closePause()}catch(e){}}WO.hadDone=!!d;if(d)d()}
 function wardFrame(){const cv=$('wroom');if(!cv||!WO)return;const g=cv.getContext('2d'),k=WO.k,a=wardNow(),e=$('ward'),X=WO.ex!=null?a-WO.ex:-1;g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);
- if(X>=1.8){wardFinish();return}
+ if(X>=1.25&&WO.dc==null){WO.dc=X;wardBehind()}
+ if(WO.dc!=null&&WO.os==null&&X>=WO.dc+.3&&(!WO.hadDone||fd!==1||fade>=.97||X>=WO.dc+2.5))WO.os=X;
+ if(WO.os!=null&&X>=WO.os+.8){wardFinish();return}
  // timeline: curtain shuts (0-.45), we're inside (.45), the curtain fades away (.6-.95), they walk in (.75-1.95), turn, controls (2.05)
- if(a>=.45&&e.classList.contains('wcl'))e.classList.remove('wcl');if(a>=2.05&&e.classList.contains('wnoc'))e.classList.remove('wnoc');
+ if(a>=.45&&e.classList.contains('wcl')&&X<0){e.classList.remove('wcl');if(WO.fromPause)$('pause').style.display='none'}if(a>=2.05&&e.classList.contains('wnoc'))e.classList.remove('wnoc');
  if(X<0)wardCurtain(a);else wardCurtainOut(X);
  g.drawImage(wardRoomBg(k),0,0);
  const base=k==='abi'?abi:hunter,F=wardFields(k),W0=.75,W1=1.95,wk=Math.max(0,Math.min(1,(a-W0)/(W1-W0))),ease=wk<1?1-Math.pow(1-wk,2):1;
@@ -10716,7 +10722,8 @@ function wardFrame(){const cv=$('wroom');if(!cv||!WO)return;const g=cv.getContex
 /* leaving: the curtain fades in over the room, then the panels pull open onto the game */
 function wardCurtainOut(X){const c=$('wcur'),e=$('ward');if(!c)return;if(X<.95){c.style.display='none';return}c.style.display='block';
  if(X>=.95&&!WO.cs){WO.cs=1;sfx('curtain')}
- const op=Math.min(1,(X-.95)/.25),k=X<1.3?0:Math.min(1,(X-1.3)/.45),cv=Math.round(40*(1-k*k));c.style.opacity=op;if(X>=1.3)e.classList.add('wcl');wardCurtainDraw(cv)}
+ const op=Math.min(1,(X-.95)/.25),o=WO.os==null?0:Math.min(1,(X-WO.os)/.7),k=o<.5?4*o*o*o:1-Math.pow(-2*o+2,3)/2,cv=Math.round(40*(1-k));c.style.opacity=op;
+ if(WO.os!=null){e.classList.add('wcl');if(!WO.os2){WO.os2=1;sfx('curtain')}}wardCurtainDraw(cv)}
 /* the curtain: two heavy panels slide in from the sides, then fade as the room appears */
 function wardCurtain(a){const c=$('wcur');if(!c)return;if(a>1){c.style.display='none';return}c.style.display='block';const g=c.getContext('2d'),A=WO.k==='abi';g.clearRect(0,0,80,160);
  const k=Math.min(1,a/.45),e=1-Math.pow(1-k,3),cover=Math.round(40*e),fade=a<.6?1:Math.max(0,1-(a-.6)/.35);c.style.opacity=fade;wardCurtainDraw(cover)}
@@ -10728,7 +10735,7 @@ function wardCurtainDraw(cover){const c=$('wcur'),g=c.getContext('2d'),A=WO.k===
  g.fillStyle=rod;g.fillRect(0,3,80,2);for(let x=2;x<80;x+=6){g.fillStyle=A?'#f4d878':'#3a3a44';g.fillRect(x,2,2,4)}}
 function ch1Begin(){wardOpen({only:'abi',title:'DRESS ABIGAIL',sub:'Girls’ night out. What’s she wearing?',btn:'Start',done:()=>chBook('1','The Roost','',startPan)})}
 wardApply('abi');wardApply('hunter');
-$('pOut').onclick=()=>wardOpen({k:(typeof hx!=='undefined'&&hx&&hx.p)?(hx.p===abi?'abi':'hunter'):PLAYAS});
+$('pOut').onclick=()=>wardOpen({fromPause:1,k:(typeof hx!=='undefined'&&hx&&hx.p)?(hx.p===abi?'abi':'hunter'):PLAYAS});
 $('pRes').onclick=()=>{sfx('select');closePause()};$('pMenu').onclick=()=>{sfx('select');const l=$('ld');l.classList.remove('off');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>location.reload(),60)))};
 $('vm').oninput=e=>{VOL.m=e.target.value/100;applyVol()};$('vs').oninput=e=>{VOL.s=e.target.value/100;applyVol();sfx('coin')};$('va').oninput=e=>{VOL.a=e.target.value/100;applyVol()};
 addEventListener('pointerdown',()=>{auInit();AU.tap=performance.now()},{capture:true});addEventListener('touchstart',()=>auInit(),{capture:true,passive:true});
