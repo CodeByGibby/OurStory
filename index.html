@@ -238,7 +238,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.24.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.24.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -1185,7 +1185,7 @@ function ltRoof(t){const c=['#ff5f9e','#7ee8fa','#ffd86b','#b78cff'][Math.floor(
  cx.restore()}
 /* ---------- dialogue ---------- */
 function say(lines,done){dlg={l:lines,i:0,done};showLine()}
-function showLine(){const L=dlg.l[dlg.i];faceFor(L);const n0=AU.n;if(L.anim)L.anim();dlg.k=0;dlg.ch=false;dlg.rk=-1;try{lineFoley(L,dlg.i===0,n0)}catch(e){}$('dlg').style.display='block';$('dlg').style.opacity=L.a||1;const nm=$('nm');nm.textContent=L.n||'';nm.style.display=L.n?'block':'none';nm.style.color=NC[L.n]||'#6b3f2a';$('ch').innerHTML='';$('nx').style.display='none';$('tx').textContent='';dlg.pz=0;dlg.cls=dlgCls(L);{const e=$('dlg');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
+function showLine(){const L=dlg.l[dlg.i];faceFor(L);if(L.swap&&dlg._sw!==dlg.i){dlg._sw=dlg.i;playSwap(L.swap==='abi'?abi:hunter)}const n0=AU.n;if(L.anim)L.anim();dlg.k=0;dlg.ch=false;dlg.rk=-1;try{lineFoley(L,dlg.i===0,n0)}catch(e){}$('dlg').style.display='block';$('dlg').style.opacity=L.a||1;const nm=$('nm');nm.textContent=L.n||'';nm.style.display=L.n?'block':'none';nm.style.color=NC[L.n]||'#6b3f2a';$('ch').innerHTML='';$('nx').style.display='none';$('tx').textContent='';dlg.pz=0;dlg.cls=dlgCls(L);{const e=$('dlg');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 /* which letters act: SHOUTED words shake, sung lines sway, (asides in brackets) go small and quiet */
 function dlgCls(L){const t=L.t||'',c=new Array(t.length).fill('');if(/♪/.test(t)){for(let i=0;i<t.length;i++)if(t[i]!=='('&&t[i]!==')')c[i]='wv'}
  if(L.n)for(const m of t.matchAll(/[A-Z][A-Z’']{2,}(?:[!?]+)?/g)){if(/^(HOW|TO|PLAY|DJ|OK|TV)$/.test(m[0]))continue;for(let i=m.index;i<m.index+m[0].length;i++)c[i]='sh'}
@@ -2276,7 +2276,7 @@ let ti=0,tj=0;
 function startTexts(){mode='texts';ti=0;tj=0;const e=$('phone');e.className='px';e.style.display='flex';e.onclick=nextText;drawTexts()}
 function drawTexts(){const [who,msgs]=TX[ti];$('phone').innerHTML='';PHN={kind:'txt',who,msgs,tj,t0:T};if(tj)sfx(msgs[tj-1][0]?'pop':'blip')}
 function nextText(){const msgs=TX[ti][1];if(tj<msgs.length){tj++;drawTexts()}else if(ti<TX.length-1){ti++;tj=1;drawTexts()}else{$('phone').style.display='none';mode='aptIn';fadeTo(()=>{showRes=0;setLoc('apt');card("Morgan's apartment.");knock=0;kt=0},2.2);after(3,()=>{mode='knock';setHud("Tap the door to knock!")})}}
-function knockTap(){if(kt>0)return;sfx('knock');knock++;kt=.4;if(knock>=3){mode='aptTalk';setHud('');after(.6,()=>say([{n:'Morgan',t:"(cough) It's open. Welcome to the sick ward."},{n:'Abigail',t:'Hiii... sorry for giving you Covid.'},{n:'Hunter',t:'Honestly? Worth it.'}],()=>{fadeTo(()=>{setLoc('newsbg');card('Now playing as<br><br><span style="color:#ff9ccb;font-size:1.4em">ABIGAIL</span>')},2.6);after(3.2,()=>qStart())}))}}
+function knockTap(){if(kt>0)return;sfx('knock');knock++;kt=.4;if(knock>=3){mode='aptTalk';setHud('');after(.6,()=>say([{n:'Morgan',t:"(cough) It's open. Welcome to the sick ward."},{n:'Abigail',t:'Hiii... sorry for giving you Covid.'},{n:'Hunter',t:'Honestly? Worth it.'}],()=>{fadeTo(()=>qStart(),2.6)}))}}
 
 /* ---- quarantine (Abigail) ---- */
 function calShow(d,next){tv=null;qprops.lap=null;setLoc('cal');calD=d;calT0=T;mode='cal';$('card').style.opacity=0;fd=-1;after(3.2,()=>fadeTo(next))}
@@ -6800,7 +6800,7 @@ function c5Hunt(){setLoc('hunt');mode='c5';c5.hu={n:0,got:0,missed:0,cur:null,ms
   {n:'',t:'HOW TO PLAY: listings pop up fast. Tap APPLY on a place UNDER $1000 a month WITH a bedroom (no studios!) before someone else grabs it. Tap PASS on the rest. Be FAST.'}],()=>{mode='hunt';setHud('Find a place under $1000!');huNext()}))}
 function huWin(){say([{n:'',t:'Application APPROVED! (After '+c5.hu.missed+' places got snatched away first.)'},{n:'Abigail',t:'We have an apartment. WE HAVE AN APARTMENT!'},{n:'Hunter',t:'Our own place. Just us.'}],()=>fadeTo(c5Move,1.2))}
 function c5Desk(){$('card').style.opacity=0;setLoc('office');fade=1;fd=-1;mode='c5';c5.of={boss:1,bw:{x0:94,x1:68,t0:T+.6,d:1.6}};c5.dk={i:0,score:0,live:0};
- after(2.4,()=>say([{n:'',t:'Now playing as Hunter. First day at PU.'},{n:'Supervisor',t:'Welcome to the helpdesk. Tickets come in, you fix them. Easy.'},{n:'',t:'HOW TO PLAY: read each ticket and pick the right fix before the timer runs out!',c:[{l:'Open the first ticket',f:()=>{c5.of.bw={x0:68,x1:94,t0:T,d:1.6};mode='desk';deskNext()}}]}]))}
+ after(2.4,()=>say([{n:'',t:'First day at PU.',swap:'hunter'},{n:'Supervisor',t:'Welcome to the helpdesk. Tickets come in, you fix them. Easy.'},{n:'',t:'HOW TO PLAY: read each ticket and pick the right fix before the timer runs out!',c:[{l:'Open the first ticket',f:()=>{c5.of.bw={x0:68,x1:94,t0:T,d:1.6};mode='desk';deskNext()}}]}]))}
 /* ================= CHAPTER 5: walking around ================= */
 const brit=mk('morgan',0,0,{n:'Brittany',skin:'#f1c9a0',hair:'#e8c840',hl:2,eye:'#3a7ab0',top:'#ff7eb6',pants:'#f4f4f8',shoe:'#eee',dir:'u'});
 const pro3=mk('morgan',0,0,{n:'Tennis Pro',skin:'#8d5a3a',hair:'#1a1a1a',hl:0,eye:'#2a1a12',top:'#f4f4f8',pants:'#2a4a8a',shoe:'#eee',dir:'u'});
@@ -7094,7 +7094,7 @@ function c6Hotel(){setLoc('hotel');mode='c6';c6.hp=[abi,hunter,morgan,jay];at(ab
  after(1,()=>say([{n:'',t:'Back at the hotel. Dinner is at 7:30.'},{n:'Morgan',t:'Okay, we’ll meet you two in the lobby at seven!'},
   {n:'J',t:'Look sharp, birthday boy.',anim:()=>{c6Walk([[morgan,[[76,112],[92,112]],50],[jay,[[92,118]],50]],()=>{c6.hp=[abi,hunter]})}},
   {n:'Abigail',t:'So... how fancy is this dinner?'},{n:'Hunter',t:'Fancy. Normal fancy. A regular amount of fancy. For a birthday.'},{n:'Abigail',t:'Mm-hmm.'},
-  {n:'',t:'Now playing as Abigail. Time to get ready!'},
+  {n:'',t:'Time to get ready!',swap:'abi'},
   {n:'',t:'HOW TO PLAY: a makeup brush sweeps back and forth across the mirror. Tap when it’s right over the glowing spot! Tap at the wrong time and you’ll smudge.',c:[{l:'Let’s get ready.',f:()=>fadeTo(mkStart)}]}]))}
 /* ================= CHAPTER 6: walking around ================= */
 Object.assign(HXF,{home6:{f:[4,98,76,140],bs:[[15,109,28,7],[64,119,13,8]]},jewel:{w:160,f:[4,112,156,140]},barcade:{w:160,f:[4,96,156,140],bs:[[0,94,23,46]]},kcdt:{f:[4,114,76,140],bs:[[6,121,6,4],[70,121,6,4],[14,106,52,10]]},lobby:{w:160,f:[4,100,156,140],bs:[[1,117,11,5],[115,117,11,5],[79,111,12,6],[122,117,18,7],[101,107,18,7]]}});
@@ -8406,7 +8406,7 @@ function c6Suit(){setLoc('hotel');mode='c6';wardGot('h_suit','h_suitp','h_brown'
   {n:'',t:'A how-to video: "Remove ANY Security Tag With Just Two Forks!" 2.1 million views.'},{n:'Hunter',t:'Forks. FORKS! I need two forks!'}],()=>{hunter.hold=null;fadeTo(c6Lobby)}))}
 function c6ForkIntro(){setLoc('hotel');mode='c6';c6.hp=[abi,hunter];at(hunter,36,124,'r');at(abi,48,122,'l');hunter.hold='forks';
  after(.8,()=>say([{n:'Abigail',t:'Give me those. Your hands are shaking.',anim:()=>{hunter.hold=null}},{n:'Hunter',t:'They are NOT shaking. ...Okay, they’re shaking.'},
-  {n:'',t:'Now playing as Abigail.'},{n:'',t:'HOW TO PLAY: HOLD the screen to pry the two halves of the tag apart. Keep the pressure in the GREEN zone. Push too hard and you’ll rip the brand new jacket!',c:[{l:'Grab the forks',f:()=>fadeTo(fkStart)}]}]))}
+  {n:'',swap:'abi',t:'HOW TO PLAY: HOLD the screen to pry the two halves of the tag apart. Keep the pressure in the GREEN zone. Push too hard and you’ll rip the brand new jacket!',c:[{l:'Grab the forks',f:()=>fadeTo(fkStart)}]}]))}
 /* ---- fork minigame ---- */
 function fkStart(){setLoc('fork');c6.fk={t:0,p:0,zc:.55,prog:0,dmg:0,tears:0,inz:0,pop:0,fly:0};hold=0;mode='fork';setHud('Hold to pry the tag apart!')}
 function fkUpdate(dt){const F=c6.fk;if(!F)return;if(F.pop){F.fly+=dt;return}if(mode!=='fork'||dlg)return;F.t+=dt;
@@ -8425,8 +8425,8 @@ function c6Dinner(){setLoc('steak');mode='c6';c6.waiter=0;c6.pr=0;c6.meal=mlNew(
  after(1,()=>say([{n:'',t:'7:30 PM. Freddie G’s Steakhouse.'},{n:'J',t:'Okay, this place is NICE. How did you even get a table here?'},{n:'Hunter',t:'I booked it a long time ago. For... the birthday. Obviously.'},
   {n:'',t:'Hunter has been rehearsing the words in his head all day. There’s just one problem...'},
   {n:'Hunter',t:'(Okay. "Abigail, ever since that night on the roof..." and then... and then WHAT?!)'},{n:'Hunter',t:'(Something about forever? The future? Why is my memory like this. TODAY of all days!)'},
-  {n:'Abigail',t:'(He keeps mouthing words to himself. Oh my gosh. He’s practicing.)'},{n:'',t:'Now playing as Hunter.'},
-  {n:'',t:'HOW TO PLAY: Hunter is SO nervous. Sweating, checking his pocket, bouncing his leg, mumbling his speech... Tap each nervous tic before anyone notices! Keep the NERVES meter low.',c:[{l:'Act natural 😎',f:ngStart}]}]))}
+  {n:'Abigail',t:'(He keeps mouthing words to himself. Oh my gosh. He’s practicing.)'},
+  {n:'',swap:'hunter',t:'HOW TO PLAY: Hunter is SO nervous. Sweating, checking his pocket, bouncing his leg, mumbling his speech... Tap each nervous tic before anyone notices! Keep the NERVES meter low.',c:[{l:'Act natural 😎',f:ngStart}]}]))}
 
 /* ---- the full dinner: courses come out, get eaten and cleared; Hunter's missed tics send things flying ---- */
 function mlNew(){return {pl:[[28,95],[52,95],[22,97],[58,97]].map(([x,y])=>({x,y,on:1,ty:null,a:0})),gl:[[33,94],[47,94],[26,97],[54,97]].map(([x,y])=>({x,y,lv:0,tip:0})),bread:0,stain:[],fly:[],rt:[1,1.6,.6,2.4],rch:[0,0,0,0],rs:[0,0,0,0],pour:-1,wine:0}}
@@ -8511,7 +8511,7 @@ function c6Kneel(){hunter.sit=0;c6.pr=1;say([{n:'',t:'Hunter stands up from the 
   {n:'Hunter',t:'I can’t imagine my life without you.'},{n:'Hunter',t:'I tried. I tried to picture what my life would look like without you in it...'},
   {n:'Hunter',t:'...and I couldn’t. I can’t even comprehend it.'},{n:'Hunter',t:'There’s no future for me that doesn’t have you in it.'},
   {n:'Hunter',t:'Abigail... will you marry me?',anim:()=>{for(let i=0;i<3;i++)after(i*.3,()=>burst(21,104,'#ffd86b'))}}],c6Answer)})}))}
-function c6Answer(){say([{n:'',t:'Now playing as Abigail.'},{n:'Abigail',t:'Hunter...',c:[{l:'Say yes 💍',f:c6Yes}]}])}
+function c6Answer(){say([{n:'Abigail',swap:'abi',t:'Hunter...',c:[{l:'Say yes 💍',f:c6Yes}]}])}
 function c6Yes(){c6.yes=1;sfx('chime');say([{n:'Abigail',t:'Yes. Obviously. YES!'}],c6YesWalk)}
 /* she gets up from her chair, walks to him as he rises, and kisses him */
 function c6YesWalk(){mode='c6';abi.hold=null;abi.sit=0;abi.sitF=0;abi.dir='d';at(abi,13,113,'d');
@@ -8748,8 +8748,7 @@ function c7Car(){setLoc('car7');mode='c7';c7.snow=.15;c7.off=0;abi.hold=null;
   {n:'Hunter',t:'She’s already asleep. That’s the cutest thing I’ve ever seen.',anim:()=>{c7.sleep=1}},
   {n:'',t:'Two hours later. Lake of the Ozarks.'},{n:'',t:'And then the storm hits.',anim:()=>{c7.snow=1;sfx('gust')}},
   {n:'Abigail',t:'Hunter. I can’t see the ROAD.'},{n:'Hunter',t:'Hazards on. Nice and slow. We’re okay. We’re okay.'},
-  {n:'',t:'Now playing as Hunter.'},
-  {n:'',t:'HOW TO PLAY: Hold the LEFT or RIGHT side of the screen to steer and stay on the road. Brake lights ahead? TAP the BRAKE button over and over to pump the brakes. Don’t hold it down or you’ll slide!',c:[{l:'Get Donut home',f:()=>fadeTo(snStart)}]}]))}
+  {n:'',swap:'hunter',t:'HOW TO PLAY: Hold the LEFT or RIGHT side of the screen to steer and stay on the road. Brake lights ahead? TAP the BRAKE button over and over to pump the brakes. Don’t hold it down or you’ll slide!',c:[{l:'Get Donut home',f:()=>fadeTo(snStart)}]}]))}
 /* ---- snowstorm minigame ---- */
 const SNE=[[7,'car'],[16,'deer'],[26,'car'],[37,'plow']];
 function snStart(){setLoc('snow');c7.sn={t:0,dur:48,v:.55,X:0,steer:0,wheel:0,curve:0,ctg:0,ct:2,dist:0,gust:0,gd:0,gt:5,bh:0,bt:0,skid:0,ev:[],en:0,near:0,bank:0,ga:0,wp:0,fl:[],pump:0};mode='snow';setHud('');tiltGame('Tilt your phone to steer! Holding the sides still works too.',['snow'])}
@@ -8971,7 +8970,7 @@ function lfGet(k,lines,fx){mode='c7';setHud('');const first=!c7.ls[k];c7.ls[k]=1
 function lfOut(){const A=abi,D=c7.dn;hx.phase='seq';hx.fstay=1;go(A,[[70,150]],44);go(D,[[64,150]],50);
  waitTill(()=>A.tx==null,()=>{hx=null;
   say([{n:'',t:'The only grass around is a field ALL the way across the giant apartment parking lot.'},{n:'',t:'And the neighbors don’t pick up after their dogs. Even with poop bag dispensers EVERYWHERE.'},
-  {n:'',t:'Now playing as Abigail.'},{n:'',t:'HOW TO PLAY: Tap the left or right side to switch lanes and dodge the doggy landmines. Get Donut to the field!',c:[{l:'Leash up 🐕',f:()=>fadeTo(ppStart)}]}])})}
+  {n:'',swap:'abi',t:'HOW TO PLAY: Tap the left or right side to switch lanes and dodge the doggy landmines. Get Donut to the field!',c:[{l:'Leash up 🐕',f:()=>fadeTo(ppStart)}]}])})}
 function loafItems(){const D=c7.dn;return [
  {id:'leash',x:52,y:60,w:12,h:20,spot:[56,100],face:'u',fn:()=>lfGet('leash',[{n:'',t:'(Abigail picks up the leash.)'},{n:'',t:'(Donut hears the leash. Donut LOSES her mind.)'}],()=>{D.leash=1;D.hop=.35;[0,.4,.8,1.2].forEach(d=>after(d,()=>{D.hop=.35;D.dir=D.dir==='l'?'r':'l';sfx('yip')}))})},
  {id:'bags',x:60,y:72,w:20,h:18,spot:[60,100],face:'u',fn:()=>lfGet('bags',[{n:'Abigail',t:'(Poop bags. Unlike SOME people in this apartment complex, we pick up after our dog.)'}])},
