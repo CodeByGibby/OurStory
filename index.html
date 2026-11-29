@@ -237,7 +237,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.10</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.23.11</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2399,7 +2399,7 @@ const after2=(d,f)=>after(d,f);
 /* ---- saved progress for the apartment's extras (bingo, puzzle, plant, banana bread) ---- */
 const QSV={get(){try{return Object.assign({b:{},pz:[],pl:[],bread:null},JSON.parse(LS('ourstory_qb')||'{}'))}catch(e){return {b:{},pz:[],pl:[],bread:null}}},put(o){try{LS('ourstory_qb',JSON.stringify(o))}catch(e){}}};
 const qSid=()=>qx?qx.d+(lv.night?'n':'d'):'0';
-const QBK=[['bread','Bake banana bread'],['puzzle','Work on the puzzle'],['plant','Water Kevin the plant'],['wash','Wash hands for 20 seconds'],['temp','Take your temperature'],['bed','Make the bed'],['knock','Knock on Morgan’s door'],['arches','Spot the Golden Arches'],['mum','Read Mum’s texts']];
+const QBK=[['bread','Bake banana bread'],['puzzle','Work on the puzzle'],['plant','Water Kevin the plant'],['wash','Wash hands for 20 seconds'],['temp','Take your temperature'],['bed','Make the bed'],['knock','Knock on Morgan’s door'],['arches','Spot the golden arch'],['mum','Read Mum’s texts']];
 const QBL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function qbLines(b){return QBL.filter(L=>L.every(i=>b[QBK[i][0]])).length}
 function qbMark(k){const S=QSV.get();if(S.b[k])return;const l0=qbLines(S.b);S.b[k]=1;QSV.put(S);const l1=qbLines(S.b),all=QBK.every(([q])=>S.b[q]);
@@ -2426,7 +2426,7 @@ function qxAct(id){const d=qx.d,n=lv.night,S=QSV.get(),sid=qSid();
   S.pl.push(sid);QSV.put(S);qx.water=T;sfx('blip');const L=['(A sad little plant. Morgan named it Kevin. Hello, Kevin.)','(Kevin has a new leaf!)','(Kevin is thriving. One of us should be.)','(Kevin is getting HUGE.)','(Kevin has a flower! Best quarantine news yet.)','(Kevin is living his best life.)'];
   say([{n:'',t:'*splish splash*'},{n:'Abigail',t:L[Math.min(L.length-1,g)]}]);qbMark('plant');return true}
  if(id==='balcony'){say([{n:'Abigail',t:'(The balcony. It’s absolutely FREEZING out there. Not today.)'},
-  {n:'Abigail',t:'(Far past the parking lot, the Golden Arches glow faintly in the distance.)'},{n:'Abigail',t:'(The one remaining sign of hope that society hasn’t yet totally collapsed.)'}]);qbMark('arches');return true}
+  {n:'Abigail',t:'(Far past the parking lot, the golden arch glows faintly in the distance.)'},{n:'Abigail',t:'(The one remaining sign of hope that society hasn’t yet totally collapsed.)'}]);qbMark('arches');return true}
  if(id==='stove'){if(d<3){say([{n:'Abigail',t:'(I’d bake something. But there’s nothing to bake WITH. Half an onion doesn’t count.)'}]);return true}
   if(S.bread!=null){say([{n:'Abigail',t:S.bread===d?'(Fresh banana bread. Hunter has "tested" four slices.)':'(The banana bread is going fast. Somebody keeps cutting tiny slices so no one notices.)'}]);return true}
   say([{n:'Abigail',t:'(Hunter’s mum brought SO many bananas. Brown ones, too. You know what that means.)',c:[{l:'Bake banana bread!',f:()=>say([{n:'',t:'*mash mash mash*',anim:()=>sfx('squish')},{n:'',t:'(Into the oven it goes.)',anim:()=>{qx.oven=T;sfx('oven')}},
@@ -2455,11 +2455,14 @@ function qxL2(id){const d=qx.d,n=lv.night;const L={
  coats:[{n:'Abigail',t:'(Our coats, hanging by the kitchen. They haven’t been outside in '+(d<14?d:14)+' days either.)'}]};return L[id]}
 /* ---- the handwashing song: scrub while singing Happy Birthday twice (the official 20 seconds) ---- */
 const QLY=['Happy birthday to you','Happy birthday to you','Happy birthday dear Abigail','Happy birthday to youuu'];
-function qWashStart(){mode='wash';qx.wash={t:-.32,taps:0,bub:[],ln:-1};abi.dir='u';setHud('Tap to scrub! Sing it twice.');sfx('faucet')}
-function qWashTap(){const W=qx&&qx.wash;if(!W)return;W.taps++;sfx('scrub');for(let i=0;i<2;i++)W.bub.push({x:36+Math.random()*8,y:70+Math.random()*4,vy:-6-Math.random()*8,vx:(Math.random()-.5)*6,l:1+Math.random(),r:1+Math.random()*1.5})}
+const WLINE=1.9;
+function qWashStart(){mode='wash';const G=[];for(let i=0;i<10;i++)G.push({x:-12+((i*7)%25),y:-3+((i*5)%7),ph:i*.7,dead:0});
+ qx.wash={t:-.3,taps:0,bub:[],ln:-1,G,rub:-9,clean:null};abi.dir='u';setHud('Tap fast to scrub the germs off!');sfx('faucet')}
+function qWashTap(){const W=qx&&qx.wash;if(!W||W.clean!=null)return;W.taps++;W.rub=T;sfx('scrub');const g=W.G.find(q=>!q.dead);if(g){g.dead=T;sfx('pop');if(W.G.every(q=>q.dead))W.clean=W.t}for(let i=0;i<2;i++)W.bub.push({x:36+Math.random()*8,y:70+Math.random()*4,vy:-6-Math.random()*8,vx:(Math.random()-.5)*6,l:1+Math.random(),r:1+Math.random()*1.5})}
 function qWashUpd(dt){const W=qx.wash;if(!W)return;W.t+=dt;W.bub.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt});W.bub=W.bub.filter(b=>b.l>0);
- const ln=Math.floor(W.t/2.25);if(ln>=0&&ln!==W.ln&&ln<8){W.ln=ln;cap('♪ '+QLY[ln%4]+' ♪')}
- if(W.t>=18){qx.wash=null;cap('');setHud(qx.hud);mode='qx';const ok=W.taps>=40;say([{n:'Abigail',t:ok?'(Squeaky clean. Twenty seconds and two whole birthday songs.)':'(...Good enough. Germs, beware.)'}]);qbMark('wash')}}
+ const ln=Math.floor(W.t/WLINE);if(ln>=0&&ln!==W.ln&&ln<4){W.ln=ln;cap('♪ '+QLY[ln]+' ♪')}
+ const end=W.clean!=null?Math.max(W.clean+.8,Math.min(W.t,4*WLINE)):4*WLINE;
+ if(W.t>=end){const ok=W.clean!=null;qx.wash=null;cap('');setHud(qx.hud);mode='qx';try{musUpdate()}catch(e){}sfx(ok?'chime':'blip');say([{n:'Abigail',t:ok?'(Squeaky clean. Every last germ, gone. Happy birthday to me.)':'(...Good enough. Germs, beware.)'}]);qbMark('wash')}}
 /* ---- Night 6: stir the goulash. The camera dives into the pot; drag in circles to keep it moving while it heats.
    Stop stirring and the bottom starts to catch; whip it round too fast and it slops over the side. ---- */
 const STC=document.createElement('canvas');STC.width=160;STC.height=288;const PX=80,PY=150,PRX=62,PRY=41;
@@ -2586,8 +2589,8 @@ function lvSlider(t){const n=lv.night,e=lv.eve,X=90,Y=12,Wd=22,H=77;
  r(X,Y,Wd,30,n?'#141a40':e?'#f2a868':'#9ad0f0');r(X,Y+30,Wd,H-30,n?'#1a2048':e?'#f6b878':'#b6e0f4');
  if(n){r(93,16,1,1,'#fff');r(101,22,1,1,'#fff');r(108,15,1,1,'#fff8d0');r(96,27,1,1,'#c8d0ff')}
  const bc=n?'#0c1028':e?'#a8606a':'#7a8aa8';[[90,50,4],[94,46,4],[98,52,4],[102,49,3],[108,45,4]].forEach(([x,y,w])=>{r(x,y,w,62-y,bc);if(n)for(let j=y+2;j<60;j+=3)for(let i=x+1;i<x+w-1;i+=2)if((i*7+j*3)%5===0)r(i,j,1,1,'#ffd88a')});
- // the Golden Arches, far past the parking lot
- {const g=.75+.25*Math.sin(t*2),ac=n?'#ffc838':'#f0b828';if(n)disc(105,41,4,'#ffc040',.25*g);r(105,44,1,16,n?'#2a2030':'#8a8a96');r(103,41,1,3,ac);r(104,40,1,1,ac);r(105,41,1,1,ac);r(106,40,1,1,ac);r(107,41,1,3,ac);r(102,44,7,1,n?'#3a2a20':'#c8382a')}
+ // the golden arch, far past the parking lot
+ {const g=.75+.25*Math.sin(t*2),ac=n?'#ffc838':'#f0b828';if(n)disc(105,41,4,'#ffc040',.25*g);r(105,44,1,16,n?'#2a2030':'#8a8a96');r(103,41,1,3,ac);r(104,40,3,1,ac);r(107,41,1,3,ac);r(102,44,7,1,n?'#3a2a20':'#c8382a')}
  r(X,60,Wd,6,n?'#1a2420':'#8a9a6a');for(let i=0;i<8;i++)r(X+(i*5)%Wd,61+(i%3),2,1,n?'#222c26':'#7a8a5a');
  // the balcony itself: railing, a lonely folding chair, a little table with a very dead plant
  // back to front: the railing at the far edge, the balcony floor, then the furniture standing on it
@@ -2678,10 +2681,29 @@ function vMBath(t){const n=lv.night,W=qx&&qx.wash;
  r(53,46,14,1,'#b8b8c0');r(54,47,12,10,'#ff9ccb');r(54,47,12,1,'#ffc0dc');
  [[4,0],[3,4],[2,8],[1,12]].forEach(([c,o],j)=>{for(let i=0;i<c;i++){const x=67+i*4+j*2,y=94-j*4-4;r(x,y,4,4,'#fbfbff');r(x+1,y+1,2,2,'#c8c8d0');r(x,y,4,1,'#ffffff')}});
  r(0,96,80,48,'#e8e8f0');for(let y=96;y<144;y+=6)for(let x=((y/6)%2)*6;x<80;x+=12)r(x,y,6,6,'#d8dce6');aoBand(96,0,80);aoUnder(56,98,9,.7);r(26,138,28,6,'#a8c8d8');
- if(W){const k=Math.min(1,W.taps/40);r(10,20,60,5,'#2a1a3a');r(11,21,Math.round(58*k),3,'#7ec8f0');txt('SCRUB',30,27,'#2a1a3a',1);W.bub.forEach(b=>{cx.globalAlpha=Math.min(1,b.l);disc(Math.round(b.x),Math.round(b.y),Math.round(b.r),'#ffffff',.9);cx.globalAlpha=1})}
+ if(W){for(let y=67;y<73;y++)r(40,y,1,1,(y+Math.floor(t*12))%2?'#9ad8ff':'#d0f0ff');W.bub.forEach(b=>{cx.globalAlpha=Math.min(1,b.l);disc(Math.round(b.x),Math.round(b.y),Math.round(b.r),'#ffffff',.9);cx.globalAlpha=1})}
  if(qx&&qx.room==='bath'){txt('HALLWAY',26,139,'#5a6a7a',1);qxAbi(t)}
- if(W&&Math.floor(T*8)%2)disc(40,abi.y-12,2,'#ffffff',.9);
+ if(W)washCloseup(W,t);
  if(n){cx.globalAlpha=.22;r(0,0,80,144,'#0a0a30');cx.globalAlpha=1}qxOverlay(t)}
+/* the close-up: a little window at the top of the screen on her hands under the tap; every tap rubs them and pops a germ */
+function washCloseup(W,t){const X=8,Y=16,Wd=64,Hd=40,cxm=X+Wd/2,cym=Y+24,sk=abi.skin,rub=T-W.rub<.25,ox=rub?Math.round(Math.sin(T*40)*2):Math.round(Math.sin(t*3));
+ r(X-2,Y-2,Wd+4,Hd+4,'#2b1830');r(X-1,Y-1,Wd+2,Hd+2,'#ffffff');r(X,Y,Wd,Hd,'#cfe4e4');for(let y=Y+3;y<Y+Hd;y+=6)r(X,y,Wd,1,'#b8d0d0');
+ // basin and tap
+ r(X+4,Y+30,Wd-8,10,'#f4f4f8');r(X+4,Y+30,Wd-8,1,'#ffffff');r(X+8,Y+33,Wd-16,5,'#d8e6ee');r(cxm-1,Y+2,3,6,'#b8b8c0');r(cxm-4,Y+2,9,2,'#c8c8d0');
+ for(let y=Y+8;y<Y+30;y++)r(cxm,y,1,1,(y+Math.floor(t*14))%3?'#9ad8ff':'#e0f6ff');
+ // two hands, rubbing over each other
+ // two hands rubbing together over the basin: forearms in from each side, fingers interlaced in the middle
+ const top=abi.top||'#dca556',hand=(side,dx,dy)=>{const sx=side<0?-1:1,px=cxm+sx*9+dx,py=cym+dy;
+  r(side<0?X:px+3,py-2,side<0?px-X-3:X+Wd-px-3,5,top);r(side<0?X:px+3,py+2,side<0?px-X-3:X+Wd-px-3,1,sh(top,.8));
+  r(px-3,py-3,7,7,sk);r(px-3,py+3,7,1,sh(sk,.85));r(px-3,py-3,7,1,sh(sk,1.06));r(px+(side<0?1:-3),py-4,3,1,sk);
+  for(let i=0;i<4;i++){const fy=py-3+i*2+(side<0?0:1);r(side<0?px+4:px-8,fy,5,1,sk);r(side<0?px+8:px-8,fy,1,1,sh(sk,.85))}};
+ hand(-1,-ox,0);hand(1,ox,0);
+ // foam builds up with every scrub
+ const f=Math.min(16,W.taps*1.6|0);for(let i=0;i<f;i++){const a=i*2.4,rr=6+(i%4)*3;disc(Math.round(cxm+Math.cos(a)*rr),Math.round(cym+Math.sin(a)*rr*.45),1+(i%2),'#ffffff',.95)}
+ // germs: little green blobs that wobble until scrubbed off
+ W.G.forEach(g=>{const gx=Math.round(cxm+g.x+(g.x<0?ox*.5:-ox*.5)),gy=Math.round(cym+g.y+Math.sin(t*6+g.ph));if(!g.dead){r(gx-1,gy-1,3,3,'#6ac04a');r(gx-1,gy-1,3,1,'#8ae06a');r(gx-1,gy,1,1,'#1a2a10');r(gx+1,gy,1,1,'#1a2a10');r(gx-2,gy,1,1,'#4a9a3a');r(gx+2,gy-1,1,1,'#4a9a3a')}
+  else{const k=(T-g.dead)/.35;if(k<1){cx.globalAlpha=1-k;const d=Math.round(1+k*4);r(gx-d,gy,1,1,'#ffffff');r(gx+d,gy,1,1,'#ffffff');r(gx,gy-d,1,1,'#ffffff');r(gx,gy+d,1,1,'#ffffff');cx.globalAlpha=1}}});
+ const left=W.G.filter(g=>!g.dead).length;txt(left?'GERMS '+left:'CLEAN!',X+3,Y+3,left?'#3a6a2a':'#c2417a',1);if(W.clean!=null){cx.globalAlpha=.5+.5*Math.sin(T*10);for(let i=0;i<6;i++)r(X+6+i*10,Y+12+(i%2)*6,1,1,'#ffffff');cx.globalAlpha=1}}
 /* ---- your room (yours and Hunter's) ---- */
 function qdItems(){return [...(qx&&qx.goal==='sw'&&qx.got!=='sw'?[{id:'sw',x:20,y:102,w:20,h:12,spot:[49,118],face:'l'}]:[]),...(qx&&qx.goal==='blanket'&&qx.got!=='blanket'?[{id:'blanket',x:6,y:98,w:34,h:18,spot:[49,118],face:'l'}]:[]),...(qx&&qx.cur0&&!qx.cur?[{id:'win',x:46,y:10,w:32,h:42,spot:[62,108],face:'u'}]:[]),{id:'bed',x:4,y:60,w:40,h:70,spot:[49,116],face:'l'},{id:'win',x:50,y:14,w:24,h:32,spot:[62,111]},{id:'stand',x:44,y:78,w:12,h:20,spot:[50,104],face:'u'},
  {id:'case',x:58,y:114,w:18,h:18,spot:[54,134],face:'r'},{id:'notes',x:55,y:86,w:25,h:24,spot:[64,111]},{id:'out',x:26,y:132,w:28,h:12,spot:[40,138],face:'d'}]}
@@ -5646,7 +5668,7 @@ function birdCall(D,v){const s=Math.random(),rnd=(a,b)=>a+Math.random()*(b-a),B=
 const MUSMAP={bwlobby:'jazz',bwlift:'jazz',bwdoor:'night',roof:'roof',street:'night',hall:'sneak',door:'sunset',dinner:'waltz',bench:'lofi',bars:'bars',dorm:'sunset',news:'news',lake:'lofi',drive:'drive',clinic:'tense',apt:'news',entry:'sick',cal:null,kart:'kart',
  kitchen:'cozy',hroom:'lofi',dt:'lofi',pack:'cozy',road:'drive',txhouse:'texas',troom:'texas',river:'waltz',church:'stars',scoot:'drive',pump:'tense',store:'kart',bath:'stars',austin:'news',trucks:'texas',pea:'cozy',hill:'drive',bonnell:'sunset',plaza:'waltz',bstore:'kart',
  plane:'stars',hdrive:'jazz',bunk:'sneak',bath2:'sneak',split:'sad',office:'office',home:'lofi',hunt:'tense'};
-function musPick(){if(mode==='wash')return 'bday';if(c8&&c8.bridal)return 'bridal';if(loc==='home6'&&c6.day)return 'cozy';if(loc==='steak'&&c6.pr)return 'sunset';if(loc==='steak'&&mode==='nerves')return 'tense';if(loc==='hotel'&&c6.panic&&hunter.tag)return 'tense';if(mode==='title')return 'stars';if(mode==='end')return 'sunset';if(mode==='news')return 'news';
+function musPick(){if(mode==='wash'&&qx&&qx.wash)return 'bday';if(mode==='wash')mode='qx';if(c8&&c8.bridal)return 'bridal';if(loc==='home6'&&c6.day)return 'cozy';if(loc==='steak'&&c6.pr)return 'sunset';if(loc==='steak'&&mode==='nerves')return 'tense';if(loc==='hotel'&&c6.panic&&hunter.tag)return 'tense';if(mode==='title')return 'stars';if(mode==='end')return 'sunset';if(mode==='news')return 'news';
  if(loc==='court')return c5.ct&&c5.ct.style?'tennis':'jazz';if(loc==='hroom'&&hr.solo)return 'sad';if(loc==='troom'&&upk&&upk.solo)return 'sad';if(loc==='kitchen'&&kit.angry)return 'news';if(loc==='home'&&c5.hm&&c5.hm.hearts)return 'sunset';
  if(loc==='living')return lv&&lv.kiss?'sunset':sick?'sick':lv&&lv.sw?'kart':'cozy';if(QXQ[loc])return sick?'sick':'cozy';if(loc==='newsbg'||loc==='cal')return AU.want;return MUSMAP[loc]!==undefined?MUSMAP[loc]:AU.want}
 function musUpdate(){if(!AU.ctx)return;let w=musPick();if(AU.songOn)w=null;AU.want=w}
