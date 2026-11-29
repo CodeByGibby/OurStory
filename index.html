@@ -203,6 +203,8 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 #ward .wdone:active{filter:brightness(.88)}
 #pswap{position:absolute;left:50%;top:calc(var(--u)*24);z-index:13;transform:translate(-50%,calc(var(--u)*-60)) rotate(-2deg);transition:transform .5s cubic-bezier(.2,.9,.3,1.25);background:#fff6e0;color:#5a2148;font-size:calc(var(--u)*3.4);line-height:1.7;padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*3.4);border-radius:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*1.2) 0 #c2417a,0 0 calc(var(--u)*8) rgba(255,126,182,.5);text-align:center;pointer-events:none;width:max-content}
 #pswap.on{transform:translate(-50%,0) rotate(-2deg)}#pswap b{display:block;font-weight:400;font-size:calc(var(--u)*6);color:#e0468c}#pswap.h b{color:#3a6ab0}
+#mgskip{position:absolute;right:calc(var(--u)*3);top:calc(var(--u)*13);z-index:14;font:inherit;font-size:calc(var(--u)*3);color:#5a2148;background:#fff6e0;border:0;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.8) calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 #c2417a;opacity:0;transform:translateY(calc(var(--u)*-3));transition:opacity .4s,transform .4s;pointer-events:none}
+#mgskip.on{opacity:.92;transform:none;pointer-events:auto}
 #wtoast{position:absolute;left:50%;top:calc(var(--u)*15);z-index:13;transform:translate(-50%,calc(var(--u)*-40));transition:transform .4s cubic-bezier(.2,.9,.3,1.2);background:#fff6e0;color:#5a2148;font-size:calc(var(--u)*2.9);line-height:1.6;padding:calc(var(--u)*2.4) calc(var(--u)*4);border-radius:calc(var(--u)*2);box-shadow:0 calc(var(--u)*1) 0 #c2417a;width:max-content;max-width:calc(var(--u)*130);text-align:center;pointer-events:none}
 #wtoast.on{transform:translate(-50%,0)}#wtoast b{color:#c2417a;font-weight:400}
 #pause{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:stretch;justify-content:center;gap:calc(var(--u)*4.5);padding:calc(var(--u)*12);background:rgba(14,8,40,.94);color:#fff6e0;text-align:center}
@@ -238,11 +240,11 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.26.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.27.0</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
-<div id="pswap"></div><div id="ward"></div><div id="wtoast"></div><div id="hud"></div>
+<div id="pswap"></div><div id="ward"></div><button id="mgskip">Skip this game &#8250;</button><div id="wtoast"></div><div id="hud"></div>
 <div id="chat"></div>
 <div id="dlg"><div id="nm"></div><div id="tx"></div><div id="ch"></div><i id="nx">&#9660;</i></div>
 <div id="card"></div>
@@ -3058,8 +3060,9 @@ function c3Morning(n){c3Day=n;abi.sit=0;at(mom,30,118,'r');kit={peek:0,door:0,pp
   [{n:'Abigail',t:'(muffled) ...Is it Dippin Donuts time?'},{n:'Hunter',t:'It’s always Dippin Donuts time.'}],
   [{n:'Abigail',t:'Hunter. It’s after NOON.'},{n:'Hunter',t:'We’re on vacation. From... everything.'},{n:'Abigail',t:'...Dippin Donuts?'},{n:'Hunter',t:'Dippin Donuts.'}]][n];
  after(1.4,()=>say(L,()=>{hr.sleep=0;hr.wake={t:0,cb:()=>{hr.rumpled=1;at(hunter,66,124,'l');at(abi,10,114,'r');hr.ppl=[hunter,abi];}};sfx('step');after(1.9,()=>{
+  if(n===1){fadeTo(()=>{hx=null;dtQuick(1)},1.4);return}
   const goals=[];if(n===2)goals.push({room:'kitchen',id:'letter',hud:'Something is on the kitchen counter...',fn:done=>c3Letter(done)});
-  goals.push({room:'kitchen',id:'door',hud:'Head out for Dippin Donuts',fn:()=>{kit.door=1;sfx('door');const p=hunter;go(p,[[8,100]],40);go(abi,[[10,104]],40);hx.phase='out';hx.arrive=()=>{if(hx)hx.phase='seq';fadeTo(()=>{hx=null;(()=>dtDay(n))()})}}});
+  goals.push({room:'kitchen',id:'door',hud:'Head out for Dippin Donuts',fn:()=>{kit.door=1;sfx('door');const p=hunter;go(p,[[8,100]],40);go(abi,[[10,104]],40);hx.phase='out';hx.arrive=()=>{if(hx)hx.phase='seq';fadeTo(()=>{hx=null;n===0?dtDay(n):dtQuick(n)})}}});
   hxStart({room:'hroom',p:hunter,follow:abi,stage:'morning',day:n,goals});if(n===2)hx.letter=1})}))}
 function c3Letter(done){const A=abi;hunter.dir='u';
  say([{n:'',t:'A welcome packet sits on the counter. "Welcome to the team, Abigail! Your start date: June 1."'},{n:'Abigail',t:'I signed up for this job in Texas before I ever met you. Back then, it felt like the biggest adventure.'},
@@ -3462,12 +3465,18 @@ function dtDay(n){c3Day=n;setLoc('dt');fade=1;fd=-1;dtS={cx:-15,v:0,got:[],worke
 function dtMenuTap(x,y){const ord=DT_ORD[c3Day];const i=DTI.findIndex((it,j)=>{const [tx,ty,w,h]=tileAt(j);return x>=tx&&x<tx+w&&y>=ty&&y<ty+h});if(i<0)return;const id=DTI[i].id;
  if(dtS.got.includes(id))return;
  if(ord.includes(id)){dtS.got.push(id);if(dtS.got.length==ord.length){setHud('');mode='dtTalk';after(.4,()=>say([{n:'Speaker',t:'Got it! Pull up to the window!'}],()=>{mode='dtPull';dtS.v=13;setHud('Tap to brake at the window!')}))}}
- else{sfx('buzz');dtS.wrongI=i;dtS.wrong=.6;dtS.msg=[['THAT WAS NOT ON THE ORDER','HUNTER NO','WRONG ITEM'][Math.random()*3|0],1.4];(shakeT=.15,sfx('bump'))}}
+ else{dtS.nWrong=(dtS.nWrong||0)+1;sfx('buzz');dtS.wrongI=i;dtS.wrong=.6;dtS.msg=[['THAT WAS NOT ON THE ORDER','HUNTER NO','WRONG ITEM'][Math.random()*3|0],1.4];(shakeT=.15,sfx('bump'))}}
 function dtBrake(auto){if(mode!=='dtPull')return;sfx('brake');dtS.v=0;mode='dtTalk';setHud('');const d=dtS.cx-DTX,g=auto?'far':Math.abs(d)<=2.5?'perfect':d<0?'short':'far';
  const G={perfect:[{n:'',t:'PERFECT stop! Right at the window.'}],short:[{n:'',t:'A little short...'},{n:'Hunter',t:'(leaning WAY out the window) I can reach! I can reach!'}],far:[{n:'',t:'Way past the window...'},{n:'Abigail',t:'Reverse. REVERSE.'}]}[g];
- const WL=['Here you go! Have a great day, you two!','Back again? Love that for you.','You two again! I started your order when I saw your car.'];
- const CL=[[{n:'Abigail',t:'(sip) Mmm. This is the life.'}],[{n:'Hunter',t:'We could get used to this.'},{n:'Abigail',t:'We already have.'}],[{n:'Abigail',t:'Is it weird that the drive-thru knows our car now?'},{n:'Hunter',t:'Not weird. Loyal.'}]];
- say(G,()=>{dtS.fixcb=()=>{dtS.worker=1;dtS.wt=T;sfx('window');after(.85,()=>say([{n:'Worker',t:WL[c3Day]}],()=>{dtS.handing=1;after(1.4,()=>say(CL[c3Day],dtNext))}))};dtS.fix=1})}
+ say(G,()=>{dtS.fixcb=dtWindow;dtS.fix=1})}
+const DT_WL=['Here you go! Have a great day, you two!','Back again? Love that for you.','You two again! I started your order when I saw your car.'];
+const DT_CL=[[{n:'Abigail',t:'(sip) Mmm. This is the life.'}],[{n:'Hunter',t:'We could get used to this.'},{n:'Abigail',t:'We already have.'}],[{n:'Abigail',t:'Is it weird that the drive-thru knows our car now?'},{n:'Hunter',t:'Not weird. Loyal.'}]];
+function dtWindow(){dtS.worker=1;dtS.wt=T;sfx('window');after(.85,()=>say([{n:'Worker',t:DT_WL[c3Day]}],()=>{dtS.handing=1;after(1.4,()=>say(DT_CL[c3Day],dtNext))}))}
+/* days 2 and 3 in the story: no minigame, the car just rolls up to the window while they talk */
+function dtQuick(n){c3Day=n;setLoc('dt');fade=1;fd=-1;dtS={cx:-15,v:0,got:DT_ORD[n].slice(),worker:0,hand:0,wrong:0,wrongI:-1,msg:null};mode='dtTalk';setHud('');
+ const L=[null,[{n:'',t:'Day 2 of the good life.'},{n:'Abigail',t:'Same as yesterday... plus donut holes. Obviously.'},{n:'Hunter',t:'Obviously.'}],
+  [{n:'',t:'Day 3. A fresh unemployment deposit just hit. KA-CHING!'},{n:'Abigail',t:'Big breakfast today. Iced latte, hot coffee, an egg sandwich AND hash browns.'},{n:'Hunter',t:'Ooh. Big spender.'},{n:'Abigail',t:"You're the one making four times your paycheck!"}]][n];
+ after(1,()=>say(L,()=>{dtS.fixcb=dtWindow;dtS.fix=1}))}
 function dtNext(){const n=c3Day;if(MGM&&MGM.dt&&!MGM.done){if(n<2)fadeTo(()=>{dtS=null;setLoc('newsbg');card(n==0?'Day 2':'Day 3')},1.6),after(2.6,()=>{$('card').style.opacity=0;dtDay(n+1)});else{MGM.done=1;fadeTo(mgFinish)}return}if(n<2){fadeTo(()=>{dtS=null;setLoc('newsbg');card(n==0?'The next day...<br><br><span style="color:#ff4a3a">11:47 AM</span>':'A week later...<br><br><span style="color:#ff4a3a">12:03 PM</span>')},2.4);after(3.4,()=>{fade=1;fd=-1;c3Morning(n+1)})}
  else{fadeTo(()=>{dtS=null;setLoc('newsbg');card('A few weeks of the good life later...')},2.6);after(3.6,()=>{$('card').style.opacity=0;c3School()})}}
 /* ---- packing the SUV ---- */
@@ -8267,14 +8276,14 @@ const BCG={cab0:'(A space shooter. Hunter checks his jacket pocket mid-game. GAM
 const BCJ=['Loser buys the next round!','That is TWO rounds, birthday boy.','Three rounds! Keep them coming.','Four! I could do this all day.','I am going to need a bigger tab.','Six. SIX. Happy birthday to ME.','Seven rounds. I will never need to buy a drink again.'];
 function c6Barcade(){setLoc('barcade');mode='c6';fade=1;fd=-1;c6.games={};c6.ng=0;c6.w={};c6.buzz=0;c6.pt=8;
  at(hunter,30,108,'r');at(jay,42,106,'l');at(abi,122,104,'l');at(morgan,134,104,'l');abi.hold='pink';morgan.hold='beer';jay.hold=null;
- hxStart({room:'barcade',p:hunter,stage:'barcade',goals:[{room:'barcade',id:'g_games',hud:'Play arcade games with J (0/3)',arrow:()=>['cab0','cab1','cab2','cab3','cab4','claw','skee'].filter(k=>!c6.games[k])},{room:'barcade',id:'phone',hud:'Your phone is buzzing on the bar!',fn:bcPhone}]});
+ hxStart({room:'barcade',p:hunter,stage:'barcade',goals:[{room:'barcade',id:'g_games',hud:'Play arcade games with J (0/2)',arrow:()=>['cab0','cab1','cab2','cab3','cab4','claw','skee'].filter(k=>!c6.games[k])},{room:'barcade',id:'phone',hud:'Your phone is buzzing on the bar!',fn:bcPhone}]});
  mode='c6';setHud('');hxCam(0,1);
  after(1,()=>say([{n:'',t:'First stop: a barcade. Old-school arcade games, neon, and drinks.'},{n:'J',t:'Birthday boy versus me. Loser buys the next round.'},{n:'Hunter',t:'You are ON.'}],()=>{mode='hx';hxHud()}))}
 const bcOwed=()=>Math.max(0,c6.ng-(c6.skeeWin?1:0)-Object.keys(c6.w||{}).length-Object.keys(c6.ties||{}).length);
 const BCN={cab0:['STAR PATROL','A space shooter. Blast the alien waves before they reach the bottom.'],cab1:['TURBO KC','A street racer through downtown Kansas City.'],cab2:['VEGGIE FIGHTER','Buff vegetables. Street brawls. Kale-ing blows.'],cab3:['FEET FIESTA','A dance game. Stomp the arrows on the beat.'],cab4:['BAR BRAINIAC','Trivia. Tonight’s category: Hunter and Abigail.'],claw:['THE CORGI','A claw machine. One very, VERY cute corgi plush inside.'],skee:['ROLL-BALL','Roll it up the lane. J’s best score: 230.']};
 function bcAsk(k){if(c6.games[k]){bcGame(k);return}const N=BCN[k];say([{n:'',t:N[0]+': '+N[1],c:[{l:'🕹️ Play vs J',f:()=>bcGame(k)},{l:'Not now',f:()=>{mode='hx';hxHud()}}]}])}
 function bcGame(k){const H=hunter;if(c6.games[k]){say([{n:'J',t:k==='skee'&&c6.skeeWin?'Roll-ball again? No. Absolutely not. You had your one win.':'Again? You want to lose AGAIN?'}]);return}c6.games[k]=1;c6.ng++;const n=c6.ng;go(jay,hxRoute(jay,Math.min(150,H.x+10),H.y+2),50);
- if(n<3)hx.goals[0].hud='Play arcade games with J ('+n+'/3)';
+ if(n<2)hx.goals[0].hud='Play arcade games with J ('+n+'/2)';
  if(k==='skee'){skeeIntro(n);return}
  if(k==='claw'||/^cab/.test(k)){arcIntro(n,k);return}
  const L=[{n:'',t:BCG[k]}];if(k==='claw')L.push({n:'Abigail',t:'(from the bar) Nooo! The corgi! ...Someday, Hunter. Someday we get a REAL one.'});L.push({n:'J',t:BCJ[Math.max(1,Math.min(bcOwed(),BCJ.length))-1],anim:()=>{face(jay,H)}});
@@ -8306,7 +8315,7 @@ function skeeBack(n,sc){mode='c6';fadeTo(()=>{setLoc('barcade');hxCam(0,1);at(hu
   after(6.2,()=>{const win=sc>230,tie=sc===230;c6.skeeWin=win;if(tie){c6.ties=c6.ties||{};c6.ties.skee=1}jay.hold=null;face(jay,hunter);face(hunter,jay);c6.jsk.done=1;
    say(tie?[{n:'',t:'J: 230. Hunter: 230.'},{n:'J',t:'A TIE?! ...That has never happened. Not once.'},{n:'Hunter',t:'So nobody buys this round.'},{n:'J',t:'Nobody buys. Fine. FINE. We settle this later.'}]:win?[{n:'',t:'J: 230. Hunter: '+sc+'.'},{n:'J',t:'...No. NO. Two-thirty is a GREAT score!'},{n:'Hunter',t:'Not great enough. The birthday boy WINS one!'},{n:'J',t:'Fine. This round is on me. Enjoy it. It’ll never happen again.'}]
     :[{n:'',t:'J: 230. Hunter: '+sc+'.'},{n:'J',t:'Two-thirty! Read it and weep, birthday boy.'},{n:'Hunter',t:'I was warming up.'},{n:'J',t:BCJ[Math.max(1,Math.min(bcOwed(),BCJ.length))-1]}],()=>{c6.jsk=null;hx.phase=null;bcNext(n)})})})}
-function bcNext(n){{if(n>=3&&!c6.buzz){c6.buzz=1;sfx('ding');hx.gi=1;mode='hx';hxHud();bark([{n:'',t:'*bzzt* *bzzt* Hunter’s phone lights up on the bar...'}]);after(.8,()=>{go(abi,[[117,100]],26)})}else{mode='hx';hxHud()}}}
+function bcNext(n){{if(n>=2&&!c6.buzz){c6.buzz=1;sfx('ding');hx.gi=1;mode='hx';hxHud();bark([{n:'',t:'*bzzt* *bzzt* Hunter’s phone lights up on the bar...'}]);after(.8,()=>{go(abi,[[117,100]],26)})}else{mode='hx';hxHud()}}}
 function bcPhone(){const A=abi,H=hunter;A.dir='u';H.dir='r';A.hold='phoneLow';
  say([{n:'',t:'Too late. Abigail is already reading it.'},{n:'',t:'"FREDDIE G’S: Reminder! Your reservation for 4 is tonight at 7:30. Special occasion noted 💍"'},
   {n:'Abigail',t:'Who is Freddie?',anim:()=>{A.dir='l'}},{n:'Hunter',t:'NOBODY. A guy. A guy I know. His name is Freddie. Gee.',anim:()=>{A.hold='pink';H.hold='phoneLow';H.dir='r'}},{n:'Morgan',t:'(whispering) Wow. Real smooth, Hunter.'},
@@ -11221,6 +11230,25 @@ function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.displ
  Object.keys(amap).forEach(n=>{if(map[n]!=null)return;const f=window[n];if(typeof f!=='function')return;const A=amap[n];window[n]=function(x){if(!MGM&&A[x]!=null)CK.set(A[x]);return f.apply(this,arguments)}});
  CHAPS.forEach((c,ci)=>{const n=String(c[2]).match(/([A-Za-z_$][\w$]*)\(\)/);const i=SCENES.findIndex(sc=>sc[0]===ci+1);if(n&&i>=0&&map[n[1]]==null)map[n[1]]=i});
  Object.keys(map).forEach(n=>{const f=window[n];if(typeof f!=='function')return;const i=map[n];window[n]=function(){if(!MGM)CK.set(i);return f.apply(this,arguments)}})})();
+/* ---------- skipping a minigame you're stuck on (story only) ----------
+   The games that can't end without a win (puzzles, the paint job, the climb, the pump hunt, the first drive-thru order)
+   offer a Skip button after two fails or about 40 seconds. Skipping carries the story on as if it went fine. */
+function pkSolve(){const P=pk.pcs,G=Array.from({length:GR},()=>Array(GC).fill(0)),O=P.slice().sort((a,b)=>b.w0*b.h0-a.w0*a.h0);
+ const go=k=>{if(k===O.length)return true;let fr=-1,fc=-1;for(let r=0;r<GR&&fr<0;r++)for(let c=0;c<GC;c++)if(!G[r][c]){fr=r;fc=c;break}
+  for(let j=k;j<O.length;j++){const p=O[j];for(const [w,h] of (p.w0===p.h0?[[p.w0,p.h0]]:[[p.w0,p.h0],[p.h0,p.w0]])){if(fc+w>GC||fr+h>GR)continue;let ok=1;for(let r=fr;r<fr+h&&ok;r++)for(let c=fc;c<fc+w;c++)if(G[r][c]){ok=0;break}if(!ok)continue;
+   for(let r=fr;r<fr+h;r++)for(let c=fc;c<fc+w;c++)G[r][c]=1;[O[k],O[j]]=[O[j],O[k]];p.w=w;p.h=h;p.placed={c:fc,r:fr};if(go(k+1))return true;[O[k],O[j]]=[O[j],O[k]];p.placed=null;for(let r=fr;r<fr+h;r++)for(let c=fc;c<fc+w;c++)G[r][c]=0}}return false};
+ P.forEach(p=>{p.placed=null});return go(0)}
+const SKIPM={pack:{go:()=>{pk.sel=null;pkSolve();packDone()}},
+ unpack:{go:()=>{UPO.forEach(k=>upk.f[k]=1);upk.i=UPO.length;unpackDone()}},
+ pump:{fails:()=>pmp?pmp.miss:0,go:()=>{const P=pmp;P.fin=1;P.ph='done';mode='c3';setHud('');sfx('kaching');say([{n:'',t:'A pump finally opens up right in front of you. PUMP SECURED!'},{n:'Hunter',t:'We did it. I need to sit down.'},{n:'Abigail',t:'Now we go INSIDE.'},{n:'Hunter',t:'...Into THAT?'}],()=>fadeTo(storeStart))}},
+ climb:{fails:()=>clb?clb.slips:0,go:()=>{mode='c3';setHud('');say([{n:'',t:'One last push... and you make it to the top of Mount Bonnell.'},{n:'Abigail',t:'(gasping) Worth it... it better be... worth it...'}],()=>fadeTo(()=>{clb=null;bonStart()}))}},
+ paint:{go:()=>{const P=ep.pt;P.done=1;P.g.fill(1);P.n=P.g.length;P.down=0;mode='ep';setHud('');sfx('win');after(1.2,()=>say([{n:'',t:'One coat of blush pink. Not a single drip.'},{n:'Hunter',t:'Abigail! Come look!'}],()=>fadeTo(epHouseAfter)))}},
+ dt:{fails:()=>dtS?(dtS.nWrong||0):0,go:()=>{dtS.got=DT_ORD[c3Day].slice();dtS.v=0;mode='dtTalk';setHud('');say([{n:'Speaker',t:'Got it! Pull up to the window!'}],()=>{dtS.fixcb=dtWindow;dtS.fix=1})}}};
+const skKey=m=>/^dt(Memo|Order|Pull)$/.test(m)?'dt':m;let SKT={k:null,t0:0};
+function skipUpd(){const b=$('mgskip');if(!b)return;const k=skKey(mode),S=SKIPM[k];if(!S){SKT.k=null;b.classList.remove('on');return}
+ if(SKT.k!==k){SKT.k=k;SKT.t0=T}const on=!MGM&&!dlg&&(T-SKT.t0>40||(S.fails&&S.fails()>=2));b.classList.toggle('on',on)}
+$('mgskip').addEventListener('pointerdown',e=>e.stopPropagation());$('mgskip').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+$('mgskip').onclick=e=>{e.stopPropagation();const S=SKIPM[skKey(mode)];if(!S||MGM)return;$('mgskip').classList.remove('on');SKT.k='done';sfx('select');S.go()};
 /* ---------- input ---------- */
 let INPUT=0;function press(CX,CY){INPUT=1;try{press2(CX,CY)}finally{INPUT=0}}
 function press2(CX,CY){
@@ -11301,7 +11329,7 @@ function update(dt){try{patUpd(dt)}catch(e){}try{tcUpd(dt)}catch(e){}try{bookUpd
  timers.forEach(q=>q.s-=dt);const due=timers.filter(q=>q.s<=0);timers=timers.filter(q=>q.s>0);due.forEach(q=>q.f());
  if(flash>0)flash=Math.max(0,flash-dt*1.2);if(kt>0)kt-=dt;
  if(mode==='mont'){mt+=dt;if(mt>5)nextMont()}else if(mode==='fish')fishUpdate(dt);else if(mode==='drive'||mode==='phone')driveUpdate(dt);
- c1hUpdate(dt);c3Update(dt);c5Update(dt);c6Update(dt);c7Update(dt);c8Update(dt);epUpdate(dt);if((loc==='c3class'||loc==='c3grad')&&mom.tx!=null)mv(mom,dt);qxUpdate(dt);hxUpdate(dt);c4Update(dt);if(typeof hr!=='undefined'&&hr&&hr.wake){hr.wake.t+=dt;if(hr.wake.t>=1.45){const f=hr.wake.cb;hr.wake=null;f()}}if(lv&&lv.mw2&&lv.mw2.tx!=null)mv(lv.mw2,dt);if(lv&&lv.mw){mv(lv.mw,dt);if(lv.mw.tx==null)lvMorIn()}tvUpdate(dt);musUpdate();if(loc==='kart')kartUpdate(dt);if(loc==='skee')skeeUpdate(dt);if(loc==='arcClaw')clawUpdate(dt);if(loc==='arcQuiz')quizUpdate(dt);if(loc==='arcFight')fightUpdate(dt);if(loc==='arcShoot')spUpdate(dt);if(loc==='arcRace')raceUpdate(dt);if(loc==='arcDance')danceUpdate(dt);if(loc==='kcdt'&&c6.gw)c6Girls(dt);if(loc==='steak'){if(c6.waiter)mv(waiter,dt);if(jay.tx!=null)mv(jay,dt)}if(nose&&mode==='nose')nose.m=Math.max(0,nose.m-dt*.32);if(nose)nose.pop=Math.max(0,nose.pop-dt*(nose.lv>=3?.6:1.1));noseFx(dt);if(shakeT>0)shakeT-=dt;
+ c1hUpdate(dt);c3Update(dt);c5Update(dt);c6Update(dt);c7Update(dt);c8Update(dt);epUpdate(dt);if((loc==='c3class'||loc==='c3grad')&&mom.tx!=null)mv(mom,dt);qxUpdate(dt);hxUpdate(dt);c4Update(dt);skipUpd();if(typeof hr!=='undefined'&&hr&&hr.wake){hr.wake.t+=dt;if(hr.wake.t>=1.45){const f=hr.wake.cb;hr.wake=null;f()}}if(lv&&lv.mw2&&lv.mw2.tx!=null)mv(lv.mw2,dt);if(lv&&lv.mw){mv(lv.mw,dt);if(lv.mw.tx==null)lvMorIn()}tvUpdate(dt);musUpdate();if(loc==='kart')kartUpdate(dt);if(loc==='skee')skeeUpdate(dt);if(loc==='arcClaw')clawUpdate(dt);if(loc==='arcQuiz')quizUpdate(dt);if(loc==='arcFight')fightUpdate(dt);if(loc==='arcShoot')spUpdate(dt);if(loc==='arcRace')raceUpdate(dt);if(loc==='arcDance')danceUpdate(dt);if(loc==='kcdt'&&c6.gw)c6Girls(dt);if(loc==='steak'){if(c6.waiter)mv(waiter,dt);if(jay.tx!=null)mv(jay,dt)}if(nose&&mode==='nose')nose.m=Math.max(0,nose.m-dt*.32);if(nose)nose.pop=Math.max(0,nose.pop-dt*(nose.lv>=3?.6:1.1));noseFx(dt);if(shakeT>0)shakeT-=dt;
  if(loc!=='roof')wobT=sick&&(loc==='living'||loc==='entry'||QXQ[loc])?.45:(loc==='trucks'&&tw&&tw.bleh)?.7:(loc==='church8'&&mode==='stand'&&c8.st)?c8.st.fa*1.3+(c8.st.ft>0?1.6:0):0;
  if(ndl&&mode==='needle'&&!ndl.done){ndl.t+=dt;const p=(ndl.t*165)%344;ndl.pos=p<172?p:344-p}
  if(swab){swab.t+=dt;if(swab.t>2.6&&!swab.d){swab.d=1;swabDone()}}
