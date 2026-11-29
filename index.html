@@ -238,7 +238,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.24.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.24.1</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2476,38 +2476,133 @@ function qxL2(id){const d=qx.d,n=lv.night;const L={
 /* ---- the handwashing song: scrub while singing Happy Birthday twice (the official 20 seconds) ---- */
 const QLY=['Happy birthday to you','Happy birthday to you','Happy birthday dear Abigail','Happy birthday to youuu'];
 const WLINE=1.9;
-function qWashStart(){mode='wash';const G=[];for(let i=0;i<10;i++)G.push({x:-12+((i*7)%25),y:-3+((i*5)%7),ph:i*.7,dead:0});
- qx.wash={t:-.3,taps:0,bub:[],ln:-1,G,rub:-9,clean:null};abi.dir='u';setHud('Tap fast to scrub the germs off!');sfx('faucet')}
-/* ---- washing up: a close-up of the sink; each tap scrubs a spot of goulash off, clean dishes go on the rack ---- */
-function dishStart(){mode='dish';const mk=(k,n)=>{const sp=[];for(let i=0;i<n;i++)sp.push({x:((i*5+3)%9)-4,y:((i*3)%5)-2});return {k,sp}};
- qx.dish={t:0,D:[mk('pot',4),mk('plate',3),mk('plate',3),mk('mug',2),mk('mug',2)],i:0,scr:-9,cl:-9,done:null};setHud('Tap to scrub the dishes!');sfx('faucet')}
-function dishTap(){const W=qx&&qx.dish;if(!W||W.done!=null)return;const D=W.D[W.i];if(!D)return;W.scr=T;sfx('scrub');D.sp.pop();sfx('pop');
- if(!D.sp.length){W.i++;W.cl=T;sfx('ding');if(W.i>=W.D.length)W.done=T}}
-function dishUpd(dt){const W=qx.dish;if(!W)return;W.t+=dt;if(W.done!=null&&T-W.done>.9){qx.dish=null;qx.dishDone=1;mode='qx';setHud(qx.hud);sfx('chime');
- say([{n:'Abigail',t:qx.d===3?'(The goulash pot is spotless. It took three rounds of scrubbing and one stern talking-to.)':['(All clean. Morgan owes me. Morgan will never pay.)','(Dishes done. I can see the bottom of the sink again. It’s beautiful.)','(Every mug in the apartment: clean. Give it an hour.)'][qx.d%3]}])}}
-function dishCloseup(W,t){const X=8,Y=16,Wd=64,Hd=40,cxm=X+Wd/2,cym=Y+22,rub=T-W.scr<.2,ox=rub?Math.round(Math.sin(T*40)*2):0;
- r(X-2,Y-2,Wd+4,Hd+4,'#2b1830');r(X-1,Y-1,Wd+2,Hd+2,'#ffffff');r(X,Y,Wd,Hd,'#e8dcc0');for(let x=X+5;x<X+Wd;x+=8)r(x,Y,1,Hd-12,'#d8caa8');
- // sink full of soapy water, the tap, the drying rack on the right and the dirty pile on the left
- r(X+12,Y+24,40,14,'#c8ccd4');r(X+13,Y+25,38,12,'#a8c4d8');for(let i=0;i<9;i++)disc(X+15+i*4,Y+26+(i%2),1+(i%2),'#ffffff',.9);r(X+45,Y+2,3,10,'#b8b8c0');r(X+42,Y+2,9,2,'#c8c8d0');r(X+45,Y+11,3,1,'#8a8a96');
- r(X+Wd-11,Y+14,9,1,'#8a8a96');r(X+Wd-11,Y+28,9,1,'#8a8a96');for(let i=0;i<4;i++)r(X+Wd-11+i*3,Y+14,1,15,'#8a8a96');
- const clean=W.D.slice(0,W.i);clean.forEach((d,j)=>{const yy=Y+26-j*3;r(X+Wd-10,yy,7,2,d.k==='pot'?'#5a5a66':d.k==='mug'?'#7ac8b8':'#ffffff');r(X+Wd-10,yy,7,1,'#ffffff')});
- W.D.slice(W.i+1).forEach((d,j)=>{const yy=Y+30-j*3;r(X+2,yy,8,2,d.k==='pot'?'#5a5a66':d.k==='mug'?'#e8a8b8':'#f4f0e8');r(X+3,yy,2,1,'#c87a3a')});
- // the dish being scrubbed, with spots of goulash still on it
- const D=W.D[W.i],k=Math.min(1,(T-W.cl)/.25);if(D){const dx=Math.round((1-k)*-14);const x0=cxm+dx+ox,y0=cym;
-  const OL='#6a5a4a';if(D.k==='pot')r(x0-10,y0-6,24,11,OL);else if(D.k==='plate'){r(x0-9,y0-4,18,8,OL);r(x0-8,y0-5,16,10,OL)}else r(x0-5,y0-5,12,10,OL);
-  if(D.k==='pot'){r(x0-9,y0-5,18,9,'#5a5a66');r(x0-9,y0-5,18,1,'#7a7a86');r(x0-8,y0-4,16,6,'#3a3a44');r(x0+9,y0-3,4,2,'#3a3a44')}
-  else if(D.k==='plate'){r(x0-8,y0-3,16,6,'#f4f0e8');r(x0-7,y0-4,14,1,'#f4f0e8');r(x0-7,y0+3,14,1,'#d8d0c0');r(x0-5,y0-2,10,4,'#ffffff')}
-  else{r(x0-4,y0-4,8,8,'#e8a8b8');r(x0-4,y0-4,8,1,'#f8c8d4');r(x0+4,y0-2,2,4,'#e8a8b8');r(x0-3,y0-3,6,1,'#7a4a3a')}
-  D.sp.forEach(p=>{r(x0+p.x,y0+p.y,2,1,'#c8642a');r(x0+p.x,y0+p.y+1,1,1,'#a8501e')});
-  // the sponge
-  r(x0+4-ox*2,y0-8,6,3,'#ffd86b');r(x0+4-ox*2,y0-6,6,1,'#6ac04a');if(rub)for(let i=0;i<4;i++)disc(x0+2+i*2,y0-9-(i%2),1,'#ffffff',.95)}
- if(T-W.cl<.4){cx.globalAlpha=1-(T-W.cl)/.4;for(let i=0;i<5;i++)r(X+Wd-14+i*2,Y+10-(i%2)*3,1,1,'#ffffff');cx.globalAlpha=1}
- const left=W.D.length-W.i;txt(left?'DISHES '+left:'DONE!',X+3,Y+3,left?'#6a4a2a':'#c2417a',1)}
-function qWashTap(){const W=qx&&qx.wash;if(!W||W.clean!=null)return;W.taps++;W.rub=T;sfx('scrub');const g=W.G.find(q=>!q.dead);if(g){g.dead=T;sfx('pop');if(W.G.every(q=>q.dead))W.clean=W.t}for(let i=0;i<2;i++)W.bub.push({x:36+Math.random()*8,y:70+Math.random()*4,vy:-6-Math.random()*8,vx:(Math.random()-.5)*6,l:1+Math.random(),r:1+Math.random()*1.5})}
-function qWashUpd(dt){const W=qx.wash;if(!W)return;W.t+=dt;W.bub.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt});W.bub=W.bub.filter(b=>b.l>0);
- const ln=Math.floor(W.t/WLINE);if(ln>=0&&ln!==W.ln&&ln<4){W.ln=ln;cap('♪ '+QLY[ln]+' ♪')}
- const end=W.clean!=null?Math.max(W.clean+.8,Math.min(W.t,4*WLINE)):4*WLINE;
- if(W.t>=end){const ok=W.clean!=null;qx.wash=null;cap('');setHud(qx.hud);mode='qx';try{musUpdate()}catch(e){}sfx(ok?'chime':'blip');say([{n:'Abigail',t:ok?'(Squeaky clean. Every last germ, gone. Happy birthday to me.)':'(...Good enough. Germs, beware.)'}]);qbMark('wash')}}
+/* ---- sink close-ups (hand washing, dishes): optional side games, never scored. Both are drawn full screen on QMC
+   and zoom in from the sink, the same way the goulash pot does. ---- */
+const QMC=document.createElement('canvas');QMC.width=160;QMC.height=288;
+function qmXY(CX,CY){const b=(CR=dv.getBoundingClientRect());return [(CX-b.left)/sc,(CY-b.top)/sc]}
+function qmShow(draw,G,t,sx,sy){const m=cx;cx=QMC.getContext('2d');cx._c=null;try{draw(G,t)}finally{cx=m;cx._c=null}
+ let k=1;if(G.ph==='in')k=Math.min(1,G.t/.6);else if(G.ph==='out')k=1-Math.min(1,G.t/.6);const e=k*k*(3-2*k),z=.12+.88*e,px=sx+(80-sx)*e,py=sy+(144-sy)*e;
+ cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=Math.min(1,e*1.6);cx.imageSmoothingEnabled=false;cx.drawImage(QMC,Math.round(px-80*z),Math.round(py-144*z),Math.round(160*z),Math.round(288*z));cx.globalAlpha=1;cx.restore();cx._c=null}
+function qmPanel(a,b){r(8,20,144,b?27:16,'rgba(20,10,30,.8)');txt(a,80-a.length*2,24,'#ffd86b',1);if(b)txt(b,80-b.length*2,35,'#ffffff',1)}
+function qmMsg(s,y,c,on){if(!on)return;const w=s.length*4;r(78-w/2,y-3,w+4,13,'rgba(20,10,30,.75)');txt(s,80-w/2,y,c,1)}
+['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>dv.addEventListener(ev,e=>{if(mode==='wash'||mode==='dish'){e.preventDefault();const L=[...e.touches].map(q=>({id:q.identifier,p:qmXY(q.clientX,q.clientY)}));mode==='wash'?washTouches(L):dishTouches(L)}},{passive:false}));
+let qmMouse=0;const qmM=e=>{const L=[{id:'m',p:qmXY(e.clientX,e.clientY),mouse:1}];mode==='wash'?washTouches(L):dishTouches(L)};
+dv.addEventListener('pointerdown',e=>{if((mode==='wash'||mode==='dish')&&e.pointerType!=='touch'){qmMouse=1;qmM(e)}});
+dv.addEventListener('pointermove',e=>{if((mode==='wash'||mode==='dish')&&qmMouse&&e.pointerType!=='touch')qmM(e)});
+addEventListener('pointerup',e=>{if(qmMouse&&e.pointerType!=='touch'){qmMouse=0;if(mode==='wash')washTouches([]);else if(mode==='dish')dishTouches([])}});
+
+/* ---- hand washing: one thumb per hand. Slide them up and down in opposite directions and the hands rub together;
+   the germs come off as the scrubbing adds up, while everyone sings Happy Birthday. ---- */
+const WRUB=460;
+function qWashStart(){mode='wash';hold=0;setHud('');abi.dir='u';
+ const G=[[0,-12,-22],[0,4,-2],[0,-7,10],[0,11,-16],[1,12,-21],[1,-4,-4],[1,8,10],[1,-11,-15]].map(([s,x,y],i)=>({s,x,y,ph:i*.8,dead:0}));
+ const F=[];for(let i=0;i<44;i++){const s=i%2,a=i*2.399;F.push({s,x:(s?-14:14)+Math.round(Math.cos(a)*(5+(i%5)*3.6)),y:Math.round(Math.sin(a)*(6+(i%7)*3.2))-6,r:1+(i%3)})}
+ qx.wash={ph:'in',t:0,st:0,h:[0,0],hp:[0,0],v:[0,0],mv:[0,0],tk:{},th:[0,0],rub:0,rt:-9,G,F,ln:-1,same:0,one:0,hint:null,sc:0,clean:null};sfx('faucet')}
+function washTouches(L){const W=qx&&qx.wash;if(!W)return;const seen={};
+ L.forEach(q=>{let k=W.tk[q.id];if(!k)k=W.tk[q.id]={s:q.p[0]<80?0:1,y:q.p[1],m:q.mouse};const dy=q.p[1]-k.y;k.y=q.p[1];seen[q.id]=1;
+  if(W.ph==='play'){if(k.m){W.mv[0]+=dy;W.mv[1]-=dy}else W.mv[k.s]+=dy}});
+ for(const id in W.tk)if(!seen[id])delete W.tk[id];W.th=[0,0];for(const id in W.tk){const k=W.tk[id];if(k.m)W.th=[1,1];else W.th[k.s]=1}}
+function qWashUpd(dt){const W=qx.wash;if(!W)return;W.t+=dt;
+ if(W.ph==='in'){if(W.t>.6){W.ph='play';W.t=0}return}
+ if(W.ph==='out'){if(W.t>.6)qWashEnd();return}
+ W.st+=dt;const ln=Math.floor(W.st/WLINE)%4;if(ln!==W.ln){W.ln=ln;cap('♪ '+QLY[ln]+' ♪')}
+ for(let i=0;i<2;i++){W.hp[i]=W.h[i];W.h[i]=Math.max(-20,Math.min(20,W.h[i]+W.mv[i]));W.mv[i]=0;W.v[i]+=((W.h[i]-W.hp[i])/Math.max(dt,.001)-W.v[i])*Math.min(1,dt*10)}
+ if(W.ph==='play'){const [a,b]=W.v,lo=Math.min(Math.abs(a),Math.abs(b)),hi=Math.max(Math.abs(a),Math.abs(b));
+  if(a*b<0&&lo>8){W.rub+=Math.min(lo,140)*dt;W.rt=T;W.same=Math.max(0,W.same-dt);W.one=0;W.sc-=dt;if(W.sc<=0){sfx('scrub');W.sc=.24}}
+  else if(a*b>0&&lo>12)W.same+=dt;
+  else if(hi>12&&lo<3)W.one+=dt;
+  if(W.same>.5)W.hint={s:'OPPOSITE WAYS!',t:T},W.same=0;
+  if(W.one>.7)W.hint={s:W.th[0]&&W.th[1]?'MOVE BOTH THUMBS!':'USE BOTH THUMBS!',t:T},W.one=0;
+  const per=WRUB/W.G.length;W.G.forEach((g,i)=>{if(!g.dead&&W.rub>=per*(i+1)){g.dead=T;sfx('pop')}});
+  if(W.G.every(g=>g.dead)){W.ph='done';W.t=0;W.clean=T;cap('');sfx('chime')}
+  else if(W.st>12*WLINE){W.ph='out';W.t=0;cap('');sfx('whoosh')}}
+ if(W.ph==='done'&&W.t>1.2){W.ph='out';W.t=0;sfx('whoosh')}}
+function qWashEnd(){const W=qx.wash,ok=W.clean!=null;qx.wash=null;cap('');setHud(qx.hud);mode='qx';try{musUpdate()}catch(e){}sfx(ok?'chime':'blip');
+ say([{n:'Abigail',t:ok?'(Squeaky clean. Every last germ, gone. Happy birthday to me.)':'(...Good enough. Germs, beware.)'}]);qbMark('wash')}
+function washHand(sd,hx,hy,sk,top){const R=[],a=(x,y,w,h,c)=>R.push([x,y,w,h,c]),sd2=sh(sk,.86),nl=mixC(sk,'#ffffff',.38);
+ // forearm, angling down and out to the bottom of the screen, sleeve pushed up
+ for(let y=hy+12;y<292;y+=2){const k=y-(hy+12),xc=Math.round(hx+sd*k*.42),c=k<38?sk:k<45?sh(top,1.18):top;a(xc-13,y,26,2,c);a(sd<0?xc-13:xc+10,y,3,2,k<38?sd2:sh(top,.8))}
+ // back of the hand, four fingers up, thumb crossing over toward the other hand
+ a(hx-16,hy-8,32,24,sk);a(sd<0?hx-16:hx+13,hy-7,3,22,sd2);a(hx-15,hy-8,30,1,sh(sk,1.06));a(hx-10,hy+6,20,1,sh(sk,.93));
+ [14,19,22,19].forEach((L,i)=>{const x=sd<0?hx-16+i*8:hx+9-i*8,y=hy-8-L;a(x,y,7,L+1,sk);a(x+1,y+1,5,4,nl);a(x+1,y+1,5,1,mixC(sk,'#ffffff',.6));a(x,y+Math.round(L*.5),7,1,sh(sk,.9));a(sd<0?x:x+6,y+5,1,L-4,sh(sk,.93))});
+ a(sd<0?hx+12:hx-22,hy-3,10,14,sk);a(sd<0?hx+17:hx-24,hy-13,7,12,sk);a(sd<0?hx+18:hx-23,hy-12,5,4,nl);a(sd<0?hx+12:hx-22,hy+10,10,1,sh(sk,.88));
+ R.forEach(([x,y,w,h])=>r(x-1,y-1,w+2,h+2,'#4a2e24'));R.forEach(([x,y,w,h,c])=>r(x,y,w,h,c))}
+function washScene(W,t){const sk=abi.skin,top=abi.top||'#dca556',rub=T-W.rt<.15,ox=rub?(Math.floor(T*24)%2):0;
+ // tiles, the tap and a big white basin
+ r(0,0,160,288,'#cfe4e4');for(let y=0;y<124;y+=12){r(0,y,160,1,'#b8d0d0');for(let x=((y/12)%2)*6;x<160;x+=12)r(x,y,1,12,'#b8d0d0')}r(0,122,160,3,'#a8c8c8');
+ ell(80,222,80,70,'#c8d0d8');ell(80,220,78,68,'#ffffff');ell(80,226,66,56,'#e4ecf0');ell(80,232,56,44,'#d4e0e6');ell(80,246,7,4,'#8a96a2');ell(80,245,5,2,'#5a6672');
+ r(66,44,28,8,'#a8a8b4');r(66,44,28,2,'#e0e0e8');r(76,52,9,18,'#b8b8c4');r(76,52,2,18,'#e0e0e8');r(75,68,11,3,'#8a8a96');r(52,40,12,5,'#c8c8d0');r(96,40,12,5,'#c8c8d0');
+ const hy0=160+W.h[0],hy1=160+W.h[1],wy=Math.min(hy0,hy1)-32;
+ for(let y=71;y<wy;y++)r(79,y,3,1,(y+Math.floor(t*18))%4?'#9ad8ff':'#e8f8ff');
+ for(let i=0;i<4;i++){const k=(t*2.2+i/4)%1;disc(Math.round(80+(i-1.5)*6*k),Math.round(wy+k*6),1,'#bfe8ff',1-k)}
+ washHand(-1,64-ox,hy0,sk,top);washHand(1,96+ox,hy1,sk,top);
+ // suds build up with the scrubbing and ride along with each hand
+ const nf=Math.round(W.F.length*Math.min(1,W.rub/WRUB*1.25));for(let i=0;i<nf;i++){const f=W.F[i],x=Math.round((f.s?96+ox:64-ox)+f.x),y=Math.round((f.s?hy1:hy0)+f.y+Math.sin(t*3+i)*.6);disc(x,y,f.r,'#ffffff',.95);r(x-f.r+1,y-f.r+1,1,1,'#dff4ff')}
+ // germs: wobbly green blobs that pop when the rubbing gets them
+ W.G.forEach(g=>{const hx=g.s?96+ox:64-ox,hy=g.s?hy1:hy0,x=hx+g.x,y=Math.round(hy+g.y+Math.sin(t*6+g.ph)*.8);
+  if(!g.dead){const w=Math.round(Math.sin(t*9+g.ph));r(x-4,y-3,8,7,'#2a4a1a');r(x-3,y-4,6,9,'#2a4a1a');r(x-3,y-3,6,7,'#6ac04a');r(x-4,y-2,8,5,'#6ac04a');r(x-3,y-3,4,1,'#9ae07a');r(x-2,y-1,1,2,'#1a2a10');r(x+1,y-1,1,2,'#1a2a10');r(x-1,y+2,3,1,'#3a7a2a');r(x-6,y+w,2,1,'#2a4a1a');r(x+4,y-w,2,1,'#2a4a1a');r(x-2,y+5,1,1+Math.max(0,w),'#2a4a1a');r(x+1,y+5,1,1+Math.max(0,-w),'#2a4a1a')}
+  else{const k=(T-g.dead)/.4;if(k<1){cx.globalAlpha=1-k;const d=Math.round(2+k*7);[[d,0],[-d,0],[0,d],[0,-d],[d*.7,d*.7],[-d*.7,-d*.7],[d*.7,-d*.7],[-d*.7,d*.7]].forEach(([u,v])=>r(Math.round(x+u),Math.round(y+v),1,1,'#ffffff'));cx.globalAlpha=1}}});
+ const left=W.G.filter(g=>!g.dead).length;qmPanel('WASH YOUR HANDS',left?'GERMS LEFT '+left:'ALL CLEAN!');
+ if(W.ph==='done'){for(let i=0;i<10;i++){const k=(t*.8+i/10)%1,x=30+(i*37)%100,y=170-k*70;cx.globalAlpha=1-k;r(x,Math.round(y),1,3,'#ffffff');r(x-1,Math.round(y)+1,3,1,'#ffffff');cx.globalAlpha=1}const s='SQUEAKY CLEAN!';txt(s,80-s.length*4+1,95,'#1a0a10',2);txt(s,80-s.length*4,94,'#c2417a',2)}
+ // how to play: a thumb pad in each bottom corner, sliding opposite ways
+ if(W.ph==='play'&&W.rub<70){const o=Math.round(Math.sin(t*4.5)*9),PY=206;[[26,o],[134,-o]].forEach(([x,d],i)=>{disc(x,PY,18,'#1a0a20',.5);if(W.th[i])disc(x,PY,20,'#ffd86b',.3);
+   for(let k=0;k<5;k++){r(x-k-1,PY-27+k,2*k+3,1,'#4a2e24');r(x-k-1,PY+27-k,2*k+3,1,'#4a2e24')}for(let k=0;k<4;k++){r(x-k,PY-25+k,2*k+1,1,'#ffffff');r(x-k,PY+25-k,2*k+1,1,'#ffffff')}
+   const y=PY+d;r(x-5,y-8,10,16,'#4a2e24');r(x-4,y-9,8,18,'#4a2e24');r(x-4,y-7,8,14,sk);r(x-3,y-8,6,16,sk);r(x-2,y-7,4,5,mixC(sk,'#ffffff',.4))});
+  qmMsg('USE BOTH THUMBS',54,'#ffd86b',1);qmMsg('SLIDE THEM OPPOSITE WAYS',67,'#ffffff',1)}
+ if(W.hint&&T-W.hint.t<1.2)qmMsg(W.hint.s,100,'#ff9a7a',Math.floor((T-W.hint.t)*5)%2===0)}
+
+/* ---- washing up: rub the sponge in little circles over each bit of mess. Three dishes, one after the other. ---- */
+const DISHQ=[{k:'pot',S:[[-22,-14,9],[16,-18,8],[20,12,10],[-14,16,8]]},{k:'plate',S:[[-20,-8,8],[16,-16,7],[4,18,9]]},{k:'mug',S:[[-7,-6,8],[8,6,6]]}];
+function dishStart(){mode='dish';hold=0;setHud('');
+ qx.dish={ph:'in',t:0,D:DISHQ.map(d=>({k:d.k,S:d.S.map(([x,y,r],i)=>({x,y,r,dirt:1,sd:i*1.7+r,cl:0}))})),i:0,out:-1,tp:null,pa:null,ps:null,rot:0,rt:-9,foam:[],moved:0,sc:0};sfx('faucet')}
+function dishTouches(L){const W=qx&&qx.dish;if(!W)return;const q=L[0];if(!q){W.tp=null;W.pa=null;W.ps=null;return}
+ const p=[q.p[0],q.p[1]-10];W.tp=p;if(W.ph!=='play')return;const D=W.D[W.i];if(!D)return;
+ let best=null,bd=1e9;D.S.forEach(s=>{if(s.dirt<=0)return;const d=Math.hypot(p[0]-80-s.x,p[1]-150-s.y);if(d<s.r+16&&d<bd){bd=d;best=s}});
+ if(!best||bd<1.5){W.pa=null;W.ps=best;return}
+ const a=Math.atan2(p[1]-150-best.y,p[0]-80-best.x);
+ if(W.ps===best&&W.pa!=null){let d=a-W.pa;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
+  if(Math.abs(d)<1.4){const same=Math.abs(W.rot)<.3||Math.sign(d)===Math.sign(W.rot);W.rot=W.rot*.85+d;
+   if(same){best.dirt=Math.max(0,best.dirt-Math.abs(d)/(6.283*1.4));W.moved+=Math.abs(d);W.rt=T;if(Math.random()<.5)W.foam.push({x:p[0]+(Math.random()-.5)*14,y:p[1]+(Math.random()-.5)*10,r:1+(Math.random()*2|0),l:1+Math.random()});
+    if(best.dirt<=0){best.cl=T;sfx('pop');if(D.S.every(s=>s.dirt<=0)){W.ph='swap';W.t=0;W.out=W.i;sfx('ding')}}}}}
+ W.pa=a;W.ps=best}
+function dishUpd(dt){const W=qx.dish;if(!W)return;W.t+=dt;
+ W.foam.forEach(f=>f.l-=dt*.5);W.foam=W.foam.filter(f=>f.l>0).slice(-70);
+ if(T-W.rt<.12){W.sc-=dt;if(W.sc<=0){sfx('scrub');W.sc=.2}}
+ if(W.ph==='in'&&W.t>.6){W.ph='play';W.t=0}
+ else if(W.ph==='swap'){if(W.out===W.i&&W.t>=.4){W.i++;W.pa=null;W.ps=null;W.rot=0;if(W.i>=W.D.length){W.ph='done';W.t=0;sfx('chime')}}else if(W.t>=.85){W.ph='play';W.t=0}}
+ else if(W.ph==='done'&&W.t>1.2){W.ph='out';W.t=0;sfx('whoosh')}
+ else if(W.ph==='out'&&W.t>.6){qx.dish=null;qx.dishDone=1;mode='qx';setHud(qx.hud);
+  say([{n:'Abigail',t:qx.d===3?'(The goulash pot is spotless. It took three rounds of scrubbing and one stern talking-to.)':['(All clean. Morgan owes me. Morgan will never pay.)','(Dishes done. I can see the bottom of the sink again. It’s beautiful.)','(Every mug in the apartment: clean. Give it an hour.)'][qx.d%3]}])}}
+function dishDraw(D,x0,y0,t){const MC={pot:['#5a2410','#8a3a1e'],plate:['#a8501e','#c8642a'],mug:['#5a3a20','#8a5a3a']}[D.k];
+ if(D.k==='pot'){r(x0-66,y0-5,16,10,'#2a2a32');r(x0-65,y0-4,14,8,'#4a4a56');r(x0+50,y0-5,16,10,'#2a2a32');r(x0+51,y0-4,14,8,'#4a4a56');
+  ell(x0,y0,53,47,'#2a2a32');ell(x0,y0,51,45,'#7a7a88');ell(x0,y0,46,40,'#2e2e38');ell(x0,y0,44,38,'#3e3e4a');ell(x0-8,y0-8,26,20,'#46465a')}
+ else if(D.k==='plate'){ell(x0,y0,57,51,'#b8b0a0');ell(x0,y0,56,50,'#f6f2ea');ell(x0,y0,41,36,'#e2dcd0');ell(x0,y0,40,35,'#fbf9f4');
+  for(let i=0;i<28;i++){const a=i/28*6.283;r(Math.round(x0+Math.cos(a)*48)-1,Math.round(y0+Math.sin(a)*43)-1,2,2,'#6a8ac8')}}
+ else{r(x0+30,y0-12,16,24,'#7a3a50');r(x0+32,y0-10,12,20,'#e8a8b8');r(x0+35,y0-7,6,14,'#a8aeb8');
+  ell(x0,y0,36,36,'#7a3a50');ell(x0,y0,34,34,'#e8a8b8');ell(x0,y0,28,28,'#c8788e');ell(x0,y0,27,27,'#fbf6f2');ell(x0+2,y0+3,24,24,'#f0e8e2')}
+ // the mess, fading as it's scrubbed off
+ D.S.forEach(s=>{const x=x0+s.x,y=y0+s.y;if(s.dirt>0){const k=s.dirt,rr=Math.max(1,Math.round(s.r*(.45+.55*k))),al=.3+.7*k;
+   disc(x,y,rr,MC[0],al);disc(x+Math.round(Math.cos(s.sd)*rr*.6),y+Math.round(Math.sin(s.sd)*rr*.5),Math.max(1,Math.round(rr*.6)),MC[1],al);disc(x-Math.round(Math.cos(s.sd*2)*rr*.7),y+Math.round(Math.sin(s.sd*3)*rr*.6),Math.max(1,Math.round(rr*.45)),MC[0],al);
+   if(k>.5)r(x-1,y-Math.round(rr*.5),2,1,'rgba(255,255,255,.35)')}
+  else if(T-s.cl<.6){const k=(T-s.cl)/.6;cx.globalAlpha=1-k;const d=Math.round(3+k*8);r(x-d,y,2,1,'#ffffff');r(x+d-1,y,2,1,'#ffffff');r(x,y-d,1,2,'#ffffff');r(x,y+d-1,1,2,'#ffffff');r(x-1,y-1,3,3,'#ffffff');cx.globalAlpha=1}})}
+function dishScene(W,t){
+ // looking down into the kitchen sink: steel basin, a bit of soapy water, the tap at the top
+ r(0,0,160,288,'#e8dcc0');r(0,0,160,2,'#d8caa8');r(6,46,148,226,'#8a909c');r(8,48,144,222,'#a8aeb8');for(let y=52;y<268;y+=5)r(10,y,140,1,'#b2b8c2');
+ r(12,232,136,34,'#9fc4d8');for(let i=0;i<14;i++)disc(16+i*10,232+(i%3),2+(i%2),'#ffffff',.9);ell(80,252,7,4,'#6a707c');
+ r(68,26,24,8,'#a8a8b4');r(68,26,24,2,'#e0e0e8');r(76,34,8,20,'#b8b8c4');r(76,34,2,20,'#e0e0e8');r(74,52,12,3,'#8a8a96');
+ for(let y=56;y<70;y++)r(79,y,2,1,(y+Math.floor(t*18))%4?'#9ad8ff':'#e8f8ff');
+ // the dish being washed, sliding off to the rack when it's done and the next one sliding in
+ let x0=80;if(W.ph==='swap'){const k=W.t<.4?W.t/.4:(W.t-.4)/.45;x0=W.t<.4?80+Math.round(k*k*150):80-Math.round((1-k)*(1-k)*150)}
+ if(W.ph==='done'){const k=Math.min(1,W.t/.4);x0=80+Math.round(k*k*150)}
+ const D=W.D[Math.min(W.i,W.D.length-1)];if(W.ph!=='done')dishDraw(D,x0,150,t);
+ W.foam.forEach(f=>disc(Math.round(f.x),Math.round(f.y),f.r,'#ffffff',Math.min(.95,f.l)));
+ // the sponge follows your finger, a little above it so you can see what you're scrubbing
+ const sp=W.tp&&W.ph==='play'?W.tp:[130,214],rub=T-W.rt<.12,jx=rub?(Math.floor(T*30)%2):0,sx=Math.round(sp[0])-10+jx,sy=Math.round(sp[1])-7;
+ r(sx-1,sy-1,22,16,'#5a4a2a');r(sx,sy,20,4,'#4aa04a');r(sx,sy+3,20,1,'#3a8a3a');r(sx,sy+4,20,10,'#ffd86b');[[3,7],[9,9],[15,6],[6,11],[13,11],[17,10]].forEach(([u,v])=>r(sx+u,sy+v,1,1,'#e0b040'));
+ // hint: a dotted circle spinning around the first bit of mess until you get the idea
+ if(W.ph==='play'&&W.moved<3){const s=D.S.find(q=>q.dirt>0);if(s){const R=s.r+9;for(let i=0;i<10;i++){const a=t*3+i/10*6.283;r(Math.round(80+s.x+Math.cos(a)*R),Math.round(150+s.y+Math.sin(a)*R),i<3?2:1,i<3?2:1,'#ffffff')}}qmMsg('RUB IN CIRCLES ON THE MESS',262,'#ffd86b',1)}
+ qmPanel('WASH THE DISHES',W.ph==='done'?'ALL DONE!':'DISH '+(Math.min(W.i,W.D.length-1)+1)+' OF '+W.D.length);
+ if(W.ph==='done'){for(let i=0;i<10;i++){const k=(t*.8+i/10)%1,x=30+(i*37)%100,y=180-k*70;cx.globalAlpha=1-k;r(x,Math.round(y),1,3,'#ffffff');r(x-1,Math.round(y)+1,3,1,'#ffffff');cx.globalAlpha=1}const s='SPARKLING!';txt(s,80-s.length*4+1,131,'#1a0a10',2);txt(s,80-s.length*4,130,'#c2417a',2)}}
 /* ---- Night 6: stir the goulash. The camera dives into the pot; drag in circles to keep it moving while it heats.
    Stop stirring and the bottom starts to catch; whip it round too fast and it slops over the side. ---- */
 const STC=document.createElement('canvas');STC.width=160;STC.height=288;const PX=80,PY=150,PRX=62,PRY=41;
@@ -2668,7 +2763,7 @@ function lvPuzzleMat(t){const S=QSV.get(),k=Math.min(8,S.pz.length),N=Math.round
 const QPO=(()=>{const E=[],I=[];for(let i=0;i<48;i++){const x=i%12,y=(i/12)|0;(x===0||y===0||x===11||y===3?E:I).push(i)}let s=7;const R=()=>(s=(s*9301+49297)%233280)/233280;I.sort(()=>R()-.5);return E.concat(I)})();
 function qPuzCol(x,y){if(y===3)return x%3?'#5aaa5a':'#ff9ccb';if(x>=4&&x<=8&&y>=1){return y===1&&(x===4||x===8)?'#c8843a':x===6&&y===2?'#f4ecd8':'#d89a4a'}return y===0?'#9ad0f0':'#bfe6ff'}
 /* ---- close-ups drawn over the room (the jigsaw) ---- */
-function qxOverlay(t){if(!qx)return;if(qx.wash)washCloseup(qx.wash,t);if(qx.dish)dishCloseup(qx.dish,t);if(qx.stir)stirDraw(t);if(qx.th)thDraw(t);if(qx.pcard&&!dlg)qx.pcard=null;if(!qx.pcard)return;const S=QSV.get(),k=Math.min(8,S.pz.length),a=Math.min(1,(T-qx.pcard)/.25);
+function qxOverlay(t){if(!qx)return;if(qx.wash)qmShow(washScene,qx.wash,t,80,162);if(qx.stir)stirDraw(t);if(qx.th)thDraw(t);if(qx.pcard&&!dlg)qx.pcard=null;if(!qx.pcard)return;const S=QSV.get(),k=Math.min(8,S.pz.length),a=Math.min(1,(T-qx.pcard)/.25);
  // the puzzle card: painted at full strength off-screen first (so the finished picture never shows through the missing pieces while it fades in),
  // then laid over the middle of whatever part of the room the camera is looking at
  const cm=loc==='living'?Math.round(CAMX):0;cx.save();cx.translate(cm,0);cx.globalAlpha=.55*a;r(0,0,80,144,'#1a1028');cx.globalAlpha=1;
@@ -2726,29 +2821,11 @@ function vMBath(t){const n=lv.night,W=qx&&qx.wash;
  r(53,46,14,1,'#b8b8c0');r(54,47,12,10,'#ff9ccb');r(54,47,12,1,'#ffc0dc');
  [[4,0],[3,4],[2,8],[1,12]].forEach(([c,o],j)=>{for(let i=0;i<c;i++){const x=67+i*4+j*2,y=94-j*4-4;r(x,y,4,4,'#fbfbff');r(x+1,y+1,2,2,'#c8c8d0');r(x,y,4,1,'#ffffff')}});
  r(0,96,80,48,'#e8e8f0');for(let y=96;y<144;y+=6)for(let x=((y/6)%2)*6;x<80;x+=12)r(x,y,6,6,'#d8dce6');aoBand(96,0,80);aoUnder(56,98,9,.7);r(26,138,28,6,'#a8c8d8');
- if(W){for(let y=67;y<73;y++)r(40,y,1,1,(y+Math.floor(t*12))%2?'#9ad8ff':'#d0f0ff');W.bub.forEach(b=>{cx.globalAlpha=Math.min(1,b.l);disc(Math.round(b.x),Math.round(b.y),Math.round(b.r),'#ffffff',.9);cx.globalAlpha=1})}
+ if(W){for(let y=67;y<73;y++)r(40,y,1,1,(y+Math.floor(t*12))%2?'#9ad8ff':'#d0f0ff');}
  if(qx&&qx.room==='bath'){txt('HALLWAY',26,139,'#5a6a7a',1);qxAbi(t)}
 
  if(n){cx.globalAlpha=.22;r(0,0,80,144,'#0a0a30');cx.globalAlpha=1}qxOverlay(t)}
 /* the close-up: a little window at the top of the screen on her hands under the tap; every tap rubs them and pops a germ */
-function washCloseup(W,t){const X=8,Y=16,Wd=64,Hd=40,cxm=X+Wd/2,cym=Y+24,sk=abi.skin,rub=T-W.rub<.25,ox=rub?Math.round(Math.sin(T*40)*2):Math.round(Math.sin(t*3));
- r(X-2,Y-2,Wd+4,Hd+4,'#2b1830');r(X-1,Y-1,Wd+2,Hd+2,'#ffffff');r(X,Y,Wd,Hd,'#cfe4e4');for(let y=Y+3;y<Y+Hd;y+=6)r(X,y,Wd,1,'#b8d0d0');
- // basin and tap
- r(X+4,Y+30,Wd-8,10,'#f4f4f8');r(X+4,Y+30,Wd-8,1,'#ffffff');r(X+8,Y+33,Wd-16,5,'#d8e6ee');r(cxm-1,Y+2,3,6,'#b8b8c0');r(cxm-4,Y+2,9,2,'#c8c8d0');
- for(let y=Y+8;y<Y+30;y++)r(cxm,y,1,1,(y+Math.floor(t*14))%3?'#9ad8ff':'#e0f6ff');
- // two hands, rubbing over each other
- // two hands rubbing together over the basin: forearms in from each side, fingers interlaced in the middle
- const top=abi.top||'#dca556',hand=(side,dx,dy)=>{const sx=side<0?-1:1,px=cxm+sx*9+dx,py=cym+dy;
-  r(side<0?X:px+3,py-2,side<0?px-X-3:X+Wd-px-3,5,top);r(side<0?X:px+3,py+2,side<0?px-X-3:X+Wd-px-3,1,sh(top,.8));
-  r(px-3,py-3,7,7,sk);r(px-3,py+3,7,1,sh(sk,.85));r(px-3,py-3,7,1,sh(sk,1.06));r(px+(side<0?1:-3),py-4,3,1,sk);
-  for(let i=0;i<4;i++){const fy=py-3+i*2+(side<0?0:1);r(side<0?px+4:px-8,fy,5,1,sk);r(side<0?px+8:px-8,fy,1,1,sh(sk,.85))}};
- hand(-1,-ox,0);hand(1,ox,0);
- // foam builds up with every scrub
- const f=Math.min(16,W.taps*1.6|0);for(let i=0;i<f;i++){const a=i*2.4,rr=6+(i%4)*3;disc(Math.round(cxm+Math.cos(a)*rr),Math.round(cym+Math.sin(a)*rr*.45),1+(i%2),'#ffffff',.95)}
- // germs: little green blobs that wobble until scrubbed off
- W.G.forEach(g=>{const gx=Math.round(cxm+g.x+(g.x<0?ox*.5:-ox*.5)),gy=Math.round(cym+g.y+Math.sin(t*6+g.ph));if(!g.dead){r(gx-1,gy-1,3,3,'#6ac04a');r(gx-1,gy-1,3,1,'#8ae06a');r(gx-1,gy,1,1,'#1a2a10');r(gx+1,gy,1,1,'#1a2a10');r(gx-2,gy,1,1,'#4a9a3a');r(gx+2,gy-1,1,1,'#4a9a3a')}
-  else{const k=(T-g.dead)/.35;if(k<1){cx.globalAlpha=1-k;const d=Math.round(1+k*4);r(gx-d,gy,1,1,'#ffffff');r(gx+d,gy,1,1,'#ffffff');r(gx,gy-d,1,1,'#ffffff');r(gx,gy+d,1,1,'#ffffff');cx.globalAlpha=1}}});
- const left=W.G.filter(g=>!g.dead).length;txt(left?'GERMS '+left:'CLEAN!',X+3,Y+3,left?'#3a6a2a':'#c2417a',1);if(W.clean!=null){cx.globalAlpha=.5+.5*Math.sin(T*10);for(let i=0;i<6;i++)r(X+6+i*10,Y+12+(i%2)*6,1,1,'#ffffff');cx.globalAlpha=1}}
 /* ---- your room (yours and Hunter's) ---- */
 function qdItems(){return [...(qx&&qx.goal==='sw'&&qx.got!=='sw'?[{id:'sw',x:20,y:102,w:20,h:12,spot:[49,118],face:'l'}]:[]),...(qx&&qx.goal==='blanket'&&qx.got!=='blanket'?[{id:'blanket',x:6,y:98,w:34,h:18,spot:[49,118],face:'l'}]:[]),...(qx&&qx.cur0&&!qx.cur?[{id:'win',x:46,y:10,w:32,h:42,spot:[62,108],face:'u'}]:[]),{id:'bed',x:4,y:60,w:40,h:70,spot:[49,116],face:'l'},{id:'win',x:50,y:14,w:24,h:32,spot:[62,111]},{id:'stand',x:44,y:78,w:12,h:20,spot:[50,104],face:'u'},
  {id:'case',x:58,y:114,w:18,h:18,spot:[54,134],face:'r'},{id:'notes',x:55,y:86,w:25,h:24,spot:[64,111]},{id:'out',x:26,y:132,w:28,h:12,spot:[40,138],face:'d'}]}
@@ -2821,7 +2898,7 @@ function vMKit(t){const n=lv.night;r(0,0,80,96,'#f0e6c8');for(let y=60;y<96;y+=6
  if(fo){r(40,62,16,34,'#dcdce6');r(40,62,1,34,'#b8b8c8');r(57,63,16,32,'#fff8d8');r(58,72,14,1,'#e0d8c0');r(58,82,14,1,'#e0d8c0');r(60,66,5,5,'#f8e0a0');r(66,67,3,4,'#c83a3a');r(60,75,10,6,'#8a3a2a');r(62,85,4,8,'#f4f4f8');disc(64,78,10,'#fff8d0',.15)}
  r(0,96,80,48,'#e8e4dc');for(let y=96;y<144;y+=8)for(let x=((y/8)%2)*8;x<80;x+=16)r(x,y,8,8,'#d4ccc0');r(54,138,26,6,'#a0784e');
  qkBread(t);if(qx&&qx.room==='kitchen'){txt('LIVING',55,139,'#7a5a3a',1);qxAbi(t);qxOverlay(t)}
- if(n){cx.globalAlpha=.4;r(0,0,80,144,'#0a0a30');cx.globalAlpha=1}}
+ if(n){cx.globalAlpha=.4;r(0,0,80,144,'#0a0a30');cx.globalAlpha=1}if(qx&&qx.dish)qmShow(dishScene,qx.dish,t,42,162)}
 function qDay1(){qEx({d:1,lv:{mor:0,q:0,mb:1,box:'empty'},goal:'tpile',hud:'Day 1: Grab a tissue',intro:'Tap to walk around. Tap things to look at them.'},_qDay1)}
 function qNight1(){qEx({d:1,lv:{night:1,mor:0,q:0,mb:1},goal:'remote',hud:'Find the TV remote'},_qNight1)}
 function qDay3(){qEx({d:3,lv:{mor:0,q:0},goal:'door',hud:'Day 3: Someone knocked! Go to the door'},()=>fadeTo(_qDay3))}
@@ -11118,7 +11195,7 @@ function press2(CX,CY){
  if(c8Tap(sx,sy,x,y))return;
  if(mode==='album'){albumTap();return}
  if(mode==='broom'){broomTap();return}
- if(mode==='wash'){qWashTap();return}if(mode==='dish'){dishTap();return}
+ if(mode==='wash'||mode==='dish')return;
  if(mode==='stir'){stirPtr2(CX,CY,1);return}
  if(mode==='thermo'){hold=1;return}
  if(mode==='qx'){if(!dlg)qxTap(x,y);return}
