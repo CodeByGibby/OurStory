@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.27.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.28.0</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -1620,7 +1620,7 @@ const card=h=>{const m=/CHAPTER (\d)<\/span><br><br>([^<]*)(?:<br><br><span[^>]*
 function showEnd(h,p,btns,back){if(!back){try{GFX.wf=0;winFx()}catch(e){}sfx('fanfare')}if(/^CHAPTER|EPILOGUE/.test(h)){setLoc('newsbg');fd=0;fade=1}const e=$('end'),cm=h.match(/^CHAPTER (\d+)/);e.classList.remove('res','chp');
  if(cm){const n=+cm[1];CHEND=[h,p,btns,back&&CHEND&&CHEND[0]===h?CHEND[3]:chHints(n)];e.classList.add('chp');e.innerHTML='<h2>'+h+'</h2><p class="chc">'+p.replace(/<br><br>/,'<br>')+'</p>'+chRecap(n,CHEND[3])+'<div class="chb">'+btns+'</div>';
   e.querySelectorAll('button.mgr').forEach(b=>b.onclick=()=>{sfx('select');const i=+b.dataset.m,S=mgSnap();e.style.display='none';e.classList.remove('chp');mgLaunch(i);MGM.ret={S,pm:'end',cont:()=>showEnd(CHEND[0],CHEND[1],CHEND[2],1)}});
-  if(!back&&crzJustUnlocked())setTimeout(()=>{if(e.style.display!=='none')crzCelebrate(1)},1800)}
+  if(!back){const CU=crzJustUnlocked(),CW=crownJustUnlocked();if(CU&&CW)CROWNQ=1;if(CU)setTimeout(()=>{if(e.style.display!=='none')crzCelebrate(1)},1800);else if(CW)setTimeout(()=>{if(e.style.display!=='none')crownCelebrate()},1800)}}
  else e.innerHTML='<h2>'+h+'</h2><p>'+p+'</p>'+btns;e.style.display='flex';mode='end'}
 /* ---------- the chapter card: this chapter's minigames and stars, photos caught, and two hints ---------- */
 let CHEND=null;
@@ -1642,7 +1642,7 @@ const CHGEN={tap:'Hint: Try tapping everything. Pictures, plants, people... most
  sound:'Hint: Turn your sound up. A few moments are better with music.'};
 const CHROT=['tap','photo','replay','album','calm','sound'];
 function chHints(n){const M=mgStars(),L=[];
- L.push(M.tot>=M.CRT?'Every minigame perfected. Something super special is yours! &#9829;':M.tot>=M.CRT/2?'Hint: You’re getting close. Something super special is waiting.':'Hint: get 3 stars on all mini games to unlock something super special.');
+ L.push(M.tot>=M.CRT?'Every minigame perfected. Corgi Racers and the golden crowns are yours! &#9829;':M.tot>=CRZ_NEED?'Corgi Racers is unlocked! Perfect every minigame for one more surprise.':M.tot>=CRZ_NEED*.6?'Hint: You’re getting close. Something super special is waiting at '+CRZ_NEED+' stars.':'Hint: earn '+CRZ_NEED+' minigame stars to unlock something super special.');
  if(n>=8){L.push('Only the epilogue left. Take your time with it. &#9829;');return L}
  const S=ALB.get(),missed=PHOTO_OPS.some(o=>o.ch===n&&!o.m&&!(PHC[o.st]||S[o.st])),tip=CHTIP[n];
  if(missed&&!LS('ourstory_phh')){LS('ourstory_phh','1');L.push(CHGEN.photo)}
@@ -10701,6 +10701,7 @@ const WARD={
   {id:'a_sun',n:'Sun hat',f:{hat:'sun',hatC:'#e8d098',hatP:'#24202a'}},
   {id:'a_band',n:'Pink headband',f:{hat:'band',hatC:'#ff8cc0'}},
   {id:'a_ear',n:'Diamond earrings',f:{hat:'ear',hatC:'#dff4ff'}},
+  {id:'a_crown',n:'Golden jeweled crown',got:1,rw:1,f:{hat:'crown',hatC:'#f4c430'}},
   {id:'a_hoop',n:'Big silver hoops',f:{hat:'hoop',hatC:'#c8ccd8'}}],
  top:[
   {id:'a_leo',n:'Cheetah top',f:{top:'#dca556',leo:1}},
@@ -10742,7 +10743,8 @@ const WARD={
   {id:'h_nohat',n:'No hat',f:{}},
   {id:'h_beanie',n:'Grey beanie',f:{hat:'beanie',hatC:'#4a4a58'}},
   {id:'h_cap',n:'Black baseball cap',f:{hat:'cap',hatC:'#2a2a32'}},
-  {id:'h_bucket',n:'Bucket hat',f:{hat:'bucket',hatC:'#b8a07a'}}],
+  {id:'h_bucket',n:'Bucket hat',f:{hat:'bucket',hatC:'#b8a07a'}},
+  {id:'h_crown',n:'Golden jeweled crown',got:1,rw:1,f:{hat:'crown',hatC:'#f4c430'}}],
  top:[
   {id:'h_red',n:'Red puffer jacket',f:{top:'#d8352f',stripe:'#fff6e0',collar:'#fff6e0'}},
   {id:'h_white',n:'White puffer jacket',f:{top:'#ecebf2',stripe:'#c4c6d2',collar:'#d2d4de',zip:'#1e1e26'}},
@@ -10809,7 +10811,11 @@ function wHat(p,x,y,up){const c=p.hatC,d=sh(c,.72),l=sh(c,1.3),e=p.dir==='l'?-1:
  else if(h==='cap'){rN(x-2,y-18,5,1,l);rN(x-3,y-17,7,3,c);if(!up){if(e)rN(e<0?x-6:x+3,y-15,4,1,d);else rN(x-3,y-15,7,1,d)}}
  else if(h==='bucket'){rN(x-2,y-19,5,1,l);rN(x-3,y-18,7,2,c);rN(x-5,y-16,11,1,d)}
  else if(h==='sun'){rN(x-2,y-19,5,1,l);rN(x-3,y-18,7,1,c);rN(x-3,y-17,7,1,p.hatP||'#1e1a22');rN(x-6,y-16,13,1,d)}
- else if(h==='band'){rN(x-3,y-16,7,1,c);rN(x+2,y-17,2,1,l)}}
+ else if(h==='band'){rN(x-3,y-16,7,1,c);rN(x+2,y-17,2,1,l)}
+ else if(h==='crown'){/* gold band with three points, a ruby in the middle, sapphire and emerald either side */const w=p.hl?4:3,G='#f4c430',D='#b8841a',L='#fff0a0';
+  rN(x-w,y-17,w*2+1,2,G);rN(x-w,y-16,w*2+1,1,D);rN(x-w,y-17,w*2+1,1,G);rN(x-w,y-19,1,2,G);rN(x+w,y-19,1,2,G);rN(x,y-20,1,3,G);rN(x-w,y-19,1,1,L);rN(x,y-20,1,1,L);rN(x+w,y-19,1,1,D);
+  if(!up){rN(x,y-17,1,1,'#e0284a');if(e<=0)rN(x-2,y-17,1,1,'#3a7ae8');if(e>=0)rN(x+2,y-17,1,1,'#2aa860')}
+  if((T*.9+x*.13)%3.2<.18){rN(x,y-22,1,1,'#ffffff');rN(x-1,y-21,3,1,'rgba(255,255,255,.7)')}}}
 function armC(p){return p.slv&&p.top===p.wtC?p.slv:p.top}
 function wLegs(p,x,y,sd,hL,hR){const SW=p.wst&&p.shoe===p.wsC?p.wst:0,PJ=p.wps&&p.pants===p.wpC?p.wps:0,SE=p.dir==='l'?-1:p.dir==='r'?1:0;
  /* walking sideways (three-quarter view): a real stride. Wide step (near leg back, far leg forward), pass with the far foot
@@ -11101,12 +11107,12 @@ const pixStar=(on,big)=>'<svg class="rst'+(big?' big':'')+'" viewBox="0 0 9 9" s
 function mgResults(i,res,btns){const n=MGAMES[i][1],r=res||{s:3,l:'COMPLETE!',h:''},B=MGBEST.put(n,r),best=MGBEST.get()[n];
  const ttl=r.s>=3?'PERFECT!':r.s===2?'GREAT JOB!':'NICE TRY!';
  const e=$('end');e.classList.add('res');e.innerHTML='<h2>'+ttl+'</h2><p class="rn">'+n+'</p><div class="rstars">'+[0,1,2].map(k=>pixStar(k<r.s,k===1)).join('')+'</div>'+
-  '<div class="rib">'+r.l+'</div>'+(B.nb?'<p class="rbest nb">NEW BEST!</p>':best&&best.s>r.s?'<p class="rbest">Best: '+[0,1,2].map(k=>miniStar(k<best.s)).join('')+'&nbsp; '+best.l+'</p>':'')+(r.h?'<p class="rhint">'+r.h+'</p>':'')+(()=>{const M=mgStars();if(M.tot>=M.CRT)return '';const pfNow=r.s>=3&&(!B.prev||B.prev.s<3);return '<p class="rbest"'+(pfNow?' style="color:#ffd86b"':'')+'>'+(pfNow?'GAME PERFECTED! ':'')+M.left+' game'+(M.left===1?'':'s')+' left to perfect<br>'+miniStar(1)+'&nbsp;'+M.tot+' / '+M.CRT+'<br>Hint: get 3 stars on all mini games to unlock something super special.</p>'})()+'<div class="rbtns"></div>';
+  '<div class="rib">'+r.l+'</div>'+(B.nb?'<p class="rbest nb">NEW BEST!</p>':best&&best.s>r.s?'<p class="rbest">Best: '+[0,1,2].map(k=>miniStar(k<best.s)).join('')+'&nbsp; '+best.l+'</p>':'')+(r.h?'<p class="rhint">'+r.h+'</p>':'')+(()=>{const M=mgStars();if(M.tot>=M.CRT)return '';const pfNow=r.s>=3&&(!B.prev||B.prev.s<3);return '<p class="rbest"'+(pfNow?' style="color:#ffd86b"':'')+'>'+(pfNow?'GAME PERFECTED! ':'')+M.left+' game'+(M.left===1?'':'s')+' left to perfect<br>'+miniStar(1)+'&nbsp;'+M.tot+' / '+M.CRT+'<br>'+(M.tot<CRZ_NEED?'Hint: '+CRZ_NEED+' stars unlocks something super special.':'Perfect every game for one more surprise.')+'</p>'})()+'<div class="rbtns"></div>';
  const bx=e.querySelector('.rbtns');btns.forEach(([lab,cls,fn])=>{const b=document.createElement('button');b.innerHTML=lab;if(cls)b.className=cls;b.onclick=()=>{sfx('select');e.style.display='none';e.classList.remove('res');fn()};bx.appendChild(b)});
  e.style.display='flex';mode='end';setHud('');
  e.querySelectorAll('.rstars .rst').forEach((sv,k)=>{sv.style.animationDelay=(.35+k*.32)+'s';if(k<r.s)setTimeout(()=>{if(e.style.display!=='none')sfx('ding')},350+k*320)});
- const CU=crzJustUnlocked(),inSt=!!(MGM&&MGM.ret);
- setTimeout(()=>{if(e.style.display!=='none'){if(r.s>=3)try{GFX.wf=0;winFx()}catch(er){}sfx(r.s>=3?'fanfare':'chime')}},350+r.s*320);if(CU)setTimeout(()=>{if(e.style.display!=='none')crzCelebrate(inSt)},1600+r.s*320)}
+ const CU=crzJustUnlocked(),CW=crownJustUnlocked(),inSt=!!(MGM&&MGM.ret);if(CU&&CW)CROWNQ=1;
+ setTimeout(()=>{if(e.style.display!=='none'){if(r.s>=3)try{GFX.wf=0;winFx()}catch(er){}sfx(r.s>=3?'fanfare':'chime')}},350+r.s*320);if(CU)setTimeout(()=>{if(e.style.display!=='none')crzCelebrate(inSt)},1600+r.s*320);else if(CW)setTimeout(()=>{if(e.style.display!=='none')crownCelebrate()},1600+r.s*320)}
 /* replaying a game in the middle of the story: everything the replay could disturb is set aside first and put back after */
 const MGSNAP='BAR C1H SPKC pink wobHold loc mode lv qprops qx hx c3s c4 c5 c6 c7 c8 ep pea pmp upk bags hm sick tissues showHM wob wobT zk zkT sn cs dance kart rd pk dtS hill clb sc3 tv nose noseOn ndl swab fs photo showRes cam CAMX FX FY ZM st skipDone prepSaid c3Day fade fd fcb fhold hold timers'.split(' ');
 const MGPPL=()=>[abi,hunter,morgan,jay,typeof dad!=='undefined'?dad:null,typeof mom!=='undefined'?mom:null].filter(Boolean);
@@ -11127,10 +11133,10 @@ function mgFinish(){const i=MGM.i,ret=MGM.ret,res=MGM.res;MGM.done=1;dlg=null;$(
  mgResults(i,res,[['&#9654;&nbsp;Minigames','',()=>openMini()],['&#8635;&nbsp;Play again','alt',()=>mgLaunch(i)],['Title screen','alt',()=>location.reload()]])}
 let MGF=0,DEVRET=0;
 const mgStars=()=>{const BS=MGBEST.get();let tot=0,pf=0;MGAMES.forEach(g=>{const v=(BS[g[1]]&&BS[g[1]].s)||0;tot+=v;if(v>=3)pf++});return {tot,pf,CRT:MGAMES.length*3,left:MGAMES.length-pf}};
-function openMini(){const e=$('chap'),done=MG_UNLOCK_ALL&&DEV.on()?99:Math.max(save.get(),FIN.get()?99:0);$('end').style.display='none';const BS=MGBEST.get(),M=mgStars(),tot=M.tot,CRT=M.CRT,crOk=tot>=CRT||DEV.on(),nw=LS('ourstory_crzu')&&!LS('ourstory_crzo');
+function openMini(){const e=$('chap'),done=MG_UNLOCK_ALL&&DEV.on()?99:Math.max(save.get(),FIN.get()?99:0);$('end').style.display='none';const BS=MGBEST.get(),M=mgStars(),tot=M.tot,CRT=M.CRT,crOk=tot>=CRZ_NEED||DEV.on(),nw=LS('ourstory_crzu')&&!LS('ourstory_crzo');
  let h='<h2>MINIGAMES</h2><p class="soon" style="text-align:center;color:#ffd86b;opacity:1">'+miniStar(1)+'&nbsp;'+tot+' / '+CRT+'</p><div class="mgpb"><i style="width:'+Math.round(tot/CRT*100)+'%"></i></div>'+
   '<button id="bCrz" class="crzb'+(crOk?'':' lk')+'">'+(crOk?'':'🔒 ')+(crOk?'CORGI RACERS':'SOMETHING SPECIAL')+(nw?'<span class="nw">NEW!</span>':'')+'<small>'+(crOk?'Donut\'s racing career &gt;':'Locked... for now')+'</small></button>'+
-  (tot>=CRT?'<p class="mhint">Every minigame perfected. <b>Corgi Racers is yours!</b> &#9829;</p>':'<p class="mhint">Hint: get <b>3 stars</b> on all mini games<br>to unlock <b>something super special</b>.<br>'+M.pf+' of '+MGAMES.length+' perfected &middot; <b>'+M.left+' to go</b></p><button id="bFlt" class="flt">'+(MGF?'Show all games':'Show games to perfect ('+M.left+')')+'</button>');
+  (tot>=CRT?'<p class="mhint">Every minigame perfected. <b>Corgi Racers</b> and the <b>golden crowns</b> are yours! &#9829;</p>':(tot>=CRZ_NEED?'<p class="mhint"><b>Corgi Racers</b> is unlocked! Perfect every game<br>for one more surprise.<br>':'<p class="mhint">Hint: earn <b>'+CRZ_NEED+' stars</b><br>to unlock <b>something super special</b>.<br>'+tot+' / '+CRZ_NEED+' stars &middot; ')+M.pf+' of '+MGAMES.length+' perfected &middot; <b>'+M.left+' to go</b></p><button id="bFlt" class="flt">'+(MGF?'Show all games':'Show games to perfect ('+M.left+')')+'</button>');
  let last=0;MGAMES.forEach((g,i)=>{const bs=BS[g[1]],sv=(bs&&bs.s)||0;if(MGF&&sv>=3&&tot<CRT)return;if(g[0]!==last){last=g[0];h+='<p class="soon" style="margin:calc(var(--u)*2) 0 0">'+(CHAPS[g[0]-1][0]==='E'?'EPILOGUE':'CHAPTER '+g[0]+' · '+CHAPS[g[0]-1][1])+'</p>'}const ok=g[0]<=done;
   h+='<button '+(ok?'':'disabled ')+'data-m="'+i+'"'+(ok&&sv>=3?' class="pf"':'')+'>'+(ok?'':'🔒 ')+g[1]+(ok?'':'<span class="tgo">'+(CHAPS[g[0]-1][0]==='E'?'Finish the story to unlock':'Finish Chapter '+g[0]+' to unlock')+'</span>')+(ok?'<span class="mst">'+[0,1,2].map(k=>miniStar(k<sv)).join('')+'</span>'+(sv>=3?'<span class="pfc">PERFECT</span>':sv?'<span class="tgo">'+(3-sv)+' more star'+(sv===2?'':'s')+' to perfect</span>':'<span class="tgo">Not played yet</span>'):'')+'</button>'});
  h+='<button class="back">Back</button>';const sy=e.style.display==='flex'&&e.querySelector('#bFlt')?e.scrollTop:0;e.innerHTML=h;e.style.display='flex';e.style.justifyContent='flex-start';e.style.overflowY='auto';e.style.gap='calc(var(--u)*2.5)';e.scrollTop=sy;
@@ -11139,12 +11145,18 @@ function openMini(){const e=$('chap'),done=MG_UNLOCK_ALL&&DEV.on()?99:Math.max(s
  $('bCrz').onclick=()=>{if(!crOk){sfx('miss');const b=$('bCrz');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');return}sfx('confirm');LS('ourstory_crzo','1');crzLoad(()=>CRZ.open())};
  e.querySelector('.back').onclick=()=>{if(DEVRET&&mode==='title'){DEVRET=0;sfx('select');openDev();return}e.style.display='none';if(mode!=='title')location.reload();else updTitle()}}
 /* the moment the last star lands: a proper celebration, not a line of small print */
-function crzCelebrate(inStory){const o=$('crzu');o.innerHTML='<div class="cu"><div class="st">'+pixStar(1)+pixStar(1,1)+pixStar(1)+'</div><h2>ALL '+(MGAMES.length*3)+' STARS!</h2><p>You perfected every single minigame.</p><p class="big">CORGI RACERS<br>UNLOCKED</p><p>Donut\'s racing career is waiting.</p>'+(inStory?'<p>Find it any time in Minigames.</p><button id="cuOk">Woohoo!</button>':'<button id="cuGo">Play Corgi Racers</button><button id="cuOk" class="alt">Later</button>')+'</div>';
+function crzCelebrate(inStory){const o=$('crzu');o.innerHTML='<div class="cu"><div class="st">'+pixStar(1)+pixStar(1,1)+pixStar(1)+'</div><h2>'+CRZ_NEED+' STARS!</h2><p>You’ve earned '+CRZ_NEED+' minigame stars.</p><p class="big">CORGI RACERS<br>UNLOCKED</p><p>Donut\'s racing career is waiting.</p>'+(inStory?'<p>Find it any time in Minigames.</p><button id="cuOk">Woohoo!</button>':'<button id="cuGo">Play Corgi Racers</button><button id="cuOk" class="alt">Later</button>')+'</div>';
  o.style.display='flex';try{GFX.wf=0;winFx()}catch(er){}sfx('fanfare');
- const close=()=>{o.style.display='none';o.innerHTML=''};$('cuOk').onclick=()=>{sfx('select');close()};
+ const close=()=>{o.style.display='none';o.innerHTML='';if(CROWNQ){CROWNQ=0;setTimeout(crownCelebrate,450)}};$('cuOk').onclick=()=>{sfx('select');close()};
  const go=$('cuGo');if(go)go.onclick=()=>{sfx('confirm');close();const en=$('end');en.style.display='none';en.classList.remove('res');openMini();LS('ourstory_crzo','1');crzLoad(()=>CRZ.open())}}
-/* ---------- Corgi Racers: unlocked by 3 stars on every minigame (the total grows with the game list), loaded on demand ---------- */
-function crzJustUnlocked(){const BS=MGBEST.get(),tot=MGAMES.reduce((a,g)=>a+((BS[g[1]]&&BS[g[1]].s)||0),0);if(tot<MGAMES.length*3||LS('ourstory_crzu'))return false;LS('ourstory_crzu','1');return true}
+/* ---------- Corgi Racers: unlocked at 100 minigame stars (3 stars on every game unlocks the golden crowns), loaded on demand ---------- */
+const CRZ_NEED=100;
+function crzJustUnlocked(){const tot=mgStars().tot;if(tot<CRZ_NEED||LS('ourstory_crzu'))return false;LS('ourstory_crzu','1');return true}
+function crownJustUnlocked(){const M=mgStars();return M.tot>=M.CRT&&!(WS.un||[]).includes('a_crown')}
+function crownSvg(){const R=['#....#....#','#....#....#','##..###..##','###########','###########','###########','DDDDDDDDDDD'],gem={'4,2':'#3a7ae8','4,5':'#e0284a','4,8':'#2aa860'};let o='';R.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='.')return;const c=gem[y+','+x]||(ch==='D'?'#b8841a':y<2&&(x===0||x===5)?'#fff0a0':'#f4c430');o+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'}));return '<svg viewBox="0 0 11 7" style="width:calc(var(--u)*24);height:calc(var(--u)*15.3);shape-rendering:crispEdges">'+o+'</svg>'}
+let CROWNQ=0;
+function crownCelebrate(){wardGot('a_crown','h_crown');const o=$('crzu');o.innerHTML='<div class="cu"><div class="st">'+crownSvg()+'</div><h2>ALL '+(MGAMES.length*3)+' STARS!</h2><p>You perfected every single minigame.</p><p class="big">GOLDEN CROWNS<br>UNLOCKED</p><p>One for each of you. Try them on in the dressing room.</p><button id="cuOk">Woohoo!</button></div>';
+ o.style.display='flex';try{GFX.wf=0;winFx()}catch(er){}sfx('fanfare');$('cuOk').onclick=()=>{sfx('select');o.style.display='none';o.innerHTML=''}}
 function crzLoad(cb){if(window.CRZ){cb();return}const l=$('ld');if(l)l.classList.remove('off');const s=document.createElement('script');s.src='racers.js?v=1.13.22';s.onload=()=>{if(l)l.classList.add('off');cb()};s.onerror=()=>{if(l)l.classList.add('off');alert('Corgi Racers could not load. Check your connection and try again.')};document.head.appendChild(s)}
 /* ---------- debug: scene select ---------- */
 const DEBUG_MODE=true;
@@ -11198,7 +11210,7 @@ function openScenes(){if(!DEV.on())return;const e=$('chap');$('end').style.displ
 function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.display='none';const M=mgStars(),ck=CK.get(),fin=FIN.get(),cu=!!LS('ourstory_crzu'),rs=!!LS('ourstory_racers'),al=albList().length;
  const B=(id,t,sub,cls)=>'<button class="dv'+(cls?' '+cls:'')+'" data-d="'+id+'">'+t+(sub?'<small>'+sub+'</small>':'')+'</button>',S=t=>'<p class="soon" style="margin:calc(var(--u)*2) 0 0">'+t+'</p>';
  let h='<h2>DEV MENU</h2>'+(msg?'<p class="dmsg">'+msg+'</p>':'')+
-  '<div class="dinf">Version <b>'+(($('bDbg').textContent.match(/v[\d.]+/)||[''])[0])+'</b><br>Checkpoint <b>'+(ck>=0&&SCENES[ck]?'Ch '+SCENES[ck][0]+' &middot; '+SCENES[ck][1]:'none')+'</b><br>Story finished <b>'+(fin?'yes':'no')+'</b> &middot; Photos <b>'+al+'</b><br>Stars <b>'+M.tot+' / '+M.CRT+'</b> &middot; Perfect <b>'+M.pf+' / '+MGAMES.length+'</b><br>Corgi Racers <b>'+(M.tot>=M.CRT?'unlocked':'locked')+'</b>'+(cu?' (celebrated)':'')+' &middot; Save <b>'+(rs?'yes':'none')+'</b></div>'+
+  '<div class="dinf">Version <b>'+(($('bDbg').textContent.match(/v[\d.]+/)||[''])[0])+'</b><br>Checkpoint <b>'+(ck>=0&&SCENES[ck]?'Ch '+SCENES[ck][0]+' &middot; '+SCENES[ck][1]:'none')+'</b><br>Story finished <b>'+(fin?'yes':'no')+'</b> &middot; Photos <b>'+al+'</b><br>Stars <b>'+M.tot+' / '+M.CRT+'</b> &middot; Perfect <b>'+M.pf+' / '+MGAMES.length+'</b><br>Corgi Racers <b>'+(M.tot>=CRZ_NEED?'unlocked':'locked')+'</b> &middot; Crowns <b>'+(M.tot>=M.CRT?'unlocked':'locked')+'</b>'+(cu?' (celebrated)':'')+' &middot; Save <b>'+(rs?'yes':'none')+'</b></div>'+
   S('JUMP TO')+B('scn','Scene select','Start any scene in the story')+B('chp','Chapter select','Start a chapter from the top')+B('mg','Minigames menu','Real menu, as she sees it')+B('cro','Open Corgi Racers','Skips the star lock')+B('crd','Corgi Racers dev tools','Money, stats, leagues, cutscenes')+
   S('MINIGAME STARS')+B('s3','3 stars on every game','Unlocks Corgi Racers')+B('s2','All perfect but one','Then 3-star the last one to see the unlock')+B('s1','1 star on every game','Test hints and the to-go list')+B('s0','Clear all stars','',)+B('cel','Show the unlock celebration','Plays it right now')+B('rcu','Re-arm unlock celebration','Fires again on the next 120th star')+
   S('STORY & SAVE')+B('fin',fin?'Mark story unfinished':'Mark story finished',fin?'Hides Minigames for non-dev':'Shows Minigames on the title')+B('ckc','Clear checkpoint','Play button starts from the beginning')+B('bak','Back up the whole save','Downloads a file: story, photos, stars, racers')+B('rst','Restore from a backup file','Replaces this phone\'s save')+
