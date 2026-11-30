@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.28.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.28.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3668,7 +3668,7 @@ function unpackTap(x,y){const id=UPO[upk.i];const hitId=UPO.find(k=>{const s=SPO
 const upHud=()=>setHud('Where does the '+SPOT[UPO[upk.i]].n.toLowerCase()+' go?');
 function unpackDone(){sfx('chime');mode='c3';setHud('');for(let i=0;i<4;i++)after(i*.3,()=>burst(40,60,'#ff5f9e'));
  after(1.2,()=>say([{n:'',t:'The string lights flicker on.'},{n:'Abigail',t:'Okay... it actually feels like home now.'}],()=>c3PhotoEnd()))}
-function c3Tx(){setLoc('txhouse');mode='c3';roomie.x=41;roomie.y=100;roomie.dir='d';abi.x=38;abi.y=128;abi.dir='u';hunter.x=50;hunter.y=128;hunter.dir='u';abi.hold=hunter.hold=null;rd=null;
+function c3Tx(){setLoc('txhouse');mode='c3';abi.mortar=wardItem('abi','hat').f.mortar?1:0;roomie.x=41;roomie.y=100;roomie.dir='d';abi.x=38;abi.y=128;abi.dir='u';hunter.x=50;hunter.y=128;hunter.dir='u';abi.hold=hunter.hold=null;rd=null;
  after(1,()=>say([{n:'',t:"Abigail's new home in Texas."},{n:'Manager',t:'You must be Abigail! Welcome! We’ve been waiting for you!'},{n:'Abigail',t:'Hi! This is Hunter. He drove me all the way here.'},
   {n:'Manager',t:'Nice to meet you, Hunter! Your room is at the end of the hall, Abigail. Need help unloading?'},{n:'Hunter',t:"I've got it. I'm basically a professional packer now."}],()=>c3TxWalk()))}
 function c3Unpack(){setLoc('troom');mode='c3';upk={i:0,f:{},msg:null};
@@ -3759,7 +3759,7 @@ function vC3Grad(t){r(0,0,80,70,'#e8dcc8');for(let x=0;x<80;x+=10)r(x,0,1,70,'#e
   if(k<.5){const e=k/.5,q=e*e*(3-2*e);bx=hx0+9;by=hy-6-q*10;hunter.dir='d'}else{const e=Math.min(1,(k-.5)/1),q=e*e*(3-2*e);bx=hx0+9+(ax-hx0-9)*q;by=hy-16+(ay-hy+16)*q-Math.sin(q*Math.PI)*6;hunter.dir='l'}
   bx=Math.round(bx);by=Math.round(by);hunter.reach=[k<.5?bx-3:bx,by+2];
   r(bx-5,by,10,2,'#101014');r(bx-5,by,10,1,'#2a2a30');r(bx-3,by+2,6,1,'#101014');r(bx,by,1,1,'#ffd86b');r(bx+4,by+1,1,4,'#ffd86b');r(bx+4,by+5,1,1,'#ffe88a');
-  if(k>=1.5){abi.mortar=1;c3s.cap=1;hunter.reach=null;hunter.dir='d';sfx('confirm')}}
+  if(k>=1.5){abi.mortar=1;c3s.cap=1;hunter.reach=null;hunter.dir='d';sfx('confirm');after(1.6,()=>wardGot('a_gradcap'))}}
  // coffee table with the laptop livestream and a cake
  r(18,104,44,4,'#6a4a2a');r(18,104,44,1,'#8a6a4a');r(20,108,2,10,'#5a3a1a');r(58,108,2,10,'#5a3a1a');
  r(21,90,22,14,'#2a2a34');r(22,91,20,12,'#1a2a4a');txt('LIVE',24,92,'#e0303a',1);
@@ -10703,6 +10703,7 @@ const WARD={
   {id:'a_sun',n:'Sun hat',f:{hat:'sun',hatC:'#e8d098',hatP:'#24202a'}},
   {id:'a_band',n:'Pink headband',f:{hat:'band',hatC:'#ff8cc0'}},
   {id:'a_ear',n:'Diamond earrings',f:{hat:'ear',hatC:'#dff4ff'}},
+  {id:'a_gradcap',n:'Graduation cap',got:1,f:{mortar:1}},
   {id:'a_crown',n:'Golden jeweled crown',got:1,rw:1,f:{hat:'crown',hatC:'#f4c430'}},
   {id:'a_hoop',n:'Big silver hoops',f:{hat:'hoop',hatC:'#c8ccd8'}}],
  top:[
