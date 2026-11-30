@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.29.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.29.1</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3782,7 +3782,7 @@ function umb(x,y,c){tri(x,y,y+5,1.3,c);r(x-6,y+5,13,1,sh(c,.7));r(x,y+5,1,9,'#5a
 function startCh4(){$('end').style.display='none';$('chap').style.display='none';$('title').classList.add('out');
  wob=wobT=0;zk=zkT=0;sn=null;cs=null;dance=null;kart=null;sick=0;showHM=0;photo=0;showRes=0;rd=null;pk=null;dtS=null;chatClear();
  [abi,hunter].forEach(p=>{p.hold=null;p.zz=0;p.dance=0;p.bleed=0;p.green=0;p.moving=false});
- c4={ph:[],pol:null,flash:0,album:null,capReq:null};hunter.cap=0;hunter.capDot=0;abi.chat=0;hx=null;if(hunter.beav)beavShirt(0);
+ c4={ph:[],pol:null,flash:0,album:null,capReq:null};takeOff('hunter','hat','h_trucker');takeOff('abi','hat','a_cowboy');hunter.cap=0;hunter.capDot=0;abi.chat=0;hx=null;if(hunter.beav)beavShirt(0);
  fade=1;fd=0;mode='ch4';setLoc('newsbg');card('With a little extra unemployment money in their pockets...<br><br><span style="color:#ffd86b">...they turned the trip into a Texas vacation!</span>');after(3.6,()=>{$('card').style.opacity=0;after(.8,()=>chBook('4','Everything\u2019s Bigger','Playing as Hunter',()=>saStart()))})}
 /* ---- light show on the cathedral ---- */
 const SHOWC=['Sunrise over the Texas plains...','Fields of bluebonnets...','Longhorns on the range...','The stars at night, big and bright...','Fireworks over the city!','...and one last scene, just for them.'];
@@ -3939,7 +3939,7 @@ function showUpdate(dt){if(show&&show.fo!=null&&show.fo>0){show.k+=dt/4.2;show.f
 const SGY=122,SX=[36,18],SC_H={cone:7,curb:4,bag:6,box:7},SC_W={cone:5,curb:12,bag:7,box:8},SC_OH=['branch','banner','sign'],SC_CLR=16;
 const SCV=document.createElement('canvas');SCV.width=40;SCV.height=50;
 const SCTRK=['360 SPIN','BACKFLIP','SUPERMAN','FRONTFLIP','TABLETOP'];
-function scootStart(){setLoc('scoot');fade=1;fd=-1;mode='c3';abi.chat=0;
+function scootStart(){setLoc('scoot');fade=1;fd=-1;mode='c3';takeOff('abi','hat','a_cowboy');abi.chat=0;
  sc3={d:0,off:0,ob:[],sp:1.6,tacos:0,hits:0,tricks:0,fx:[],R:[{p:abi,x:SX[0],jy:0,vy:0,st:0,duck:0,tk:-1,tn:0,ramp:null,tq:0,lipT:0},{p:hunter,x:SX[1],jy:0,vy:0,st:0,duck:0,tk:-1,tn:0,ramp:null,tq:0,lipT:0}],msg:null,ev:0,end:0,pi:0,said:{}};
  after(1,()=>say([{n:'',t:'The next morning... electric scooters!'},{n:'Abigail',t:'Race you to the end of the street!'},{n:'Hunter',t:'These things go WAY faster than they look.'},
   {n:'',t:'HOW TO RIDE: tap the RIGHT side to JUMP over cones and curbs. Tap the LEFT side to DUCK under branches and banners. Hit a RAMP and tap JUMP right at the lip to pull off a TRICK! Grab the tacos!',c:[{l:'Scoot!',f:()=>{mode='scoot'}}]}]))}
@@ -4873,7 +4873,7 @@ function plzItems(){const I=[];plz.ppl.forEach((p,i)=>I.push({id:'t'+i,x:p.x-6,y
 function plzChurro(){const k=hx.cnt.churro||0;hx.cnt.churro=k+1;if(k){say([{n:'Hunter',t:'(Cinnamon sugar. All over my shirt. Fair trade.)'}]);return}
  say([{n:'Hunter',t:'Two churros, please!'},{n:'Abigail',t:'Hunter. We JUST ate a mountain of enchiladas.'},{n:'Hunter',t:'Dessert goes in a different stomach. Everyone knows that.',anim:()=>{sfx('kaching');hunter.hold='churro';abi.hold='churro'}},{n:'Abigail',t:'(mouth full) ...Okay. You were right about this one.'}])}
 function plzHat(){const k=hx.cnt.hat||0;hx.cnt.hat=k+1;if(k){say([{n:'Vendor',t:'Light-up boots? Light-up belt? Light-up sunglasses?'},{n:'Hunter',t:'We’re good. Thank you.'}]);return}
- say([{n:'Vendor',t:'Light-up cowboy hat? Twenty dollars.'},{n:'Hunter',t:'We’ll pass, thank you.'},{n:'Abigail',t:'...We’ll take one.',anim:()=>{sfx('kaching');abi.chat=1;burst(abi.x,abi.y-22,'#ffd86b')}},{n:'Hunter',t:'(Twenty dollars for a hat that lights up. No regrets.)'}])}
+ say([{n:'Vendor',t:'Light-up cowboy hat? Twenty dollars.'},{n:'Hunter',t:'We’ll pass, thank you.'},{n:'Abigail',t:'...We’ll take one.',anim:()=>{sfx('kaching');wearPickup('abi','hat','a_cowboy');burst(abi.x,abi.y-22,'#ffd86b')}},{n:'Hunter',t:'(Twenty dollars for a hat that lights up. No regrets.)'}])}
 function plzUpd(dt){if(!plz)return;plz.ppl.forEach(p=>{let tx=0,ty=0;[hunter,abi].forEach(q=>{const dx=p.hx0-q.x,dy=(p.hy0-q.y)*1.6,d=Math.hypot(dx,dy);if(d<11){const s=(11-d)/11*7;tx+=(dx/(d||1))*s;ty+=dy/(d||1)*s*.4}});
  p.ox+=(tx-p.ox)*Math.min(1,dt*6);p.oy+=(ty-p.oy)*Math.min(1,dt*6);const nx=p.hx0+p.ox,ny=p.hy0+p.oy;p.moving=Math.abs(nx-p.x)>.05;p.x=nx;p.y=ny;p.dir=Math.abs(p.ox)>1.5?'d':'u'})}
 function vPlaza(t){
@@ -4902,7 +4902,7 @@ function bstoreStart(){setLoc('bstore');fade=1;fd=-1;mode='c3';CAMX=0;[abi,hunte
  hxStart({room:'bstore',p:hunter,stage:'bstore',goals:[{room:'bstore',id:'abi',hud:'Find Abigail',fn:bsFind},{room:'bstore',id:'exit',hud:'Head back to the car',fn:bsExit}]});setHud('');hx.phase='in';go(hunter,[[13,78]],34);
  hx.arrive=()=>{hx.phase=null;bark([{n:'',t:'Back out into the beautiful chaos of Beavers.'},{n:'Hunter',t:'(Now... where did Abigail go?)'}]);hxHud()}}
 /* the "Everything's Beaver in Texas" shirt: Hunter wears it for the rest of the Texas trip if he buys it */
-function beavShirt(on){if(on)wardGot('h_beav');if(on)Object.assign(hunter,{top:'#f0c030',stripe:0,collar:'#c8962a',logo:1,beav:1});else{Object.assign(hunter,wardFields('hunter'))}}
+function beavShirt(on){if(on)wearPickup('hunter','top','h_beav');else takeOff('hunter','top','h_beav')}
 function bsFind(done){const A=abi,H=hunter;H.dir='r';A.dir='l';const cap=!!H.cap;
  say([{n:'Abigail',t:'HUNTER. There are like TWENTY kinds of fudge.'},{n:'Hunter',t:'I was gone for five minutes.'},{n:'Abigail',t:'I’ve tried every single one.'},{n:'Cashier',t:'Twice. Ma’am, those are samples.'},
   {n:'Abigail',t:'And I’d like a box of ALL of them, please!',anim:()=>{sfx('kaching');A.hold='carry';A.carry='#7a4a2a'}},...(cap?[{n:'Abigail',t:'...Wait. What’s on your head?'},{n:'Hunter',t:'I’m a Texan now.'}]:[]),...(H.beav?[{n:'Abigail',t:'And what are you WEARING?'},{n:'Hunter',t:'Everything’s beaver in Texas, babe.'},{n:'Abigail',t:'(laughing) I love it. I hate that I love it.'}]:[]),{n:'Hunter',t:'(She’s never looked happier.)'}],
@@ -4980,7 +4980,7 @@ function bsJerky(){const k=hx.cnt.jerky||0;hx.cnt.jerky=k+1;if(k){say([{n:'Hunte
 function bsBris(){const k=hx.cnt.bris||0;hx.cnt.bris=k+1;if(k){say([{n:'Worker',t:'Chopped or sliced, partner?'},{n:'Hunter',t:'(We just ate. ...We could eat again.)'}]);return}
  say([{n:'Worker',t:'FRESH BRISKET ON THE BOARD!',anim:()=>{bst.cheer=2.2;sfx('cheer')}},{n:'',t:'(The entire store cheers.)'},{n:'Hunter',t:'Why is everyone cheering for meat?'},{n:'Hunter',t:'...WOOOO!',anim:()=>{bst.cheer=2.2;sfx('cheer')}}])}
 function bsMerch(){const k=hx.cnt.merch||0;hx.cnt.merch=k+1;if(k){say([{n:'Hunter',t:'(Beaver pajamas. Beaver slippers. Beaver EVERYTHING.)'}]);return}
- say([{n:'Hunter',t:'A Beavers trucker hat. I NEED this.',anim:()=>{sfx('kaching');hunter.cap='#f0c030';hunter.capDot='#8a5a2a';burst(hunter.x,hunter.y-20,'#ffd86b')}},...(bst.found?[{n:'Abigail',t:'You look ridiculous.'},{n:'Hunter',t:'I look like a TEXAN.'}]:[{n:'Hunter',t:'(Abigail is going to LOVE this.)'}])])}
+ say([{n:'Hunter',t:'A Beavers trucker hat. I NEED this.',anim:()=>{sfx('kaching');wearPickup('hunter','hat','h_trucker');burst(hunter.x,hunter.y-20,'#ffd86b')}},...(bst.found?[{n:'Abigail',t:'You look ridiculous.'},{n:'Hunter',t:'I look like a TEXAN.'}]:[{n:'Hunter',t:'(Abigail is going to LOVE this.)'}])])}
 function bsUpd(dt){if(!bst)return;if(bst.cheer>0)bst.cheer-=dt;bst.ppl.forEach(p=>{if(dlg&&!hx)return;let px=p.x+p.spd*dt;if(px>234)px-=254;if(px<-10)px+=254;p.x=px;let ty=0;[hunter,abi].forEach(q=>{if(Math.abs(q.x-p.x)<10&&Math.abs(q.y-p.lane)<9)ty+=(p.lane>=q.y?1:-1)*(10-Math.abs(q.x-p.x))*.8});
  p.oy+=(ty-p.oy)*Math.min(1,dt*6);p.y=p.lane+p.oy;p.moving=true;p.dir=p.spd>0?'r':'l'});
  if(!bst.found){abi.dir=Math.floor(T*.7)%3?'u':'r';abi.moving=false}}
@@ -5172,7 +5172,7 @@ function bonEnd(){bon.set=1;const A=abi,H=hunter;A.dir=H.dir='u';
   {n:'Hunter',t:'I can’t believe we have to drive back to Missouri tomorrow.'},{n:'Abigail',t:'Just a couple more weeks. Then I fly back down, and it’s real.'},{n:'Hunter',t:'And then it’s long distance.'},{n:'Abigail',t:'Long distance won’t be easy. But we survived a pandemic, two weeks of quarantine, AND the world’s worst burrito.'},{n:'Abigail',t:'We can survive anything.'},
   {n:'Hunter',t:'Hey. One more picture. For the album.'}],
  ()=>waitTill(()=>bon.k>=.42,()=>c4Snap('bonnell',()=>after(.5,()=>c4Album(()=>{A.dir=H.dir='u';for(let i=0;i<5;i++)after(i*.35,()=>burst(44+Math.random()*8,96,'#ff5f9e'));
-  after(3,()=>{fadeTo(()=>{setLoc('newsbg');card('<span style="color:#ffd86b">Everything’s Bigger</span><br><br>May 2020')},3);after(4.2,()=>{$('card').style.opacity=0;save.set(4);hunter.cap=0;if(hunter.beav)beavShirt(0);abi.chat=0;
+  after(3,()=>{fadeTo(()=>{setLoc('newsbg');card('<span style="color:#ffd86b">Everything’s Bigger</span><br><br>May 2020')},3);after(4.2,()=>{$('card').style.opacity=0;save.set(4);takeOff('hunter','hat','h_trucker');hunter.cap=0;beavShirt(0);takeOff('abi','hat','a_cowboy');abi.chat=0;
    showEnd('CHAPTER 4<br>EVERYTHING’S BIGGER','♥ Complete ♥<br><br><small>Progress saved ✓</small>','<button onclick="startCh5()">Chapter 5 ▶</button>')})})})))))}
 
 /* ---- per-room hooks ---- */
@@ -6794,7 +6794,7 @@ function vDep4(t){vTerm(t,'dep');const D=DEP;if(!D)return;
   if(p===abi&&D.wave){const x=Math.round(abi.x),y=Math.round(abi.y),u=Math.floor(t*6)%2;r(x+4,y-14-u,1,5,abi.top);r(x+4+u,y-16-u,2,2,abi.skin)}});
  blackCar(D.x,250,t,{flip:1,drv:D.st==='arrive'||D.st==='leave'?hunter:null,pas:D.st==='arrive'?abi:null,trunk:D.trunk,tb:D.tb,door:D.door,spin:-D.x*.4})}
 function c4WatchPlane(){DEP=null;hwStart('away',[{n:'',t:'On the highway home, a plane climbs into the sky behind him.'},{n:'Hunter',t:'(That’s her.)'},{n:'',t:'He watches it until it disappears into the clouds.'},{n:'Hunter',t:'(Six weeks. You can do six weeks.)'}],()=>{HW=null;hunter.tears=abi.tears=0;fadeTo(c5TxMont)})}
-function c4End(){HW=null;setLoc('newsbg');card('<span style="color:#ffd86b">Everything’s Bigger</span><br><br>May 2020');after(4,()=>{$('card').style.opacity=0;save.set(4);hunter.cap=0;if(hunter.beav)beavShirt(0);abi.chat=0;hunter.tears=0;abi.tears=0;
+function c4End(){HW=null;setLoc('newsbg');card('<span style="color:#ffd86b">Everything’s Bigger</span><br><br>May 2020');after(4,()=>{$('card').style.opacity=0;save.set(4);takeOff('hunter','hat','h_trucker');hunter.cap=0;beavShirt(0);takeOff('abi','hat','a_cowboy');abi.chat=0;hunter.tears=0;abi.tears=0;
  showEnd('CHAPTER 4<br>EVERYTHING’S BIGGER','♥ Complete ♥<br><br><small>Progress saved ✓</small>','<button onclick="startCh5()">Chapter 5 ▶</button>')})}
 
 /* ---- Missouri airport pickup: the loop of shame ---- */
@@ -10704,6 +10704,7 @@ const WARD={
   {id:'a_band',n:'Pink headband',f:{hat:'band',hatC:'#ff8cc0'}},
   {id:'a_ear',n:'Diamond earrings',f:{hat:'ear',hatC:'#dff4ff'}},
   {id:'a_gradcap',n:'Graduation cap',got:1,f:{mortar:1}},
+  {id:'a_cowboy',n:'Light-up cowboy hat',got:1,f:{chat:1}},
   {id:'a_crown',n:'Golden jeweled crown',got:1,rw:1,f:{hat:'crown',hatC:'#f4c430'}},
   {id:'a_hoop',n:'Big silver hoops',f:{hat:'hoop',hatC:'#c8ccd8'}}],
  top:[
@@ -10747,6 +10748,7 @@ const WARD={
   {id:'h_beanie',n:'Grey beanie',f:{hat:'beanie',hatC:'#4a4a58'}},
   {id:'h_cap',n:'Black baseball cap',f:{hat:'cap',hatC:'#2a2a32'}},
   {id:'h_bucket',n:'Bucket hat',f:{hat:'bucket',hatC:'#b8a07a'}},
+  {id:'h_trucker',n:'Beavers trucker hat',got:1,f:{cap:'#f0c030',capDot:'#8a5a2a'}},
   {id:'h_crown',n:'Golden jeweled crown',got:1,rw:1,f:{hat:'crown',hatC:'#f4c430'}}],
  top:[
   {id:'h_red',n:'Red puffer jacket',f:{top:'#d8352f',stripe:'#fff6e0',collar:'#fff6e0'}},
@@ -10787,7 +10789,7 @@ const WARD={
   {id:'h_dress',n:'Black dress shoes',got:1,f:{shoe:'#0a0a0a'}}]}};
 const WSLOT=[['hat','HAT / EARRINGS'],['top','TOP'],['bottom','BOTTOM'],['shoes','SHOES']],
  WDEF={abi:{hat:'a_nohat',top:'a_leo',bottom:'a_skirt',shoes:'a_heel'},hunter:{hat:'h_nohat',top:'h_red',bottom:'h_bjean',shoes:'h_ten'}},
- WCLR=['top','stripe','collar','leo','skirt','suit','tie','tiec','bow','bowc','bout','boutc','logo','beav','badge','gown','gc','mortar','cap','capDot','tag','slv','wst','wps','zip','vst','drw','haw','shn','hem','pleat','plaid','wtF','bare','hat','hatC','hatP','hatS','pom'];
+ WCLR=['chat','top','stripe','collar','leo','skirt','suit','tie','tiec','bow','bowc','bout','boutc','logo','beav','badge','gown','gc','mortar','cap','capDot','tag','slv','wst','wps','zip','vst','drw','haw','shn','hem','pleat','plaid','wtF','bare','hat','hatC','hatP','hatS','pom'];
 const WS=(()=>{let o=null;try{o=JSON.parse(LS('ourstory_ward')||'null')}catch(e){}o=o||{};o.sel=o.sel||{};['abi','hunter'].forEach(k=>o.sel[k]=Object.assign({},WDEF[k],o.sel[k]||{}));o.un=o.un||[];return o})();
 function wardSave(){LS('ourstory_ward',JSON.stringify(WS))}
 function wardHas(it){return !it.got||WS.un.includes(it.id)}
@@ -10835,6 +10837,8 @@ function wLegs(p,x,y,sd,hL,hR){const SW=p.wst&&p.shoe===p.wsC?p.wst:0,PJ=p.wps&&
   if(SW==='clog'||SW==='clogC'){rN(o<0?lx-1:lx,fy,3,1,p.shoe);rN(o<0?lx:lx+1,fy,1,1,SW==='clog'?sh(p.shoe,1.3):'#5a3214')}
   else{rN(lx,fy,2,1,p.shoe);if(SW==='hi')rN(o<0?lx+1:lx,fy,1,1,'#f4f4f8');if(SW==='hike')rN(o<0?lx+1:lx,fy-1,1,1,'#d8b878')}
   if(li===far&&!MONO)rN(lx-(SW==='clog'||SW==='clogC'?1:0),y-4,SW==='clog'||SW==='clogC'?4:2,h,'rgba(20,10,30,.2)')})}
+function wearPickup(k,sl,id){wardGot(id);WS.day=WS.day||{};const key=k+':'+sl;if(WS.sel[k][sl]!==id&&WS.day[key]==null)WS.day[key]=WS.sel[k][sl];WS.sel[k][sl]=id;wardSave();wardApply(k)}
+function takeOff(k,sl,id){const key=k+':'+sl;if(WS.day&&WS.day[key]!=null){if(WS.sel[k][sl]===id)WS.sel[k][sl]=WS.day[key];delete WS.day[key];wardSave();wardApply(k)}}
 function wardApply(k){Object.assign(k==='abi'?abi:hunter,wardFields(k))}
 function wardGot(...ids){const nw=[];ids.forEach(id=>{if(!WS.un.includes(id)){WS.un.push(id);const it=['abi','hunter'].flatMap(k=>WSLOT.flatMap(([s])=>WARD[k][s])).find(i=>i.id===id);if(it)nw.push(it.n)}});
  if(!nw.length)return;wardSave();const e=$('wtoast');e.innerHTML='New outfit unlocked!<br><b>'+[...new Set(nw)].join(', ')+'</b><br>Change clothes from the pause menu.';
@@ -11241,11 +11245,11 @@ function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.displ
  e.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{sfx(b.classList.contains('warn')?'miss':'select');A[b.dataset.d](b)});
  e.querySelector('.back').onclick=()=>{sfx('select');e.style.display='none';updTitle()}}
 /* ---------- story costumes ----------
-   Scenes that put someone in a set outfit (a = Abigail, h = Hunter). There their outfit is locked; in every other scene
+   Scenes that put someone in a set outfit (a = Abigail, h = Hunter). Things you can buy along the way (the Beavers tee and
+   trucker hat, the light-up cowboy hat) are not costumes: they unlock in the wardrobe and are worn for that day. There their outfit is locked; in every other scene
    both of them are put back into the outfit you last chose as the scene starts. Abigail's homemade graduation cap
    stays on from her graduation until they reach Texas. */
-const COSN={'Beavers: shopping':'h','Austin':'h','Burrito truck':'h','Peacocks':'h','Mount Bonnell climb':'h','Top of Mount Bonnell':'h',
- 'Makeup':'a','Suit tag panic':'ah','Front desk forks':'ah','Fork minigame':'ah','Freddie G’s dinner & proposal':'ah','Dress shopping':'a',
+const COSN={'Makeup':'a','Suit tag panic':'ah','Front desk forks':'ah','Fork minigame':'ah','Freddie G’s dinner & proposal':'ah','Dress shopping':'a',
  'Groom getting ready':'h','Bride getting ready':'ah','Church: stay standing':'ah','The doors open':'ah','England garden party':'ah','Walk to the altar':'ah',
  'Just the two of us':'ah','The early kiss':'ah','Vows':'ah','The kiss':'ah','Jump the broom':'ah','Reception':'ah','Balcony':'ah',
  'Graduation':'h','Cyber security':'h','Coaching the Owls':'a','Ella':'ah'};
