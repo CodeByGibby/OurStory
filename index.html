@@ -65,7 +65,7 @@ canvas{touch-action:none;display:block;width:100%;height:100%;image-rendering:pi
 #title.out #bDbg{pointer-events:none}
 #title.out #btns{pointer-events:none}
 #btns button,#chap button{font:inherit;font-size:calc(var(--u)*4);line-height:1.5;color:#5a2148;border:0;border-radius:0;box-shadow:none;text-align:left;padding:calc(var(--u)*3.2) calc(var(--u)*4) calc(var(--u)*3.6) calc(var(--u)*10.5);background:radial-gradient(circle at calc(var(--u)*5.6) 50%,#24143c 0 calc(var(--u)*1.15),#e8b84a calc(var(--u)*1.2) calc(var(--u)*1.85),transparent calc(var(--u)*1.9)),linear-gradient(#fff7e8,#fff0d8 calc(100% - calc(var(--u)*1.1)),#d9c2a4 0);clip-path:polygon(calc(var(--u)*4.6) 0,100% 0,100% 100%,calc(var(--u)*4.6) 100%,0 50%)}
-#btns button:active,#chap button:active,#pause button:active{filter:brightness(.88)}
+#btns button:active,#chap button:active,#pause button:active{filter:brightness(.88)}#pause button.lk{opacity:.55;filter:grayscale(.7)}
 #chap{position:absolute;inset:0;display:none;flex-direction:column;align-items:stretch;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*10);background:rgba(14,8,40,.94);color:#fff6e0;text-align:center}
 #chap h2{font-size:calc(var(--u)*7);font-weight:400;color:#ffd86b;margin-bottom:calc(var(--u)*3)}
 #chap button{text-align:left;line-height:1.6}#chap .crzb .nw{font-size:.55em}
@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.28.5</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.29.0</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -5238,7 +5238,7 @@ function hapSet(v){HAP.on=v;try{localStorage.setItem('ourstory_hap',v?'1':'0')}c
 let PAUSED=0;const VOL={m:.75,s:1,a:1};try{const v=JSON.parse(localStorage.getItem('ourstory_vol2')||'null');if(v){VOL.m=+v.m;VOL.s=+v.s;if(v.a!=null)VOL.a=+v.a}}catch(e){}
 function applyVol(){try{localStorage.setItem('ourstory_vol2',JSON.stringify(VOL))}catch(e){}$('vm').value=Math.round(VOL.m*100);$('vs').value=Math.round(VOL.s*100);$('vmL').textContent=Math.round(VOL.m*100)+'%';$('vsL').textContent=Math.round(VOL.s*100)+'%';$('va').value=Math.round(VOL.a*100);$('vaL').textContent=Math.round(VOL.a*100)+'%';if(AU.ctx&&AU.ab)AU.ab.g.gain.setTargetAtTime(VOL.a,AU.ctx.currentTime,.03);
  if(AU.ctx){AU.mvol.gain.setTargetAtTime(VOL.m*.15,AU.ctx.currentTime,.03);AU.fx.gain.setTargetAtTime(VOL.s*.9,AU.ctx.currentTime,.03);if(AU.ui)AU.ui.gain.setTargetAtTime(VOL.s*.9,AU.ctx.currentTime,.03)}}
-function openPause(){auInit();PAUSED=1;applyVol();$('pause').style.display='flex';$('snd').style.display='none';sfx('select')}
+function openPause(){auInit();PAUSED=1;applyVol();{const c=costumeOf(),hL=wardHunterLocked()||c.includes('h'),b=$('pOut'),lk=hL&&c.includes('a');b.disabled=lk;b.classList.toggle('lk',lk);b.innerHTML=lk?'Outfits &middot; locked for this scene':c?'Outfits &middot; '+(c.includes('a')?'Hunter':'Abigail')+' only':'Outfits'}$('pause').style.display='flex';$('snd').style.display='none';sfx('select')}
 function closePause(){PAUSED=0;$('pause').style.display='none';$('snd').style.display=''}
 const AU={ctx:null,on:true,cur:null,want:null,step:0,nt:0,last:{},song:null,songSrc:null,songBuf:null,songWant:0};
 AU.on=true;
@@ -10970,7 +10970,8 @@ function wardCurtainDraw(cover){const c=$('wcur'),g=c.getContext('2d'),A=WO.k===
 let CURCH=1;function wardHunterLocked(){return !WS.hOK&&CURCH===1}
 function ch1Begin(){WS.hOK=0;wardSave();wardOpen({only:'abi',title:'DRESS ABIGAIL',sub:'Girls’ night out. What’s she wearing?',btn:'Start',done:()=>chBook('1','The Roost','',startPan)})}
 wardApply('abi');wardApply('hunter');
-$('pOut').onclick=()=>wardHunterLocked()?wardOpen({fromPause:1,only:'abi',title:'OUTFITS'}):wardOpen({fromPause:1,k:(typeof hx!=='undefined'&&hx&&hx.p)?(hx.p===abi?'abi':'hunter'):PLAYAS});
+$('pOut').onclick=()=>{const c=costumeOf(),hL=wardHunterLocked()||c.includes('h'),aL=c.includes('a');if(hL&&aL){sfx('miss');return}
+ if(hL)wardOpen({fromPause:1,only:'abi',title:'OUTFITS'});else if(aL)wardOpen({fromPause:1,only:'hunter',title:'OUTFITS'});else wardOpen({fromPause:1,k:(typeof hx!=='undefined'&&hx&&hx.p)?(hx.p===abi?'abi':'hunter'):PLAYAS})};
 $('pRes').onclick=()=>{sfx('select');closePause()};$('pMenu').onclick=()=>{sfx('select');const l=$('ld');l.classList.remove('off');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>location.reload(),60)))};
 $('vm').oninput=e=>{VOL.m=e.target.value/100;applyVol()};$('vs').oninput=e=>{VOL.s=e.target.value/100;applyVol();sfx('coin')};$('va').oninput=e=>{VOL.a=e.target.value/100;applyVol()};
 addEventListener('pointerdown',()=>{auInit();AU.tap=performance.now()},{capture:true});addEventListener('touchstart',()=>auInit(),{capture:true,passive:true});
@@ -11239,12 +11240,27 @@ function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.displ
   off:()=>{DEV.set(0);e.style.display='none';updTitle()}};
  e.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{sfx(b.classList.contains('warn')?'miss':'select');A[b.dataset.d](b)});
  e.querySelector('.back').onclick=()=>{sfx('select');e.style.display='none';updTitle()}}
+/* ---------- story costumes ----------
+   Scenes that put someone in a set outfit (a = Abigail, h = Hunter). There their outfit is locked; in every other scene
+   both of them are put back into the outfit you last chose as the scene starts. Abigail's homemade graduation cap
+   stays on from her graduation until they reach Texas. */
+const COSN={'Beavers: shopping':'h','Austin':'h','Burrito truck':'h','Peacocks':'h','Mount Bonnell climb':'h','Top of Mount Bonnell':'h',
+ 'Makeup':'a','Suit tag panic':'ah','Front desk forks':'ah','Fork minigame':'ah','Freddie G’s dinner & proposal':'ah','Dress shopping':'a',
+ 'Groom getting ready':'h','Bride getting ready':'ah','Church: stay standing':'ah','The doors open':'ah','England garden party':'ah','Walk to the altar':'ah',
+ 'Just the two of us':'ah','The early kiss':'ah','Vows':'ah','The kiss':'ah','Jump the broom':'ah','Reception':'ah','Balcony':'ah',
+ 'Graduation':'h','Cyber security':'h','Coaching the Owls':'a','Ella':'ah'};
+const MGCOST={'Getting ready: makeup':'a','Security tag & forks':'ah','Act natural at dinner':'ah','Stay standing at the altar':'ah','Tasting: hide the food':'a'};
+const CAPKEEP={'Moving day dorm':1,'Packing the SUV':1,'Road trip':1};
+function costumeOf(){if(MGM)return MGCOST[MGAMES[MGM.i][1]]||'';const ck=CK.get(),sc=ck>=0&&SCENES[ck];return sc?COSN[sc[1]]||'':''}
+function outfitRestore(i){const sc=SCENES[i];if(!sc)return;const c=COSN[sc[1]]||'';
+ if(!c.includes('a')){const cap=CAPKEEP[sc[1]]&&abi.mortar;Object.assign(abi,wardFields('abi'));if(cap)abi.mortar=1}
+ if(!c.includes('h'))Object.assign(hunter,wardFields('hunter'))}
 /* ---------- auto-save: remember the last scene reached ---------- */
 (function(){const map={},amap={};SCENES.forEach((sc,i)=>{const src=String(sc[3]),m=src.match(/([A-Za-z_$][\w$]*)\(\)\s*\}?\s*$/);if(m&&map[m[1]]==null&&m[1]!=='dbgRoof')map[m[1]]=i;
   /* scenes that start with a numbered call, like c3Morning(1), get their own checkpoint too */const a=src.match(/([A-Za-z_$][\w$]*)\((\d+)\)\s*\}?\s*$/);if(a){(amap[a[1]]=amap[a[1]]||{})[a[2]]=i}});
- Object.keys(amap).forEach(n=>{if(map[n]!=null)return;const f=window[n];if(typeof f!=='function')return;const A=amap[n];window[n]=function(x){if(!MGM&&A[x]!=null)CK.set(A[x]);return f.apply(this,arguments)}});
+ Object.keys(amap).forEach(n=>{if(map[n]!=null)return;const f=window[n];if(typeof f!=='function')return;const A=amap[n];window[n]=function(x){if(!MGM&&A[x]!=null){CK.set(A[x]);outfitRestore(A[x])}return f.apply(this,arguments)}});
  CHAPS.forEach((c,ci)=>{const n=String(c[2]).match(/([A-Za-z_$][\w$]*)\(\)/);const i=SCENES.findIndex(sc=>sc[0]===ci+1);if(n&&i>=0&&map[n[1]]==null)map[n[1]]=i});
- Object.keys(map).forEach(n=>{const f=window[n];if(typeof f!=='function')return;const i=map[n];window[n]=function(){if(!MGM)CK.set(i);return f.apply(this,arguments)}})})();
+ Object.keys(map).forEach(n=>{const f=window[n];if(typeof f!=='function')return;const i=map[n];window[n]=function(){if(!MGM){CK.set(i);outfitRestore(i)}return f.apply(this,arguments)}})})();
 /* ---------- skipping a minigame you're stuck on (story only) ----------
    The games that can't end without a win (puzzles, the paint job, the climb, the pump hunt, the first drive-thru order)
    offer a Skip button after two fails or about 40 seconds. Skipping carries the story on as if it went fine. */
