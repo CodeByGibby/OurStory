@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2983,10 +2983,12 @@ function hxUpdate(dt){if(!hx)return;hxCam(dt);c4RoomUpd(dt);c5RoomUpd(dt);c6Room
  if(p.tx!=null)hx.mv1=1;
  if(p.tx==null){if(hx.arrive){const a=hx.arrive;hx.arrive=null;a();return}if(hx.pend&&mode==='hx'){const it=hx.pend;hx.pend=null;hx.mv1=0;hxUse(it)}else if(hx.mv1&&mode==='hx'){hx.mv1=0;const ci=hxItems().find(i=>i.cam&&Math.hypot(p.x-i.spot[0],p.y-i.spot[1])<8);if(ci)hxUse(ci)}}}
 function hxArrowAt(t,x,y){const b=Math.round(Math.sin(t*6)*1.5);y=Math.max(3,y)+b;r(x-3,y-1,7,2,'#2b1830');r(x-2,y+1,5,1,'#2b1830');r(x-1,y+2,3,1,'#2b1830');r(x,y+3,1,1,'#2b1830');r(x-2,y,5,1,'#ffe066');r(x-1,y+1,3,1,'#ffe066');r(x,y+2,1,1,'#ffe066')}
-let HXFG=null;// things in the room that stand in front of people (lamp posts): redrawn if someone gets lifted over the photo ring
+let HXFG=null,HXRD=0;
+/* the photo ring lies on the ground, so it joins the room's depth sort: whoever stands on it is drawn over it, and anything standing in front still covers them */
+function hxRingD(D){if(!hx||mode!=='hx'||dlg||hx.phase||HXLOC[hx.room]!==loc)return;hxItems().filter(i=>i.cam&&i.spot).forEach(i=>D.push({y:i.spot[1]-4,f:()=>c4CamRing(T,i)}));HXRD=1}// things in the room that stand in front of people (lamp posts): redrawn if someone gets lifted over the photo ring
 function hxDraw(t){const FG=HXFG;HXFG=null;if(!hx||HXLOC[hx.room]!==loc)return;if(hx.tap){const k=hx.tap.t,q=1+k*8;cx.globalAlpha=1-k*2.5;[[q,0],[-q,0],[0,q],[0,-q]].forEach(o=>r(hx.tap.x+o[0],hx.tap.y+o[1],1,1,'#fff'));cx.globalAlpha=1}
  if(mode!=='hx')return;const I=hxItems();{// the glowing 'stand here' ring lies on the ground, so anyone standing on or near it is drawn back over it
-  const cams=I.filter(i=>i.cam&&!dlg&&!hx.phase&&i.spot);if(cams.length){cams.forEach(i=>c4CamRing(T,i));[hx.f,hx.p].filter(Boolean).sort((a,b)=>a.y-b.y).forEach(q=>{if(cams.some(i=>Math.abs(q.x-i.spot[0])<14&&q.y>i.spot[1]-6&&q.y<i.spot[1]+22)){person(q,t);(FG||[]).forEach(o=>{if(o.y>q.y&&q.x+8>o.x0&&q.x-8<o.x1)o.f()})}})}}
+  const cams=HXRD?[]:I.filter(i=>i.cam&&!dlg&&!hx.phase&&i.spot);HXRD=0;if(cams.length){cams.forEach(i=>c4CamRing(T,i));[hx.f,hx.p].filter(Boolean).sort((a,b)=>a.y-b.y).forEach(q=>{if(cams.some(i=>Math.abs(q.x-i.spot[0])<14&&q.y>i.spot[1]-6&&q.y<i.spot[1]+22)){person(q,t);(FG||[]).forEach(o=>{if(o.y>q.y&&q.x+8>o.x0&&q.x-8<o.x1)o.f()})}})}}
  I.forEach(i=>{if(i.cam&&!dlg&&!hx.phase)c4CamIcon(T,i);if(i.label)txt(i.label,i.lx!=null?i.lx:i.x,i.ly!=null?i.ly:i.y+i.h-6,'#ffd86b',1)});
  if(dlg||hx.phase)return;const g=hxGoal();if(!g)return;const aid=g.arrow?g.arrow():g.id;if(Array.isArray(aid)&&g.room===hx.room){aid.forEach(k=>{const it=I.find(i=>i.id===k);if(it)hxArrowAt(t,Math.round(it.x+it.w/2),it.ay!=null?it.ay:it.y-6)});return}let it=g.room===hx.room?I.find(i=>i.id===aid):I.find(i=>i.exit&&i.exit.to===g.room);if(it)hxArrowAt(t,Math.round(it.x+it.w/2),it.ay!=null?it.ay:it.y-6)}
 /* ---- items per room ---- */
@@ -4846,7 +4848,7 @@ function vRiver(t){
   const bo=pl?-Math.abs(Math.sin(t*7+i))*2|0:0,hy=55+bo;r(x-6,hy,13,1,'#d8b060');r(x-5,hy-1,11,1,'#c8a050');r(x-2,hy-4,5,3,'#d8b060');r(x-2,hy-2,5,1,hat);
   if(i===0){r(x+1,63+bo,5,4,'#a8683a');r(x+2,64+bo,2,2,'#3a2a1a');r(x+5,60+bo,1,4,'#6a4a2a')}else if(i===1){r(x-1,62+bo,1,1,'#ffd86b');r(x,61+bo,5,1,'#e8c040');r(x+5,60+bo,2,3,'#e8c040')}else{r(x-5,61+bo,4,3,'#8a4a2a');r(x-7,59+bo,7,1,'#d8c8a8')}}}));
  const PY=9,tr=f=>()=>{cx.save();cx.translate(0,PY);f();cx.restore()};D.push({y:78.4+PY,f:tr(()=>{r(130,42,1,30,'#5a5a5a');r(150,44,1,28,'#5a5a5a');rwChair(122,1);rwChair(138,-1);rwChair(155,-1)})});D.push({y:79+PY,f:tr(()=>rwDiner(155,79,'#9a5ae0','#2a1a12','#8d5a3a','l',t))});D.push({y:79.6+PY,f:tr(()=>{rwTab();rwTab2()})});
- [hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());tr(()=>{bigUmb(150,36,'#e0463c',11);bigUmb(130,34,'#2aa8a0',16)})();
+ [hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));hxRingD(D);D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());tr(()=>{bigUmb(150,36,'#e0463c',11);bigUmb(130,34,'#2aa8a0',16)})();
  if(rw&&rw.blk)r(0,0,160,144,'#000');
  if(rw&&rw.grs>0&&Math.floor(t*4)%2)bubble(Math.round(abi.x)-15,Math.round(abi.y)-33,'GRUMBLE','#a85a2a');
  if(pl)for(let i=0;i<3;i++){const k=(t*.9+i/3)%1;cx.globalAlpha=1-k;txt(i%2?'+':'!',60+i*6+Math.round(Math.sin(k*6+i)*2),50-k*14|0,'#ffd86b',1);cx.globalAlpha=1}
@@ -4894,7 +4896,7 @@ function vPlaza(t){
   for(let i=0;i<4;i++){r(5+i*3,108,1,3,'#c8883a')}}});
  D.push({y:126,f:()=>{r(62,112,16,12,'#4a3a2a');r(62,112,16,1,'#6a5a4a');for(let i=0;i<5;i++){const c=['#ff5f9e','#7ee8fa','#ffd86b','#8be28b','#b78cff'][(i+Math.floor(t*4))%5];r(63+i*3,114,2,1,c);ell(64+i*3,118,1,1,c,1)}
   r(64,110,10,2,'#c89a5a');r(66,107,6,3,'#d8aa6a');for(let i=0;i<4;i++)r(64+i*3,111,1,1,['#ff5f9e','#7ee8fa','#ffd86b','#8be28b'][(i+Math.floor(t*4))%4])}});
- [hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());hxDraw(t)}
+ [hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));hxRingD(D);D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());hxDraw(t)}
 
 /* ======================= 3. BEAVERS: SHOPPING ======================= */
 const BSL=[[{n:'Tourist',t:'Have you tried the Beaver Bites?! They are LIFE CHANGING.'}],[{n:'Tourist',t:'We drove four hours just to come here. No regrets.'}],[{n:'Tourist',t:'I’ve been looking for my husband for an hour. He’s somewhere near the jerky.'}],[{n:'Tourist',t:'Excuse me! Sorry! So sorry! Big cart coming through!'}],[{n:'Tourist',t:'(carrying six bags of jerky and a beaver plushie) Don’t judge me.'}]];
@@ -5009,7 +5011,7 @@ function vBStore(t){const X0=Math.round(CAMX);
   disc(x,80,7,'#8a5a2a',1);disc(x-5,74,2,'#8a5a2a',1);disc(x+5,74,2,'#8a5a2a',1);ell(x,83,4,3,'#e8c890');r(x-3,78,2,2,'#fff');r(x+2,78,2,2,'#fff');r(x-2,79,1,1,'#111');r(x+2,79,1,1,'#111');r(x-1,81,3,2,'#2a1a1a');r(x-1,84,3,3,'#fff');r(x,84,1,3,'#d8d0c0');
   r(x-8,72,16,3,'#e0463c');r(x-5,69,10,3,'#e0463c');r(x-8,72,16,1,'#ff6a5a');r(x-10,94,4,3,'#8a5a2a');r(x+6,94,4,3,'#8a5a2a')}});
  D.push({y:104,f:()=>bsRack(t)});D.push({y:97,f:()=>bsMann(t)});
- bst.ppl.forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));[hunter,abi].forEach(p=>{if(p===hunter&&bst.fit)return;D.push({y:p.y,f:()=>person(p,t)})});D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+ bst.ppl.forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));[hunter,abi].forEach(p=>{if(p===hunter&&bst.fit)return;D.push({y:p.y,f:()=>person(p,t)})});hxRingD(D);D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
  bsCurtain(t);
  if(bst.cheer>0){bst.ppl.forEach((p,i)=>{if(Math.floor(t*4+i)%2)txt('WOO!',Math.round(p.x)-7,Math.round(p.y)-30,'#e0463c',1)});if(Math.floor(t*4)%2)txt('WOO!',Math.round(hunter.x)-7,Math.round(hunter.y)-30,'#e0463c',1)}
  if(!bst.found&&!dlg&&Math.floor(t*2)%2)txt('NOM',Math.round(abi.x)-5,Math.round(abi.y)-30,'#7a4a2a',1);
@@ -5078,7 +5080,7 @@ function vAustin(t){if(!ausBG)ausBG=buildAusBG();cx.drawImage(ausBG,0,0);
  // and it rolls in from off-screen wherever the camera happens to be
  const weed=()=>{if(aus&&aus.go===1)return;const P=13,n=Math.floor(t/P),u=(t%P)/5.2;if(u>=1)return;const L=n%2,c0=Math.round(CAMX||0),x=c0+Math.round(L?92-u*104:-12+u*104),by=122+(n*7)%12,q=3+(n%2),y=by-Math.round(Math.abs(Math.sin(t*4.2))*(4+(n%3)*2)),a0=t*(L?-6:6);
   ell(x,by+q,q,1,'#000',.18);disc(x,y,q,'#b89858',1);disc(x,y,q-2,'#a88848',1);for(let i=0;i<7;i++){const a=a0+i*.9;r(Math.round(x+Math.cos(a)*(q-1)),Math.round(y+Math.sin(a)*(q-1)),1,1,'#8a6a3a')}};
- if(hx&&hx.room==='austin'){[hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());weed();hxDraw(t)}
+ if(hx&&hx.room==='austin'){[hunter,abi].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));hxRingD(D);D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());weed();hxDraw(t)}
  else{abi.x=36;abi.y=108;abi.dir='r';hunter.x=48;hunter.y=108;hunter.dir='r';[abi,hunter].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());weed()}}
 
 /* ======================= 5. PEACOCKS ======================= */
@@ -5144,7 +5146,7 @@ function vPea(t){
  // butterflies and drifting seeds in the light
  for(let j=0;j<2;j++){const bx=20+j*36+Math.sin(t*.7+j*2)*10,by=88+j*20+Math.sin(t*1.9+j)*5,f=Math.floor(t*10+j)%2;r(bx-1-(f?0:1),by,f?1:2,2,j?'#ff9ccb':'#ffb030');r(bx+1,by,f?1:2,2,j?'#ff9ccb':'#ffb030');r(bx,by,1,2,'#2a1a10')}
  for(let i=0;i<6;i++){const k=((t*.05+i/6)%1),x=(i*29+k*40)%80,y=140-k*110+Math.sin(t+i)*3;cx.globalAlpha=Math.sin(k*Math.PI)*.8;r(Math.round(x),Math.round(y),1,1,'#fffbe8');cx.globalAlpha=1}
- const D=[];if(pea)pea.b.forEach(p=>D.push({y:p.y,f:()=>peacock(p,t)}));[abi,hunter].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+ const D=[];if(pea)pea.b.forEach(p=>D.push({y:p.y,f:()=>peacock(p,t)}));[abi,hunter].forEach(p=>D.push({y:p.y,f:()=>person(p,t)}));hxRingD(D);D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
  // displays throw off a few iridescent sparkles
  if(pea)pea.b.forEach((p,i)=>{if(p.fan>0){for(let q=0;q<3;q++){const k=((t*1.2+q/3+i*.3)%1),a=-Math.PI/2+(q-1)*.8+Math.sin(t+q)*.3,l=12+k*10;cx.globalAlpha=1-k;r(Math.round(p.x+Math.cos(a)*l),Math.round(p.y-7+Math.sin(a)*l),1,1,q%2?'#7ee8fa':'#ffe680');cx.globalAlpha=1}}});
  // leaves overhanging the top corners frame the view
