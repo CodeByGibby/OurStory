@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.1</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -5266,9 +5266,9 @@ function auHide(h){const c=AU.ctx;if(!c||!AU.master)return;const now=c.currentTi
 document.addEventListener('visibilitychange',()=>auHide(document.hidden));document.addEventListener('freeze',()=>auHide(1));document.addEventListener('resume',()=>{if(!document.hidden)auHide(0)});addEventListener('pagehide',()=>auHide(1));addEventListener('pageshow',()=>{if(!document.hidden)auHide(0)});const AUTOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();addEventListener('blur',()=>{if(document.hidden||AUTOUCH)auHide(1)});addEventListener('focus',()=>{if(!document.hidden)auHide(0)});
 const mf=m=>440*Math.pow(2,(m-69)/12);
 function tone(f,dur,type,vol,f2,delay,dest){const c=AU.ctx;if(!c)return;if(!dest){f*=SVp;if(f2)f2*=SVp;vol*=SVg;dest=auPan(AUDB||AU.fx,SPAN)}const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||AU.fx);o.start(t);o.stop(t+dur+.02)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||AU.fx);o.start(t);o.stop(t+dur+.02)}
 function nz(dur,vol,ff,type,delay,dest,ff2){const c=AU.ctx;if(!c)return;if(!dest){vol*=SVg;if(ff)ff*=SVp;if(ff2)ff2*=SVp;dest=auPan(AUDB||AU.fx,SPAN)}const t=c.currentTime+(delay||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type=type||'lowpass';f.frequency.setValueAtTime(ff||2000,t);if(ff2)f.frequency.exponentialRampToValueAtTime(ff2,t+dur);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.002,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||AU.fx);s.start(t);s.stop(t+dur+.02)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.002,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||AU.fx);s.start(t);s.stop(t+dur+.02)}
 const SFX={
  blip:p=>(p=p||520,tone(p,.045,p>=235?'triangle':'square',p>=235?.06:.035)),
  foot:()=>{const k=AMBS[loc];if(k==='birds'){nz(.06,.03,2400,'bandpass')}else if(k==='wind'){nz(.1,.05,1100,'lowpass',0,0,350)}else{nz(.03,.035,1500,'lowpass');tone(95+Math.random()*30,.03,'sine',.03)}},
@@ -5364,8 +5364,9 @@ function panOf(p){if(p&&!p._pt&&p.n){try{p=FACEP()[p.n]}catch(e){p=null}}return 
 /* ---- foley building blocks ---- */
 const aD=()=>auPan(AUDB||AU.fx,SPAN);
 // filtered noise burst
+let FNA=0;// footsteps ask for a softer onset so they land as a scuff, not a click
 function fN(dl,dur,vol,type,f,q,f2,D){const c=AU.ctx,t=c.currentTime+(dl||0),s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;s.loop=true;fl.type=type;f*=SVp;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2*SVp,t+dur);fl.Q.value=q||.7;vol*=SVg;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.005,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(D||aD());s.start(t,Math.random()*.4);s.stop(t+dur+.03)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(FNA?Math.min(FNA,dur*.3):Math.min(.005,dur*.2)));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(D||aD());s.start(t,Math.random()*.4);s.stop(t+dur+.03)}
 // filtered noise that swells in (att = fraction of its length spent rising)
 function fS(dl,dur,vol,type,f,q,f2,att,D){const c=AU.ctx,t=c.currentTime+(dl||0),s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;s.loop=true;fl.type=type;f*=SVp;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2*SVp,t+dur);fl.Q.value=q||.7;vol*=SVg;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.max(.01,dur*(att||.3)));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(D||aD());s.start(t,Math.random()*.4);s.stop(t+dur+.03)}
@@ -5374,20 +5375,20 @@ function fR(dl,f,dur,vol,p2,D){const c=AU.ctx,t=c.currentTime+(dl||0),o=c.create
  if(p2){const o2=c.createOscillator(),g2=c.createGain();o2.frequency.value=f*p2;g2.gain.setValueAtTime(vol*.45,t);g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.45);o2.connect(g2);g2.connect(d);o2.start(t);o2.stop(t+dur)}}
 // FM bell: glass, bells, chimes, keys
 function fB(dl,f,dur,vol,ra,ix,D){const c=AU.ctx,t=c.currentTime+(dl||0),car=c.createOscillator(),mod=c.createOscillator(),mg=c.createGain(),g=c.createGain();f*=SVp;vol*=SVg;car.frequency.value=f;mod.frequency.value=f*(ra||1.4);mg.gain.setValueAtTime(f*(ix||2),t);mg.gain.exponentialRampToValueAtTime(f*.02+1,t+dur);mod.connect(mg);mg.connect(car.frequency);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);car.connect(g);g.connect(D||aD());car.start(t);mod.start(t);car.stop(t+dur+.02);mod.stop(t+dur+.02)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);car.connect(g);g.connect(D||aD());car.start(t);mod.start(t);car.stop(t+dur+.02);mod.stop(t+dur+.02)}
 // lots of tiny clicks: gravel, crunching, zips, sizzling
 function fC(dl,dur,n,vol,f,q,D){for(let i=0;i<n;i++)fN((dl||0)+Math.random()*dur,.004+Math.random()*.01,vol*(.35+Math.random()*.65),'bandpass',f*(.7+Math.random()*.6),q||1.2,null,D)}
 // noise with a fluttering amplitude: rustling, scribbling, tape, machines
 function fA(dl,dur,vol,type,f,q,rate,depth,D){const c=AU.ctx,t=c.currentTime+(dl||0),s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(),am=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();depth=depth||.8;
- s.buffer=AU.noise;s.loop=true;fl.type=type;fl.frequency.value=f*SVp;fl.Q.value=q||1;vol*=SVg;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.15);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ s.buffer=AU.noise;s.loop=true;fl.type=type;fl.frequency.value=f*SVp;fl.Q.value=q||1;vol*=SVg;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.15);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  am.gain.value=1-depth/2;lfo.frequency.value=rate*(.85+Math.random()*.3);lg.gain.value=depth/2;lfo.connect(lg);lg.connect(am.gain);s.connect(fl);fl.connect(am);am.connect(g);g.connect(D||aD());s.start(t,Math.random()*.3);lfo.start(t);s.stop(t+dur+.03);lfo.stop(t+dur+.03)}
 // a hinge, a spring or a floorboard: a rough tone that wobbles as it bends
 function fK(dl,dur,f,vol,D){const c=AU.ctx,t=c.currentTime+(dl||0),o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();o.type='sawtooth';f*=SVp;vol*=SVg;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*(.72+Math.random()*.2),t+dur);
- lfo.frequency.value=15+Math.random()*12;lg.gain.value=f*.1;lfo.connect(lg);lg.connect(o.frequency);fl.type='bandpass';fl.frequency.value=f*5;fl.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.25);g.gain.linearRampToValueAtTime(vol*.6,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ lfo.frequency.value=15+Math.random()*12;lg.gain.value=f*.1;lfo.connect(lg);lg.connect(o.frequency);fl.type='bandpass';fl.frequency.value=f*5;fl.Q.value=3;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.25);g.gain.linearRampToValueAtTime(vol*.6,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  o.connect(fl);fl.connect(g);g.connect(D||aD());o.start(t);lfo.start(t);o.stop(t+dur+.02);lfo.stop(t+dur+.02)}
 // a pitched tone with vibrato (whistles, kettles, whines, a sax)
 function fV(dl,dur,type,f,f2,vol,vr,vd,lp,D){const c=AU.ctx,t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.type=type;f*=SVp;vol*=SVg;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2*SVp,t+dur);l.frequency.value=vr||5;lg.gain.value=f*(vd||.02);l.connect(lg);lg.connect(o.frequency);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.06,dur*.25));g.gain.setValueAtTime(vol,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(lp){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(D||aD());o.start(t);l.start(t);o.stop(t+dur+.02);l.stop(t+dur+.02)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.06,dur*.25));g.gain.setValueAtTime(vol,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(lp){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(D||aD());o.start(t);l.start(t);o.stop(t+dur+.02);l.stop(t+dur+.02)}
 const rr=(a,b)=>a+Math.random()*(b-a);
 
 /* ---- the foley library ---- */
@@ -5564,7 +5565,7 @@ function vxOf(n){let v=VX[n];if(!v){let h=0;for(const ch of String(n))h=(h*31+ch
 function voxSyl(V,v,p,vol,dur,dl,whisper,cons,mode2,pan){const c=AU.ctx,t=c.currentTime+(dl||0),g=c.createGain();let tail=auPan(AU.fx,pan||0);
  if(mode2==='thought'){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;lp.connect(tail);tail=lp}
  if(mode2==='radio'){const hp=c.createBiquadFilter(),lp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;lp.type='lowpass';lp.frequency.value=2800;hp.connect(lp);lp.connect(tail);tail=hp}
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.linearRampToValueAtTime(vol*.85,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.linearRampToValueAtTime(vol*.85,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  const cute=V[4]==='cute'&&!whisper;let src;if(whisper){src=c.createBufferSource();src.buffer=AU.noise;src.loop=true;src.start(t,Math.random()*.3)}else{src=c.createOscillator();src.type=V[2];if(cute){src.frequency.setValueAtTime(p*.98,t);src.frequency.exponentialRampToValueAtTime(p*1.04,t+dur)}else{src.frequency.setValueAtTime(p*1.05,t);src.frequency.exponentialRampToValueAtTime(p*.95,t+dur)}src.start(t)}src.stop(t+dur+.03);
  if(cute){const dg=c.createGain();dg.gain.value=.8;src.connect(dg);dg.connect(g)}
  const F=VOW[v]||VOW.a,f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),b=c.createGain();f1.type=f2.type='bandpass';f1.frequency.value=F[0]*V[1];f1.Q.value=whisper?6:3.2;f2.frequency.value=F[1]*V[1];f2.Q.value=whisper?9:5;b.gain.value=.55;
@@ -5594,11 +5595,11 @@ function surf(){if(loc==='lot7'&&typeof c7!=='undefined'&&c7&&c7.snow>.5)return 
 let FSN=0,FST=0;
 function footstep(p,pan){const c=AU.ctx;if(!c||!AU.on||mode==='title'||AU.hid)return;const now=c.currentTime;if(now-FST>.04)FSN=0;if(FSN>=3)return;FSN++;FST=now;
  const s=surf(),who=p===hunter?1:p===abi?.72:.4,v=.06*who*rr(.8,1.2)*(mode==='sneak'?.35:1),D=auPan(AU.fx,(pan||0)*.8),hi=p===abi?1.2:1;
- const N=(dl,du,vo,ty,f,q,f2)=>fN(dl,du,vo*v,ty,f*hi,q,f2,D),O=(f,du,ty,vo,f2,dl)=>tone(f*hi,du,ty,vo*v,f2&&f2*hi,dl,D);
+ const N=(dl,du,vo,ty,f,q,f2)=>{FNA=.01;try{fN(dl,du,vo*v,ty,f*hi,q,f2,D)}finally{FNA=0}},O=(f,du,ty,vo,f2,dl)=>tone(f*hi,du,ty,vo*v,f2&&f2*hi,dl,D);
  if(s==='wood'){N(0,.05,1,'lowpass',700);O(rr(105,125),.045,'sine',.8,70);N(0,.012,.35,'bandpass',2500,2)}
  else if(s==='carpet'){N(0,.06,.6,'lowpass',380);O(90,.04,'sine',.4,60)}
- else if(s==='tile'||s==='marble'){N(0,.02,.7,'highpass',3500);O(rr(2000,2400),.03,'sine',.12);O(130,.03,'sine',.5,80)}
- else if(s==='stone'){N(0,.045,1.2,'bandpass',1400,.8);N(.02,.06,.35,'highpass',2800)}
+ else if(s==='tile'||s==='marble'){N(0,.03,.6,'bandpass',3200,.8);O(rr(2000,2400),.03,'sine',.12);O(130,.03,'sine',.5,80)}
+ else if(s==='stone'){N(0,.045,1.2,'bandpass',1400,.8);N(.015,.06,.3,'bandpass',2600,.7)}
  else if(s==='grass'){N(0,.09,.55,'bandpass',3800,.8);N(0,.05,.3,'lowpass',600)}
  else if(s==='gravel'||s==='dirt'){for(let i=0;i<(s==='gravel'?6:3);i++)N(Math.random()*.06,.008,1.3,'bandpass',rr(1800,3800),1.5);N(0,.05,.6,'lowpass',500)}
  else if(s==='deck'){O(rr(150,170),.06,'triangle',.5,110);N(0,.04,.7,'lowpass',900)}
@@ -5678,10 +5679,10 @@ const TRK={
 const FORM='AABACABB';
 const srand=n=>{n=(n*1103515245+12345)&0x7fffffff;return (n%1000)/1000};
 function mnote(f,dur,type,vol,t0,cut){const c=AU.ctx,t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(cut){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+dur+.02)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(cut){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+dur+.02)}
 function organ(f,dur,t0,vol){const c=AU.ctx,t=c.currentTime+t0,g=c.createGain(),fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2600;fl.connect(g);g.connect(AU.mus);
  [[f,1,'sine'],[f*2,.45,'sine'],[f/2,.35,'sine'],[f*3,.12,'sine'],[f,.14,'square']].forEach(([fr,v,ty])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.setValueAtTime(fr,t);og.gain.value=v;o.connect(og);og.connect(fl);o.start(t);o.stop(t+dur+.25)});
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.setValueAtTime(vol,t+Math.max(.06,dur-.06));g.gain.linearRampToValueAtTime(0,t+dur+.18)}
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.setValueAtTime(vol,t+Math.max(.06,dur-.06));g.gain.linearRampToValueAtTime(0,t+dur+.18)}
 /* A dead-man's switch for sound. The output only stays open while the game keeps renewing it a few times a second.
    If the phone freezes the page without warning (app switcher, home screen), nothing renews it and the audio closes
    itself within a third of a second, instead of droning on with whatever was playing. */
@@ -5699,11 +5700,11 @@ function ambCar(vol,dur,heavy){vol*=.25;const c=AU.ctx,A=AU.ab,t=c.currentTime,s
  // tyre and wind noise that swells and fades as it passes, over an engine note that drops in pitch
  const pn=c.createStereoPanner?c.createStereoPanner():null,O=pn||A.g;if(pn){const dir=Math.random()<.5?-1:1;pn.pan.setValueAtTime(-.9*dir,t);pn.pan.linearRampToValueAtTime(.9*dir,t+dur);pn.connect(A.g)}
  s.buffer=A.nb;s.loop=true;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(f0,t);f.frequency.linearRampToValueAtTime(f0*2.1,t+dur*.5);f.frequency.linearRampToValueAtTime(f0*.8,t+dur);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.5);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(O);s.start(t,Math.random()*2);s.stop(t+dur+.05);
+ g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.5);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(O);s.start(t,Math.random()*2);s.stop(t+dur+.05);
  const o=c.createOscillator(),og=c.createGain(),lf=c.createBiquadFilter(),p0=heavy?60:96;o.type='sawtooth';o.frequency.setValueAtTime(p0*1.12,t);o.frequency.linearRampToValueAtTime(p0*.88,t+dur);lf.type='lowpass';lf.frequency.value=heavy?260:380;
- og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(vol*.55,t+dur*.5);og.gain.linearRampToValueAtTime(0,t+dur);o.connect(lf);lf.connect(og);og.connect(O);o.start(t);o.stop(t+dur+.05)}
+ og.gain.value=0;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(vol*.55,t+dur*.5);og.gain.linearRampToValueAtTime(0,t+dur);o.connect(lf);lf.connect(og);og.connect(O);o.start(t);o.stop(t+dur+.05)}
 function ambSwell(f0,f1,type,vol,dur,dl){const c=AU.ctx,A=AU.ab,t=c.currentTime+(dl||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=A.nb;s.loop=true;f.type=type;f.Q.value=.5;
- f.frequency.setValueAtTime(f0,t);f.frequency.linearRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.35);g.gain.linearRampToValueAtTime(vol*.8,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(A.g);s.start(t,Math.random()*2);s.stop(t+dur+.05)}
+ f.frequency.setValueAtTime(f0,t);f.frequency.linearRampToValueAtTime(f1,t+dur);g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.35);g.gain.linearRampToValueAtTime(vol*.8,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(A.g);s.start(t,Math.random()*2);s.stop(t+dur+.05)}
 function ambPock(vol,hi){const A=AU.ab,D=A.cp||A.g;tone(hi?940:780,.05,'sine',vol,300,0,D);nz(.03,vol*.7,2400,'bandpass',0,D)}
 function ambTick(){const c=AU.ctx,now=c.currentTime;let A=AU.ab;
  if(!A){const len=c.sampleRate*3|0,nb=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=nb.getChannelData(ch);for(let i=0;i<len;i++)d[i]=Math.random()*2-1}
@@ -7637,11 +7638,11 @@ function amVoice(c,I,f,t,dur,vol,out,send){const g=c.createGain();let inp=g;
  const end=t+Math.max(dur,I.a+.005)+I.r+.03,os=[];(I.parts?[]:I.det?[-I.det,I.det]:[0]).forEach(d=>{const o=c.createOscillator();if(I.pw)o.setPeriodicWave(amPW(c,I.pw));else o.type=I.w;o.frequency.value=f;if(I.pd){o.frequency.setValueAtTime(f*I.pd,t);o.frequency.exponentialRampToValueAtTime(f,t+.07)}o.detune.value=d;o.connect(inp);os.push(o)});
  if(I.parts)I.parts.forEach(([ra,lv])=>{const o=c.createOscillator(),pg=c.createGain();o.type='sine';o.frequency.value=f*ra;pg.gain.value=lv;o.connect(pg);pg.connect(inp);os.push(o)});
  if(I.h){const o=c.createOscillator(),hg=c.createGain();o.type='sine';o.frequency.value=f*I.h[0];hg.gain.setValueAtTime(I.h[1],t);hg.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(hg);hg.connect(inp);os.push(o)}
- if(I.vib&&dur>.18){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=I.vib[0];lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(0,t+I.vib[2]);lg.gain.linearRampToValueAtTime(f*I.vib[1],t+I.vib[2]+.15);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(t);l.stop(end)}
- const v=vol*(I.v||1)/(I.det?1.5:1);const tA=t+I.a,tD=tA+I.d,tR=Math.max(t+dur,tA+.005);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,tA);if(tR>tD){g.gain.linearRampToValueAtTime(v*I.s,tD);g.gain.setValueAtTime(v*I.s,tR)}else g.gain.linearRampToValueAtTime(v+(v*I.s-v)*(tR-tA)/I.d,tR);g.gain.linearRampToValueAtTime(0,tR+I.r);
+ if(I.vib&&dur>.18){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=I.vib[0];lg.gain.value=0;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(0,t+I.vib[2]);lg.gain.linearRampToValueAtTime(f*I.vib[1],t+I.vib[2]+.15);l.connect(lg);os.forEach(o=>lg.connect(o.frequency));l.start(t);l.stop(end)}
+ const v=vol*(I.v||1)/(I.det?1.5:1);const tA=t+I.a,tD=tA+I.d,tR=Math.max(t+dur,tA+.005);g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,tA);if(tR>tD){g.gain.linearRampToValueAtTime(v*I.s,tD);g.gain.setValueAtTime(v*I.s,tR)}else g.gain.linearRampToValueAtTime(v+(v*I.s-v)*(tR-tA)/I.d,tR);g.gain.linearRampToValueAtTime(0,tR+I.r);
  g.connect(out);if(send&&I.fx)(()=>{const sg=c.createGain();sg.gain.value=I.fx;g.connect(sg);sg.connect(send)})();os.forEach(o=>{o.start(t);o.stop(end)})}
-function amNz(c,t,dur,vol,type,fq,q,out,f2){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type=type;f.frequency.setValueAtTime(fq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);f.Q.value=q||.7;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.0015,dur*.2));g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.3);s.stop(t+dur+.02)}
-function amTn(c,t,f,f2,dur,vol,type,out){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.0015,dur*.2));g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)}
+function amNz(c,t,dur,vol,type,fq,q,out,f2){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type=type;f.frequency.setValueAtTime(fq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);f.Q.value=q||.7;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.0015,dur*.2));g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.3);s.stop(t+dur+.02)}
+function amTn(c,t,f,f2,dur,vol,type,out){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.7);g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.0015,dur*.2));g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)}
 function amDrum(c,k,t,v,out){
  if(k==='k'){amTn(c,t,165,42,.22,.7*v,'sine',out);amNz(c,t,.012,.25*v,'highpass',3000,.7,out)}
  else if(k==='s'){amNz(c,t,.17,.42*v,'bandpass',1900,.6,out);amTn(c,t,200,130,.09,.3*v,'triangle',out)}
@@ -7928,13 +7929,13 @@ function sing(t,dur,f,ph,vol,f0){const c=AU.ctx,out=AU.vbus,[on,vw,cd]=ph.split(
  if(on&&!M)vCons(c,on,t-.02,vol*1.4,out);
  const g=c.createGain(),src=[c.createOscillator(),c.createOscillator()];src[0].type='sawtooth';src[1].type='triangle';src[1].detune.value=5;
  src.forEach(o=>{o.frequency.setValueAtTime(f0||f,t);if(f0)o.frequency.exponentialRampToValueAtTime(f,t+.07)});
- if(dur>.28){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.6;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+.16);lg.gain.linearRampToValueAtTime(f*.02,t+.4);l.connect(lg);src.forEach(o=>lg.connect(o.frequency));l.start(t);l.stop(end+.12)}
+ if(dur>.28){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.6;lg.gain.value=0;lg.gain.setValueAtTime(0,t);lg.gain.value=0;lg.gain.setValueAtTime(0,t+.16);lg.gain.linearRampToValueAtTime(f*.02,t+.4);l.connect(lg);src.forEach(o=>lg.connect(o.frequency));l.start(t);l.stop(end+.12)}
  const tv=t+(M?.06:.01),td=v2?Math.max(tv+.02,t+dur*.45):null,tc=MC?Math.max(tv+.03,end-.08):null,tde=v2?Math.min(t+dur*.85,tc||end):null;
  [0,1,2].forEach(k=>{const b=c.createBiquadFilter(),gg=c.createGain();b.type='bandpass';b.Q.value=[6,10,13][k];gg.gain.value=[1.7,1.4,.8][k];src.forEach(o=>o.connect(b));b.connect(gg);gg.connect(g);const q=b.frequency;
   if(M){q.setValueAtTime(M[k],t);q.linearRampToValueAtTime(v1[k],tv)}else q.setValueAtTime(v1[k],t);
   if(v2){q.setValueAtTime(v1[k],td);q.linearRampToValueAtTime(v2[k],tde)}if(MC){q.setValueAtTime((v2||v1)[k],tc);q.linearRampToValueAtTime(MC[k],tc+.05)}});
  const lp=c.createBiquadFilter(),lg2=c.createGain();lp.type='lowpass';lp.frequency.value=700;lg2.gain.value=.35;src[1].connect(lp);lp.connect(lg2);lg2.connect(g);
- const rel=stopC?.02:.08,te=end-(stopC?.03:0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.025);g.gain.setValueAtTime(vol,Math.max(t+.03,te-rel));g.gain.linearRampToValueAtTime(0,te+(stopC?0:rel));g.connect(out);
+ const rel=stopC?.02:.08,te=end-(stopC?.03:0);g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.025);g.gain.setValueAtTime(vol,Math.max(t+.03,te-rel));g.gain.linearRampToValueAtTime(0,te+(stopC?0:rel));g.connect(out);
  src.forEach(o=>{o.start(t);o.stop(end+.15)});amNz(c,t,Math.max(.05,dur),vol*.05,'bandpass',2600,.8,out);
  if(stopC)vCons(c,cd,te,vol*1.2,out)}
 /* the vocal: [step in section, length in 16ths, midi note, onset|vowel|coda] */
