@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.29.2</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.0</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2342,7 +2342,7 @@ function qxUpdate(dt){qxBingoBtn();if(mode==='tray')trayUpd(dt);if(loc==='living
   if(qx.phase==='wait')return;mv(abi,dt);if(abi.tx==null){const P=qx.phase;abi.moving=false;
    if(P==='toSeat'){qx.phase='sit';qx.st=0;abi.dir='d'}else if(P==='exit'){qx.phase=null;qx.cont()}
    else if(P==='walkOut'){qx.phase='wait';const f=qx.out;qx.out=null;f()}else if(P==='walkIn'){qx.phase=null;const f=qx.afterIn;qx.afterIn=null;if(f)f()}}return}
- if(mode!=='qx'||dlg){if(dlg&&mode==='qx')abi.moving=false;return}mv(abi,dt);
+ if(mode!=='qx'||dlg){if(dlg&&mode==='qx')abi.moving=false;return}if(joyStep(abi,dt,qxJW(),44)){joyExit(dt,abi,qxJE());return}mv(abi,dt);
  if(abi.tx==null&&qx.pend){const it=qx.pend;qx.pend=null;abi.dir=it.face||'u';
   if(it.id===qx.goal){mode='q';setHud('');chatClear();qxGoal()}
   else if(QXX[qx.room]&&QXX[qx.room][it.id])qxMove(QXX[qx.room][it.id]);
@@ -2977,8 +2977,9 @@ function hxExit(e,after){const p=hx.p;hx.phase='out';go(p,[[e.out[0],e.out[1]]],
   if(e.to==='hroom')hxCam(0,1);hx.phase='in';go(p,[[e.walk[0],e.walk[1]]],40);if(hx.f)go(hx.f,[[e.walk[0]+(e.fx||-8),e.walk[1]+2]],40);hx.arrive=()=>{hx.phase=null;hxHud();if(after)after();else if(hx.onEnter)hx.onEnter(e.to)}})}
 function hxEnterRoom(room){if(room==='kitchen'){kit.peek=0;kit.door=0;kit.dk=kit.dc=null;kit.ppl=[mom,...hxPpl()]}else if(room==='hroom'){hr=Object.assign(hr||{},{sleep:0,solo:0,clock:hr&&hr.clock||'10:02',ppl:hxPpl()})}}
 function hxUpdate(dt){if(!hx)return;hxCam(dt);c4RoomUpd(dt);c5RoomUpd(dt);c6RoomUpd(dt);c7RoomUpd(dt);c8RoomUpd(dt);if(!hx)return;if(hx.tap){hx.tap.t+=dt;if(hx.tap.t>.4)hx.tap=null}if(hx.room==='txhouse')mv(roomie,dt);
- const p=hx.p;if(hx.f&&(hx.fstay||hx.phase))mv(hx.f,dt);if(dlg&&!hx.phase){p.moving=false;if(hx.f&&!hx.fstay){const f=hx.f;if(f.tx!=null)mv(f,dt);else f.moving=false;if(f.tx==null&&f.mvT!==T){f.mvT=T;if(f._wasMv)f.dir=p.dir}f._wasMv=f.tx!=null}return}mv(p,dt);
+ const p=hx.p;if(hx.f&&(hx.fstay||hx.phase))mv(hx.f,dt);if(dlg&&!hx.phase){p.moving=false;if(hx.f&&!hx.fstay){const f=hx.f;if(f.tx!=null)mv(f,dt);else f.moving=false;if(f.tx==null&&f.mvT!==T){f.mvT=T;if(f._wasMv)f.dir=p.dir}f._wasMv=f.tx!=null}return}const J=mode==='hx'&&!hx.phase&&!hx.arrive&&joyStep(p,dt,(x,y)=>hxWalkable(HXF[hx.room],x,y,1),hx.sp||44);if(!J)mv(p,dt);
  if(hx.f&&!hx.fstay&&!hx.phase){const f=hx.f;{const bx=p.x+(p.dir==='l'?9:p.dir==='r'?-9:-7),by=p.y+(p.dir==='u'?6:p.dir==='d'?-4:1);if(Math.hypot(f.x-bx,f.y-by)>4&&(f.tx==null||Math.hypot(f.tx-bx,f.ty-by)>6)){const [cx2,cy2]=hxClamp(bx,by);go(f,hxRoute(f,cx2,cy2),46)}mv(f,dt);if(f.tx==null)f.dir=p.dir}}
+ if(J){hx.mv1=1;joyExit(dt,p,hxJE());return}
  if(p.tx!=null)hx.mv1=1;
  if(p.tx==null){if(hx.arrive){const a=hx.arrive;hx.arrive=null;a();return}if(hx.pend&&mode==='hx'){const it=hx.pend;hx.pend=null;hx.mv1=0;hxUse(it)}else if(hx.mv1&&mode==='hx'){hx.mv1=0;const ci=hxItems().find(i=>i.cam&&Math.hypot(p.x-i.spot[0],p.y-i.spot[1])<8);if(ci)hxUse(ci)}}}
 function hxArrowAt(t,x,y){const b=Math.round(Math.sin(t*6)*1.5);y=Math.max(3,y)+b;r(x-3,y-1,7,2,'#2b1830');r(x-2,y+1,5,1,'#2b1830');r(x-1,y+2,3,1,'#2b1830');r(x,y+3,1,1,'#2b1830');r(x-2,y,5,1,'#ffe066');r(x-1,y+1,3,1,'#ffe066');r(x,y+2,1,1,'#ffe066')}
@@ -11336,8 +11337,46 @@ function press2(CX,CY){
   {const P=roofPath(abi.x,abi.y,tx,ty);if(P&&P.length){const l=P[P.length-1];if(!blk(tx,ty)&&Math.hypot(l[0]-tx,l[1]-ty)>.5)P.push([tx,ty]);go(abi,P)}else{abi.tx=tx;abi.ty=ty}}tapfx={x:tx,y:ty,t:0};
  }
 }
-dv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')press(e.clientX,e.clientY)});
-dv.addEventListener('touchstart',e=>{e.preventDefault();for(const q of e.changedTouches)press(q.clientX,q.clientY)},{passive:false});
+/* ---- floating joystick: in the walk-around scenes, press and drag anywhere to steer; a quick tap still walks there / talks like before ---- */
+const JOY={id:null,on:0,act:0,sx:0,sy:0,ax:0,ay:0,kx:0,ky:0,cx:0,cy:0,t0:0,ix:0,iy:0,m:0,vx:0,vy:0,push:0,vis:0,lt:0,R:17};
+function joyFree(){if(PAUSED||dlg||fade>0)return 0;if(mode==='qx')return qx&&!qx.phase&&QXL[loc]?1:0;if(mode==='hx')return hx&&!hx.phase&&!hx.arrive&&HXLOC[hx.room]===loc?1:0;if(mode==='play')return loc==='roof'?1:0;return 0}
+function joyScr(X,Y){const b=CR||(CR=dv.getBoundingClientRect());return [(X-b.left)/sc,(Y-b.top)/sc]}
+function joyDown(id,X,Y){if(JOY.id!=null||!['qx','hx','play'].includes(mode))return 0;const [x,y]=joyScr(X,Y),f=joyFree();Object.assign(JOY,{id,on:1,act:0,re:0,lk:0,def:f,sx:x,sy:y,ax:x,ay:y,kx:x,ky:y,cx:X,cy:Y,t0:performance.now(),ix:0,iy:0,m:0,push:0});return f}
+function joyGrab(){const p=mode==='hx'?hx&&hx.p:abi;if(p){p.tx=null;p.path=null}if(mode==='qx'&&qx){qx.pend=null;qx.tap=null}if(mode==='hx'&&hx){hx.pend=null;hx.tap=null}if(mode==='play'){pend=null;tapfx=null}}
+function joyMove(id,X,Y){if(JOY.id!==id||!JOY.on)return;const [x,y]=joyScr(X,Y);JOY.kx=x;JOY.ky=y;
+ if(!JOY.act){if(Math.hypot(x-JOY.sx,y-JOY.sy)<3.2||!joyFree())return;JOY.act=1;joyGrab()}
+ let dx=x-JOY.ax,dy=y-JOY.ay,d=Math.hypot(dx,dy);const R=JOY.R;if(d>R){JOY.ax=x-dx/d*R;JOY.ay=y-dy/d*R;dx=x-JOY.ax;dy=y-JOY.ay;d=R}// drag past the rim and the ring trails along behind your thumb
+ if(d<2.5){JOY.m=0}else{JOY.ix=dx/d;JOY.iy=dy/d;JOY.m=Math.min(1,(d-2.5)/(R*.8-2.5))}}
+function joyUp(id){if(JOY.id!==id)return;const tap=JOY.on&&!JOY.act&&JOY.def;JOY.id=null;JOY.on=0;JOY.act=0;JOY.m=0;JOY.push=0;if(tap&&joyFree())press(JOY.cx,JOY.cy)}
+/* steer one walker by the stick: eases up to speed, glides to a stop on release, and slides along walls instead of sticking */
+function joyStep(p,dt,walk,sp){if(JOY.re&&JOY.on&&!JOY.act&&joyFree()){JOY.act=1;JOY.re=0;p.tx=null;p.path=null}const live=JOY.act&&JOY.on;
+ if(dlg||PAUSED){if(JOY.vx||JOY.vy){JOY.vx=JOY.vy=0;p.moving=false}return false}
+ if(!live&&!JOY.vx&&!JOY.vy)return false;if(!live&&p.tx!=null){JOY.vx=JOY.vy=0;return false}
+ if(live){p.tx=null;p.path=null}
+ const tv=live&&JOY.m>0?sp*(.45+.55*JOY.m):0,k=Math.min(1,dt*(tv>0?10:13));JOY.vx+=(JOY.ix*tv-JOY.vx)*k;JOY.vy+=(JOY.iy*tv-JOY.vy)*k;
+ const s=Math.hypot(JOY.vx,JOY.vy);if(!live&&s<3){JOY.vx=JOY.vy=0;p.moving=false;return false}
+ const ox=p.x,oy=p.y,free=!walk(p.x,p.y),nx=p.x+JOY.vx*dt,ny=p.y+JOY.vy*dt;
+ if(free||walk(nx,p.y))p.x=nx;else JOY.vx*=.5;if(free||walk(p.x,ny))p.y=ny;else JOY.vy*=.5;
+ if(live&&JOY.m>0&&!p.back){const ax=Math.abs(JOY.ix),ay=Math.abs(JOY.iy),hz='lr'.includes(p.dir)?ax>ay*.8:ax>ay*1.25;p.dir=hz?(JOY.ix<0?'l':'r'):(JOY.iy<0?'u':'d')}
+ const was=p.moving;p.moving=Math.hypot(p.x-ox,p.y-oy)>dt*5;if(p.moving&&!was)p._w0=T;
+ if(p.moving&&!p.sitMove){if(p.sit){p.sit=0;p.sitF=0;p.shin=0}if(p.kneel)p.kneel=0}return true}
+/* lean into a doorway for a moment and you go through it */
+function joyExit(dt,p,L){if(!(JOY.act&&JOY.on&&JOY.m>.45)){JOY.push=0;return}const e=L.find(e=>Math.hypot(p.x-e.x,p.y-e.y)<12&&JOY.ix*e.vx+JOY.iy*e.vy>.6);
+ if(!e){JOY.push=0;JOY.lk=0;return}if(JOY.lk)return;JOY.push+=dt;if(JOY.push>.28){JOY.push=0;JOY.lk=1;JOY.act=0;JOY.re=1;JOY.def=0;JOY.vx=JOY.vy=0;p.moving=false;e.go()}}
+const JDIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+function qxJW(){const R=qx.room;return R==='kitchen'?(x,y)=>x>=6&&x<=74&&y>=102&&y<=140:R==='living'?lvWalk(1):qxRW(R)(1)}
+function qxJE(){const X=QXX[qx.room]||{},I=qxItems();return Object.keys(X).filter(id=>I.some(i=>i.id===id)).map(id=>{const E=QXE[qx.room+'>'+X[id]];if(!E)return null;const o=E.off[0],dx=o[0]-E.out[0],dy=o[1]-E.out[1],d=Math.hypot(dx,dy)||1;return {x:E.out[0],y:E.out[1],vx:dx/d,vy:dy/d,go:()=>qxMove(X[id])}}).filter(Boolean)}
+function hxJE(){return hxItems().filter(i=>(i.exit||i.label)&&i.spot).map(i=>{const v=JDIR[i.face||'d'];return {x:i.spot[0],y:i.spot[1],vx:v[0],vy:v[1],go:()=>{hx.pend=null;hxUse(i)}}})}
+let JPIX=null;function joyDraw(){const now=performance.now(),dt=Math.min(.1,(now-(JOY.lt||now))/1000);JOY.lt=now;
+ const want=JOY.on&&(JOY.act||now-JOY.t0>250)&&joyFree()?1:0;JOY.vis+=(want-JOY.vis)*Math.min(1,dt*(want?14:9));if(JOY.vis<.02){JOY.vis=0;return}
+ if(!JPIX){const R=JOY.R;JPIX={ring:[],rim:[],out:[],knob:[]};for(let y=-R-2;y<=R+2;y++)for(let x=-R-2;x<=R+2;x++){const d=Math.hypot(x+.5,y+.5);if(Math.abs(d-R)<.6)JPIX.ring.push([x,y]);else if(Math.abs(d-R-1)<.6)JPIX.out.push([x,y]);if(d<5.4)JPIX.knob.push([x,y]);else if(d<6.4)JPIX.rim.push([x,y])}}
+ const ax=Math.round(JOY.ax),ay=Math.round(JOY.ay);let kx=JOY.kx,ky=JOY.ky;{const dx=kx-JOY.ax,dy=ky-JOY.ay,d=Math.hypot(dx,dy),R=JOY.R-5;if(d>R){kx=JOY.ax+dx/d*R;ky=JOY.ay+dy/d*R}}kx=Math.round(kx);ky=Math.round(ky);const v=JOY.vis,dot=(L,X,Y,c,a)=>{cx.globalAlpha=a*v;L.forEach(([x,y])=>r(X+x,Y+y,1,1,c))};
+ dot(JPIX.out,ax,ay,'#000',.16);dot(JPIX.ring,ax,ay,'#fff',.34);dot(JPIX.knob,kx,ky,'#fff',.22);dot(JPIX.rim,kx,ky,'#fff',.5);cx.globalAlpha=1}
+dv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&!joyDown('m',e.clientX,e.clientY))press(e.clientX,e.clientY)});
+dv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')joyMove('m',e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType!=='touch')joyUp('m')});
+dv.addEventListener('touchstart',e=>{e.preventDefault();for(const q of e.changedTouches)if(!joyDown(q.identifier,q.clientX,q.clientY))press(q.clientX,q.clientY)},{passive:false});
+dv.addEventListener('touchmove',e=>{if(JOY.id==null)return;for(const q of e.changedTouches)if(q.identifier===JOY.id){e.preventDefault();joyMove(q.identifier,q.clientX,q.clientY)}},{passive:false});
+['touchend','touchcancel'].forEach(ev=>dv.addEventListener(ev,e=>{for(const q of e.changedTouches)if(q.identifier===JOY.id){if(ev==='touchcancel')JOY.on=0;joyUp(q.identifier)}},{passive:true}));
 ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>dv.addEventListener(ev,e=>{if(mode==='shoot'||mode==='race'){e.preventDefault();arcTouches([...e.touches].map(q=>vfXY(q.clientX,q.clientY)))}},{passive:false}));
 let arcMouse=0;dv.addEventListener('pointerdown',e=>{if((mode==='shoot'||mode==='race')&&e.pointerType!=='touch'){arcMouse=1;arcTouches([vfXY(e.clientX,e.clientY)])}});dv.addEventListener('pointermove',e=>{if((mode==='shoot'||mode==='race')&&arcMouse&&e.pointerType!=='touch')arcTouches([vfXY(e.clientX,e.clientY)])});addEventListener('pointerup',e=>{if(arcMouse&&e.pointerType!=='touch'){arcMouse=0;arcTouches([])}});
 ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>dv.addEventListener(ev,e=>{if(mode==='fight'||mode==='claw'){e.preventDefault();const L=[...e.touches].map(q=>vfXY(q.clientX,q.clientY));if(mode==='fight')vfTouches(L);else clawTouches(L)}},{passive:false}));
@@ -11374,7 +11413,7 @@ function update(dt){try{patUpd(dt)}catch(e){}try{tcUpd(dt)}catch(e){}try{bookUpd
  if(mode==='pan'){tp+=dt;const k=Math.min(1,tp/4);cam=R*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);const q=Math.max(0,(k-.45)/.55);zk=zkT=q*q*(3-2*q);if(k>=1)beginIntro()}
  else if(mode==='zoomout'){if(zk<=0)mode='play'}
  else if(mode==='c1walk'){mv(abi,dt);mv(hunter,dt);mv(morgan,dt)}
- else if(mode==='play'){mv(abi,dt,1);if(pend&&abi.tx==null){const n=pend;pend=null;if(n.prop)roofProp(n);else if(Math.hypot(abi.x-n.x,abi.y-n.y)<=38)talk(n)}setHud(obj())}
+ else if(mode==='play'){if(!joyStep(abi,dt,(x,y)=>!blk(x,y),abi.sp||48))mv(abi,dt,1);if(pend&&abi.tx==null){const n=pend;pend=null;if(n.prop)roofProp(n);else if(Math.hypot(abi.x-n.x,abi.y-n.y)<=38)talk(n)}setHud(obj())}
  else if(mode==='skip'){if(fd==0&&!djSaid){djSaid=1;djCall()}}
  else if(mode==='run'){mv(abi,dt);if(hunter.delay>0)hunter.delay-=dt;else mv(hunter,dt);if(abi.tx==null&&hunter.tx==null){mode='prep';abi.dir='r';hunter.dir='l';zoomTo(80,470,1)}}
  else if(mode==='prep'){if(zk>.97&&!prepSaid){prepSaid=1;say(HOWTO)}}
@@ -11480,7 +11519,7 @@ function render(){
  cx.restore();try{popDraw()}catch(e){}try{bookOverlay()}catch(e){}c4Cap();logoTick();giftDraw();try{tcDraw()}catch(e){}
  if(wob>.05){wv.clearRect(0,0,W,H);wv.drawImage(cv,0,0);for(let y=0;y<H;y+=4)cx.drawImage(wc,0,y,W,4,Math.round(Math.sin(y/16+T*2.4)*wob),y,W,4);cx.globalAlpha=Math.min(.12,.05*wob);r(0,0,W,H,'#ff7eb6');cx.globalAlpha=1}
  ux.setTransform(1,0,0,1,0,0);ux.clearRect(0,0,W,H);ux._c=null;cx=ux;
- try{drawC1UI();drawDanceUI();drawCh2UI();drawCh3UI();drawCh5UI();drawCh6UI();drawCh7UI();drawCh8UI();drawCh4UI();drawEpAlbumUI();drawEpBdayUI();balcUI();drawPhoneUI();
+ try{drawC1UI();drawDanceUI();drawCh2UI();drawCh3UI();drawCh5UI();drawCh6UI();drawCh7UI();drawCh8UI();drawCh4UI();drawEpAlbumUI();drawEpBdayUI();balcUI();drawPhoneUI();joyDraw();
  if(fade>0){if(FHEART&&fade<1){// the scene closes in (and the next one opens out) through a heart
    const e=1-fade,q=e*e*(3-2*e)*13;cx.fillStyle='#000';cx.beginPath();cx.rect(0,0,W,H);if(q>.05){const X=80,Y=150;cx.moveTo(X,Y+9*q);cx.bezierCurveTo(X-22*q,Y-4*q,X-11*q,Y-17*q,X,Y-7*q);cx.bezierCurveTo(X+11*q,Y-17*q,X+22*q,Y-4*q,X,Y+9*q)}cx.fill('evenodd')}
   else{cx.globalAlpha=fade;r(0,0,W,H,'#000');cx.globalAlpha=1}}drawChapUI()}finally{cx=CX0}
