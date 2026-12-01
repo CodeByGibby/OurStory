@@ -240,7 +240,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.3</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.30.4</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2963,7 +2963,7 @@ function hxRoute(p,tx,ty){const R=HXF[hx.room];try{const P=hxPlan(R,p.x,p.y,tx,t
 function hxRouteOld(p,tx,ty){const R=HXF[hx.room],ri=Math.max(0,hxRi(R,p.x,p.y)),ti=Math.max(0,hxRi(R,tx,ty)),W2=[];if(ri!==ti){if(ri>0)W2.push(R.rects[ri-1].slice(4,6));if(ti>0)W2.push(R.rects[ti-1].slice(4,6))}W2.push([tx,ty]);
  let x0=p.x,y0=p.y;const P=[];W2.forEach(([x,y])=>{P.push(...hxSeg(R,x0,y0,x,y));x0=x;y0=y});return P}
 function hxClamp(x,y){const R=HXF[hx.room];let best=[x,y],bd=1e9;hxRects(R).forEach(q=>{const a=Math.max(q[0],Math.min(q[2],x)),b=Math.max(q[1],Math.min(q[3],y)),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[a,b]}});[x,y]=best;
- for(const b of hxBl(R))if(x>b[0]&&x<b[0]+b[2]&&y>b[1]&&y<b[1]+b[3])y=b[1]+b[3]+2;return [x,y]}
+ if(!hxWalkable(R,x,y,1)){for(let d=1;d<48;d++)for(const [a,b] of [[0,d],[0,-d],[-d,0],[d,0],[-d,d],[d,d],[-d,-d],[d,-d]])if(hxWalkable(R,x+a,y+b,2))return [x+a,y+b]}return [x,y]}// nearest open floor, never a spot inside a cart or a lamp post
 function hxWalk(tx,ty,sp,cb){const p=hx.p;go(p,hxRoute(p,tx,ty),sp||hx.sp||44);hx.arrive=cb||null}
 function hxTap(x,y){if(!hx||hx.phase||hx.arrive)return;if(hx.room==='austin'&&y>=98&&y<112&&!hxItems().some(i=>x>=i.x&&x<=i.x+i.w&&y>=i.y&&y<=i.y+i.h))y=105;const it=hxItems().find(i=>x>=i.x&&x<=i.x+i.w&&y>=i.y&&y<=i.y+i.h);
  if(it){hx.pend=it;hxWalk(it.spot[0],it.spot[1])}else{hx.pend=null;const [tx,ty]=hxClamp(x,y);hx.tap={x:tx,y:ty,t:0};hxWalk(tx,ty)}}
@@ -11358,8 +11358,8 @@ function joyStep(p,dt,walk,sp){if(JOY.re&&JOY.on&&!JOY.act&&joyFree()){JOY.act=1
  if(live){p.tx=null;p.path=null}
  const tv=live&&JOY.m>0?sp*(.45+.55*JOY.m):0,k=Math.min(1,dt*(tv>0?10:13));JOY.vx+=(JOY.ix*tv-JOY.vx)*k;JOY.vy+=(JOY.iy*tv-JOY.vy)*k;
  const s=Math.hypot(JOY.vx,JOY.vy);if(!live&&s<3){JOY.vx=JOY.vy=0;p.moving=false;return false}
- const ox=p.x,oy=p.y,free=!walk(p.x,p.y),nx=p.x+JOY.vx*dt,ny=p.y+JOY.vy*dt;
- if(free||walk(nx,p.y))p.x=nx;else JOY.vx*=.5;if(free||walk(p.x,ny))p.y=ny;else JOY.vy*=.5;
+ const ox=p.x,oy=p.y,free=!walk(p.x,p.y),nx=p.x+JOY.vx*dt,ny=p.y+JOY.vy*dt,out=(x,y,dx,dy)=>{const L=Math.hypot(dx,dy)||1;for(let k=1;k<=8;k++)if(walk(x+dx/L*k,y+dy/L*k))return true;return false};
+ if(walk(nx,p.y)||free&&out(p.x,p.y,JOY.vx,0))p.x=nx;else JOY.vx*=.5;if(walk(p.x,ny)||free&&out(p.x,p.y,0,JOY.vy))p.y=ny;else JOY.vy*=.5;
  if(live&&JOY.m>0&&!p.back){const ax=Math.abs(JOY.ix),ay=Math.abs(JOY.iy),hz='lr'.includes(p.dir)?ax>ay*.8:ax>ay*1.25;p.dir=hz?(JOY.ix<0?'l':'r'):(JOY.iy<0?'u':'d')}
  const was=p.moving;p.moving=Math.hypot(p.x-ox,p.y-oy)>dt*5;if(p.moving&&!was)p._w0=T;
  if(p.moving&&!p.sitMove){if(p.sit){p.sit=0;p.sitF=0;p.shin=0}if(p.kneel)p.kneel=0}return true}
