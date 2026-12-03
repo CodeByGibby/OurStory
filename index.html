@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.31.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.0</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -11128,7 +11128,8 @@ const MGR={
 };
 try{const o=JSON.parse(localStorage.getItem('ourstory_stars')||'{}');if(o['Mario Kart race']&&!o['Starrio Cart race']){o['Starrio Cart race']=o['Mario Kart race'];delete o['Mario Kart race'];localStorage.setItem('ourstory_stars',JSON.stringify(o))}}catch(e){}
 const MGBEST={get(){try{return JSON.parse(localStorage.getItem('ourstory_stars')||'{}')}catch(e){return {}}},put(n,r){const o=MGBEST.get(),b=o[n];const nb=!b||r.s>b.s;if(nb)o[n]={s:r.s,l:r.l};else if(!o[n])o[n]={s:r.s,l:r.l};try{localStorage.setItem('ourstory_stars',JSON.stringify(o))}catch(e){}return {prev:b,nb:nb&&!!b}}};
-function mgRate(i){const n=MGAMES[i][1],f=MGR[n];let r=null;try{r=f&&f()}catch(e){}return r||null}
+const AUTOW=()=>DEV.on()&&LS('ourstory_autowin')==='1';
+function mgRate(i){if(AUTOW())return {s:3,l:'AUTO-WIN',h:''};const n=MGAMES[i][1],f=MGR[n];let r=null;try{r=f&&f()}catch(e){}return r||null}
 // which game is being played right now, in the story or from the menu
 let SGM=null;function mgIdx(m){if(m==='hx')return loc==='pea'?MGAMES.findIndex(g=>g[1]==='Peacocks'):-1;return MGAMES.findIndex(g=>g[3].includes(m))}
 function mgTrack(){const cur=MGM?(MGM.modes.includes(mode)?MGM.i:-1):mgIdx(mode);if(cur<0)return;
@@ -11244,7 +11245,7 @@ function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.displ
  let h='<h2>DEV MENU</h2>'+(msg?'<p class="dmsg">'+msg+'</p>':'')+
   '<div class="dinf">Version <b>'+(($('bDbg').textContent.match(/v[\d.]+/)||[''])[0])+'</b><br>Checkpoint <b>'+(ck>=0&&SCENES[ck]?'Ch '+SCENES[ck][0]+' &middot; '+SCENES[ck][1]:'none')+'</b><br>Story finished <b>'+(fin?'yes':'no')+'</b> &middot; Photos <b>'+al+'</b><br>Stars <b>'+M.tot+' / '+M.CRT+'</b> &middot; Perfect <b>'+M.pf+' / '+MGAMES.length+'</b><br>Corgi Racers <b>'+(M.tot>=CRZ_NEED?'unlocked':'locked')+'</b> &middot; Crowns <b>'+(M.tot>=M.CRT?'unlocked':'locked')+'</b>'+(cu?' (celebrated)':'')+' &middot; Save <b>'+(rs?'yes':'none')+'</b></div>'+
   S('JUMP TO')+B('scn','Scene select','Start any scene in the story')+B('chp','Chapter select','Start a chapter from the top')+B('mg','Minigames menu','Real menu, as she sees it')+B('cro','Open Corgi Racers','Skips the star lock')+B('crd','Corgi Racers dev tools','Money, stats, leagues, cutscenes')+
-  S('MINIGAME STARS')+B('s3','3 stars on every game','Unlocks Corgi Racers')+B('s2','All perfect but one','Then 3-star the last one to see the unlock')+B('s1','1 star on every game','Test hints and the to-go list')+B('s0','Clear all stars','',)+B('cel','Show the unlock celebration','Plays it right now')+B('rcu','Re-arm unlock celebration','Fires again on the next 120th star')+
+  S('MINIGAME STARS')+B('aw','Auto-win minigames: '+(AUTOW()?'ON':'OFF'),'Skippable games finish themselves; every game you finish scores 3 stars')+B('s3','3 stars on every game','Unlocks Corgi Racers')+B('s2','All perfect but one','Then 3-star the last one to see the unlock')+B('s1','1 star on every game','Test hints and the to-go list')+B('s0','Clear all stars','',)+B('cel','Show the unlock celebration','Plays it right now')+B('rcu','Re-arm unlock celebration','Fires again on the next 120th star')+
   S('STORY & SAVE')+B('fin',fin?'Mark story unfinished':'Mark story finished',fin?'Hides Minigames for non-dev':'Shows Minigames on the title')+B('ckc','Clear checkpoint','Play button starts from the beginning')+B('bak','Back up the whole save','Downloads a file: story, photos, stars, racers')+B('rst','Restore from a backup file','Replaces this phone\'s save')+
   S('DANGER ZONE')+B('wr','Wipe Corgi Racers save','Donut starts her career over','warn')+B('wa','Wipe EVERYTHING','Story, photos, stars, racers. Dev mode stays on','warn')+
   B('off','Turn dev mode off','')+'<button class="back">Back</button>';
@@ -11256,6 +11257,7 @@ function openDev(msg){if(!DEV.on())return;const e=$('chap');$('end').style.displ
   s3:()=>{setAll(()=>3);openDev('Every game set to 3 stars')},
   s2:()=>{setAll(i=>i===MGAMES.length-1?2:3);LS('ourstory_crzu',null);LS('ourstory_crzo',null);openDev('Only "'+MGAMES[MGAMES.length-1][1]+'" needs its 3rd star')},
   s1:()=>{setAll(()=>1);openDev('Every game set to 1 star')},s0:()=>{setAll(()=>0);LS('ourstory_crzu',null);LS('ourstory_crzo',null);openDev('All stars cleared')},
+  aw:()=>{LS('ourstory_autowin',AUTOW()?null:'1');openDev('Auto-win '+(AUTOW()?'on':'off'))},
   cel:()=>{crzCelebrate(0)},rcu:()=>{LS('ourstory_crzu',null);LS('ourstory_crzo',null);openDev('Celebration re-armed')},
   fin:()=>{if(fin)LS('ourstory_fin',null);else FIN.set();updTitle();openDev(fin?'Story marked unfinished':'Story marked finished')},
   ckc:()=>{CK.clr();updTitle();openDev('Checkpoint cleared')},
@@ -11304,8 +11306,8 @@ const SKIPM={pack:{go:()=>{pk.sel=null;pkSolve();packDone()}},
  paint:{go:()=>{const P=ep.pt;P.done=1;P.g.fill(1);P.n=P.g.length;P.down=0;mode='ep';setHud('');sfx('win');after(1.2,()=>say([{n:'',t:'One coat of blush pink. Not a single drip.'},{n:'Hunter',t:'Abigail! Come look!'}],()=>fadeTo(epHouseAfter)))}},
  dt:{fails:()=>dtS?(dtS.nWrong||0):0,go:()=>{dtS.got=DT_ORD[c3Day].slice();dtS.v=0;mode='dtTalk';setHud('');say([{n:'Speaker',t:'Got it! Pull up to the window!'}],()=>{dtS.fixcb=dtWindow;dtS.fix=1})}}};
 const skKey=m=>/^dt(Memo|Order|Pull)$/.test(m)?'dt':m;let SKT={k:null,t0:0};
-function skipUpd(){const b=$('mgskip');if(!b)return;const k=skKey(mode),S=SKIPM[k];if(!S){SKT.k=null;b.classList.remove('on');return}
- if(SKT.k!==k){SKT.k=k;SKT.t0=T}const on=!MGM&&!dlg&&(T-SKT.t0>40||(S.fails&&S.fails()>=2));b.classList.toggle('on',on)}
+function skipUpd(){const b=$('mgskip');if(!b)return;const k=skKey(mode),S=SKIPM[k];if(!S){SKT.k=null;SKT.aw=null;b.classList.remove('on');return}
+ if(SKT.k!==k){SKT.k=k;SKT.t0=T}if(AUTOW()&&!MGM&&!dlg&&SKT.aw!==k&&T-SKT.t0>.6){SKT.aw=k;b.classList.remove('on');SKT.k='done';S.go();return}const on=!MGM&&!dlg&&(T-SKT.t0>40||(S.fails&&S.fails()>=2));b.classList.toggle('on',on)}
 $('mgskip').addEventListener('pointerdown',e=>e.stopPropagation());$('mgskip').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
 $('mgskip').onclick=e=>{e.stopPropagation();const S=SKIPM[skKey(mode)];if(!S||MGM)return;$('mgskip').classList.remove('on');SKT.k='done';sfx('select');S.go()};
 /* ---------- input ---------- */
