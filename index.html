@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.33.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.9</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3957,7 +3957,7 @@ function scTryJump(R,i){const S=sc3;
  if(R.jy===0&&R.vy===0){sfx('jump');R.vy=-268;if(i==0)S.buf=0;return true}return false}
 function scTrick(R,i,q){const S=sc3;R.vy=-235;R.tk=0;R.tn=Math.random()*SCTRK.length|0;R.tq=0;sfx('boost');
  if(i==0){scMsg((q>=2?'PERFECT! ':'')+SCTRK[R.tn]+'!',1.1);if(!S.said.trick){S.said.trick=1;bark([{n:'Hunter',t:'Did you just do a '+SCTRK[R.tn].toLowerCase()+' on a RENTAL scooter?!'},{n:'Abigail',t:'I’m a natural.'}])}}}
-function scPattern(S){const X=112,k=S.pi++%9,P=[];const g=()=>['cone','curb','bag','box'][Math.random()*4|0];
+function scPattern(S){const X=94,k=S.pi++%9,P=[];const g=()=>['cone','curb','bag','box'][Math.random()*4|0];
  const pick=[0,1,2,3,4,5,6,7,8][Math.random()*9|0],q=(k%3===2)?3:pick;
  if(q===0)P.push({x:X,type:g()});
  else if(q===1)P.push({x:X,type:'cone'},{x:X+14,type:'cone'});
@@ -4051,13 +4051,12 @@ let SCL=null;function buildSCL(){const mk2=(w,fn)=>{const c=document.createEleme
  SCL=[far,near]}
 function vScoot(t){const S=sc3,o=S?S.off:0;
  // sky all the way down behind the buildings, so nothing ever shows through
- for(let y=0;y<96;y+=2){const k=y/96;r(0,y,100,2,`rgb(${Math.round(120+k*90)},${Math.round(180+k*45)},${Math.round(240-k*8)})`)}
- [[50,12,7],[20,22,5],[70,30,6]].forEach(([cx0,cy,q],i)=>{const x=((cx0-o*(.04+i*.015))%130+130)%130-15;ell(Math.round(x),cy,q,2,'#fff',.9);ell(Math.round(x)+3,cy-1,q-2,2,'#fff',.9)});
+ for(let y=0;y<96;y+=2){const k=y/96;r(0,y,80,2,`rgb(${Math.round(120+k*90)},${Math.round(180+k*45)},${Math.round(240-k*8)})`)}
+ [[50,12,7],[20,22,5],[70,30,6]].forEach(([cx0,cy,q],i)=>{const x=((cx0-o*(.04+i*.015))%110+110)%110-15;ell(Math.round(x),cy,q,2,'#fff',.9);ell(Math.round(x)+3,cy-1,q-2,2,'#fff',.9)});
  if(!SCL)buildSCL();const F=SCL[0],N=SCL[1],o1=-(((o*.2)%F.width)+F.width)%F.width,o2=-(((o*.6)%N.width)+N.width)%N.width;
- cx.drawImage(F,Math.floor(o1),0);cx.drawImage(F,Math.floor(o1)+F.width,0);cx.drawImage(F,Math.floor(o1)+F.width*2,0);cx.drawImage(N,Math.floor(o2),0);cx.drawImage(N,Math.floor(o2)+N.width,0);cx.drawImage(N,Math.floor(o2)+N.width*2,0);
- r(0,96,100,10,'#c8c0b0');for(let x=-(o%10);x<100;x+=10)r(x,96,1,10,'#b0a898');r(0,106,100,2,'#8a8a92');
- r(0,108,100,54,'#5a5a64');for(let x=-(o%20);x<100;x+=20)r(x,134,10,1,'#e8d890');
- /* zoomed out a step so you see what's coming sooner: the near curb and sidewalk fill the extra room at the bottom */r(0,160,100,2,'#8a8a92');r(0,162,100,20,'#c8c0b0');for(let x=-(o%10);x<100;x+=10)r(x,162,1,20,'#b0a898');
+ cx.drawImage(F,Math.floor(o1),0);cx.drawImage(F,Math.floor(o1)+F.width,0);cx.drawImage(N,Math.floor(o2),0);cx.drawImage(N,Math.floor(o2)+N.width,0);
+ r(0,96,80,10,'#c8c0b0');for(let x=-(o%10);x<80;x+=10)r(x,96,1,10,'#b0a898');r(0,106,80,2,'#8a8a92');
+ r(0,108,80,36,'#5a5a64');for(let x=-(o%20);x<80;x+=20)r(x,134,10,1,'#e8d890');
  if(!S)return;
  S.ob.filter(q=>!SC_OH.includes(q.type)).forEach(q=>scObs(q,t));
  S.R.slice().reverse().forEach(R=>scRider(R,t));
@@ -5245,7 +5244,7 @@ function drawCh3UI(){
  if(loc==='troom'&&upk){if(mode==='unpack'&&upk.i<UPO.length){const id=UPO[upk.i],s=SPOT[id],z=s.w>16?1:2;r(2,30,70,56,'#ffd86b');r(3,31,68,54,'#1a1428');r(4,32,66,52,'#2a2050');txt('CARRYING',21,35,'#ffd86b',1);
    cx.save();cx.translate(37-Math.round(s.w*z/2),60-Math.round(s.h*z/2));cx.scale(z,z);upItem(id,0,0,s.w,s.h,0);cx.restore();const nm=s.n.toUpperCase();txt(nm,37-nm.length*2,76,'#fff',1)}
   if(upk.msg){r(0,40,W,14,'rgba(0,0,0,.6)');txtFit(upk.msg[0],45)}}}
-Object.assign(VS,{river:[2,vRiver],church:[2,vChurch],scoot:[1.6,vScoot],pump:[1,vPump],store:[2,vStore],bath:[2,vBath],austin:[2,vAustin],trucks:[2,vTrucks],pea:[2,vPea],hill:[2,vHill],bonnell:[2,vBonnell],plaza:[2,vPlaza],bstore:[2,vBStore],kitchen:[2,vKitchen],c3class:[2,vC3Class],c3grad:[2,vC3Grad],hroom:[2,vHroom],dt:[2,vDT],pack:[1,vPack],road:[1,vRoad],txhouse:[2,vTx],troom:[2,vTroom],dorm2:[2,vDorm2]});
+Object.assign(VS,{river:[2,vRiver],church:[2,vChurch],scoot:[2,vScoot],pump:[1,vPump],store:[2,vStore],bath:[2,vBath],austin:[2,vAustin],trucks:[2,vTrucks],pea:[2,vPea],hill:[2,vHill],bonnell:[2,vBonnell],plaza:[2,vPlaza],bstore:[2,vBStore],kitchen:[2,vKitchen],c3class:[2,vC3Class],c3grad:[2,vC3Grad],hroom:[2,vHroom],dt:[2,vDT],pack:[1,vPack],road:[1,vRoad],txhouse:[2,vTx],troom:[2,vTroom],dorm2:[2,vDorm2]});
 
 /* ================= HAPTICS =================
    Android only, through the Vibration API: iPhone Safari gives web pages no way to vibrate (the old switch-control trick
