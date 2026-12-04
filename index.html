@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.3</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.4</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -266,6 +266,8 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="end"><h2>CHAPTER 1<br>THE ROOST</h2><p>&hearts; Complete &hearts;</p><p>Chapter 2 coming soon...</p><button onclick="location.reload()">Play again</button></div>
 </div>
 <script>
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+
 const W=160,H=288,R=288,$=id=>document.getElementById(id);
 const dv=$('c'),G=$('g'),dx=dv.getContext('2d'),cv=document.createElement('canvas');let cx=cv.getContext('2d');cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;const CX0=cx;
 /* UI layer + post-zoom: scenes render at true pixel size, zoom happens when blitting to the hi-res display with nearest-neighbour, so pixels stay crisp */
@@ -11062,7 +11064,7 @@ $('bAl').onclick=()=>{if(mode!=='title'||!BOK())return;sfx('select');openAlbum()
 $('bCh').onclick=()=>{if(mode!=='title'||!BOK())return;sfx('select');openChap()};
 $('bMg').onclick=()=>{if(mode!=='title'||!BOK())return;sfx('select');openMini()};
 $('bDbg').onclick=()=>{if(mode!=='title'||!DEV.on()||!BOK())return;sfx('select');openDev()};
-const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+/* (LS is defined at the very top of the script: things like the wardrobe read their saved state as the page loads) */
 const DEV={on:()=>LS('ourstory_dev')==='1',set:v=>LS('ourstory_dev',v?'1':'0')};
 const CK={get:()=>{const v=LS('ourstory_ck');return v==null?-1:+v},set:i=>LS('ourstory_ck',String(i)),clr:()=>LS('ourstory_ck',null)};
 const FIN={get:()=>LS('ourstory_fin')==='1',set:()=>LS('ourstory_fin','1')};
