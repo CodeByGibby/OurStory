@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -11143,6 +11143,9 @@ const AWT={m:null,t:0},AWM={
  tray:()=>{const R=bags&&bags.tr;if(R&&!R.done){R.done=1;tiltOff();abi.hold=null;mode='q';setHud('');addH(1);fadeTo(qDay3b)}},
  kart:()=>{if(kart&&!kart.fin){kart.place=1;kartFinish()}},
  stir:()=>{const S=qx&&qx.stir;if(S){S.burns=0;S.spl=0;stirFinish()}},
+ scoot:()=>{const S=sc3;if(S&&!S.end){S.ob=[];S.ev=1e9;S.d=1;S.R[0].jy=0;scootUpdate(0)}},
+ store:()=>{const S=stv;if(S&&!S.fin){S.hop=0;S.row=SROW.length-2;storeTap()}},
+ hx:()=>{if(loc==='pea'&&pea&&!pea.end&&pea.n<3&&!hx.phase){pea.n=3;pea.ch=null}},
  road:()=>{const R=rd;if(R&&!R.end){R.ev=1e9;R.d=1;roadUpdate(0)}},
  thermo:()=>{const H=qx&&qx.th;if(H&&!H.done){H.warn=1;H.v=1;thUpd(0)}}};
 function awUpd(){if(!AUTOW()||MGM||dlg){AWT.m=null;return}const f=AWM[mode];if(!f){AWT.m=null;return}if(AWT.m!==mode){AWT.m=mode;AWT.t=T}if(T-AWT.t>.6)try{f()}catch(e){AWT.m='x'}}
