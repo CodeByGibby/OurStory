@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.2</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.3</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -2366,7 +2366,7 @@ function qxGoal(){const G=qx.goal,sx=AX[lv.q];const toSeat=()=>{qx.phase='toSeat
  // Day 3: the goulash goes in the fridge
  if(G==='fridge'&&qx.put){qx.fopen=1;sfx('fridge');after(.6,()=>{abi.hold=null;abi.carry=null;sfx('setdown');after(.5,()=>{qx.fopen=0;sfx('fridgeShut');say([{n:'Abigail',t:'(Goulash: in. The fridge is now officially more goulash than fridge.)'},{n:'Abigail',t:'(There’s enough here to last until 2030. Just like the toilet paper.)'}],()=>qx.cont())})});return}
  // Night 6: reheat the goulash on the stove
- if(G==='stove'&&qx.n6){stirStart();return}
+ if(G==='stove'&&qx.n6){stirHow();return}
  // Day 12: a peace cookie for Morgan
  if(G==='stove'&&qx.ck0){say([{n:'',t:'*mix mix mix*',anim:()=>sfx('stir')},{n:'',t:'(Into the oven it goes.)',anim:()=>{qx.oven=T;sfx('oven')}},{n:'',t:'*ding!*',anim:()=>{sfx('ding');qx.oven=null}},
    {n:'Abigail',t:'(One giant peace cookie. The chocolate chips make a little heart. Mostly.)'}],()=>{abi.hold='carry';abi.carry='#c8843a';qx.got='stove';sfx('grab');back('Leave the cookie at Morgan’s door','mdoor')});return}
@@ -2622,7 +2622,9 @@ function dishScene(W,t){
  if(W.ph==='done'){for(let i=0;i<10;i++){const k=(t*.8+i/10)%1,x=30+(i*37)%100,y=180-k*70;cx.globalAlpha=1-k;r(x,Math.round(y),1,3,'#ffffff');r(x-1,Math.round(y)+1,3,1,'#ffffff');cx.globalAlpha=1}const s='SPARKLING!';txt(s,80-s.length*4+1,131,'#1a0a10',2);txt(s,80-s.length*4,130,'#c2417a',2)}}
 /* ---- Night 6: stir the goulash. The camera dives into the pot; drag in circles to keep it moving while it heats.
    Stop stirring and the bottom starts to catch; whip it round too fast and it slops over the side. ---- */
+const STS=3,STF=12.5,STM=16;/* stir speed: below STS the bottom catches, above STF it slops over */
 const STC=document.createElement('canvas');STC.width=160;STC.height=288;const PX=80,PY=150,PRX=62,PRY=41;
+function stirHow(){say([{n:'',t:'HOW TO STIR: drag slow, steady circles around the pot. Too slow and the bottom burns. Too fast and it slops over the side. Keep the SPEED needle in the green until it’s piping hot.',c:[{l:'Grab the spoon',f:stirStart}]}])}
 function stirStart(){mode='stir';hold=0;setHud('');const C=[];const rn=vgRnd(61);
  for(let i=0;i<86;i++){const ty=i<34?0:i<54?1:i<70?2:i<80?3:4;C.push({r:Math.sqrt(rn())*.93,a:rn()*6.283,ty,f:rn()*6.283,s:rn()<.5})}
  qx.stir={ph:'in',t:0,sa:-1.1,sv:0,acc:0,phi:0,mv:0,heat:0,sc:0,burns:0,spl:0,cd:0,dn:0,pa:null,stirred:0,C,bub:[],drops:[],wake:[],smoke:[],steam:[],msg:null,bt:0};sfx('whoosh')}
@@ -2640,11 +2642,11 @@ function stirUpd(dt){const S=qx.stir;if(!S)return;S.t+=dt;
  const sp=S.acc/Math.max(dt,.001);S.acc=0;S.sv+=(sp-S.sv)*Math.min(1,dt*8);if(!S.dn)S.sv*=Math.pow(.02,dt);
  if(S.ta!=null&&S.dn){let d=S.ta-S.sa;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;S.sa+=d*Math.min(1,dt*22)}else S.sa+=S.mv*dt*.6;
  S.mv+=(S.sv*.75-S.mv)*Math.min(1,dt*(S.dn?2.2:.9));S.phi+=S.mv*dt;
- const as=Math.abs(S.sv),mix=Math.min(1,Math.abs(S.mv)/4.2);if(as>2)S.stirred=1;
+ const as=Math.abs(S.sv),mix=Math.min(1,Math.abs(S.mv)/4.2);if(as>2)S.stirred=1;S.vd=(S.vd||0)+(as-(S.vd||0))*Math.min(1,dt*10);
  if(S.ph==='play'){S.heat=Math.min(1,S.heat+dt*(.028+.06*mix));
   S.sc=Math.max(0,Math.min(1,S.sc+dt*(.3*(1-mix)*(.35+S.heat)-.45*mix)));
   if(S.sc>=1){S.burns++;S.sc=.55;sfx('hit');S.msg={t:T,s:'IT’S CATCHING!',c:'#ff6a5a'};shakeT=.25;for(let i=0;i<8;i++)S.smoke.push({x:PX+(Math.random()-.5)*110,y:PY+20,l:1.6,vx:(Math.random()-.5)*6})}
-  S.cd-=dt;if(as>13&&S.cd<=0){S.spl++;S.cd=.8;sfx('splash');S.msg={t:T,s:'EASY!',c:'#ffd86b'};const hx=PX+Math.cos(S.sa)*PRX*.55,hy=PY+Math.sin(S.sa)*PRY*.55;for(let i=0;i<7;i++){const a=S.sa+(Math.random()-.5)*1.2;S.drops.push({x:hx,y:hy,vx:Math.cos(a)*(30+Math.random()*30),vy:-40-Math.random()*30,l:1})}}
+  S.cd-=dt;S.fast=as>STF?(S.fast||0)+dt:Math.max(0,(S.fast||0)-dt*2);if(S.fast>.35&&S.cd<=0){S.spl++;S.cd=1;S.fast=0;sfx('splash');S.msg={t:T,s:'SPLASH! SLOW DOWN',c:'#ffd86b'};const hx=PX+Math.cos(S.sa)*PRX*.55,hy=PY+Math.sin(S.sa)*PRY*.55;for(let i=0;i<7;i++){const a=S.sa+(Math.random()-.5)*1.2;S.drops.push({x:hx,y:hy,vx:Math.cos(a)*(30+Math.random()*30),vy:-40-Math.random()*30,l:1})}}
   S.bt+=dt;if(S.bt>.45&&S.stirred){S.bt=0;sfx('blip')}
   if(S.heat>=1){S.ph='done';S.t=0;sfx('ding');S.msg={t:T,s:'PIPING HOT!',c:'#5ae07a'};S.dn=0}}
  // bubbles (more when it's left alone), steam, smoke, splashes, the spoon's wake
@@ -2695,10 +2697,14 @@ function stirScene(t){const S=qx.stir,m=cx;cx=STC.getContext('2d');cx._c=null;
  S.drops.forEach(d=>{r(Math.round(d.x),Math.round(d.y),2,2,'#b8482a');r(Math.round(d.x),Math.round(d.y),1,1,'#e07a50')});
  if(S.sc>.75){const a=(S.sc-.75)*4*(.6+.4*Math.sin(t*12));cx.globalAlpha=Math.min(.5,a*.5);for(let k=0;k<6;k++){r(0,k*2,160,2,'#ff2a1a');r(0,286-k*2,160,2,'#ff2a1a');r(k*2,0,2,288,'#ff2a1a');r(158-k*2,0,2,288,'#ff2a1a')}cx.globalAlpha=1}
  // the read-outs: heat and the bottom of the pot
- r(10,26,140,34,'rgba(20,10,30,.78)');txt('STIR THE GOULASH',48,30,'#ffd86b',1);
+ r(10,26,140,46,'rgba(20,10,30,.78)');txt('STIR THE GOULASH',48,30,'#ffd86b',1);
  txt('HEAT',14,40,'#ffffff',1);r(34,39,110,7,'#1a1028');for(let x=0;x<108;x++){const u=x/108;if(u>S.heat)break;r(35+x,40,1,5,u<.4?'#5a9ae8':u<.75?'#f0a040':'#ff5a3a')}r(35,40,Math.round(108*S.heat),1,'rgba(255,255,255,.35)');
  txt('BURN',14,50,'#ffffff',1);r(34,49,110,7,'#1a1028');r(35,50,Math.round(108*S.sc),5,S.sc>.75?(Math.floor(t*8)%2?'#ff3a2a':'#ff8a6a'):S.sc>.45?'#f0a040':'#8ad070');
- if(S.ph==='play'&&!S.stirred&&Math.floor(t*2)%2)txt('DRAG IN CIRCLES TO STIR',18,250,'#ffffff',1);
+ {/* SPEED: a needle over slow / just right / too fast */const X=v=>35+Math.round(108*Math.min(1,v/STM)),a=X(STS),b=X(STF),v=S.vd||0;txt('SPEED',10,61,'#ffffff',1);r(34,60,110,7,'#1a1028');
+  r(35,61,a-35,5,'#4a5a78');r(a,61,b-a,5,'#3a9a52');r(b,61,143-b,5,'#b8402a');r(a,61,b-a,1,'#6ad07a');
+  const nx=X(v),hot=v>STF,cold=S.stirred&&v<STS;r(nx-1,58,3,11,'#1a0a10');r(nx,59,1,9,hot?(Math.floor(t*10)%2?'#ffffff':'#ff8a6a'):cold?'#a8c8ff':'#ffffff')}
+ if(S.ph==='play'&&!S.stirred&&Math.floor(t*2)%2)txt('DRAG SLOW CIRCLES TO STIR',14,250,'#ffffff',1);
+ else if(S.ph==='play'&&(S.vd||0)>STF-1.5)txt('SLOW DOWN!',60,250,Math.floor(t*6)%2?'#ffd86b':'#ff9a7a',1);
  else if(S.ph==='play'&&S.stirred&&Math.abs(S.mv)<1.2&&Math.floor(t*3)%2)txt('KEEP STIRRING!',36,250,'#ff9a7a',1);
  if(S.msg&&T-S.msg.t<1.1){const s2=S.msg.s,k=Math.min(1,(T-S.msg.t)*6),z=S.msg.s==='PIPING HOT!'?2:1,w=s2.length*4*z;txt(s2,80-w/2+1,72+1,'#1a0a10',z);txt(s2,80-w/2,72-Math.round((1-k)*4),S.msg.c,z)}
  if(S.ph==='done')for(let i=0;i<10;i++){const s2=stars[i],k=((t*.6+i/10)%1),x=PX-50+(s2.x%100),y=PY-10-k*60;cx.globalAlpha=1-k;r(Math.round(x),Math.round(y),1,3,'#fff6c8');r(Math.round(x)-1,Math.round(y)+1,3,1,'#fff6c8');cx.globalAlpha=1}
@@ -11101,7 +11107,7 @@ const MGAMES=[
  [2,'Stay awake for TV',()=>{hm=0;sick=1;tissues=4;_qNight1()},['tv']],
  [2,'Bring in the groceries',()=>{hm=0;sick=1;tissues=4;_qDay3()},['bags','tray']],
  [2,'Starrio Cart race',()=>{hm=0;sick=1;tissues=4;_qDay6()},['kartGo','kart']],
- [2,'Stir the goulash',()=>{hm=0;sick=1;qprops.hLost=0;qEx({d:6,lv:{night:1,mor:1,q:2},goal:'stove',hud:'',qx:{n6:1},room:'kitchen',sp:[46,104,'u'],in:[46,104]},()=>fadeTo(()=>{}));after(.5,()=>{if(qx){mode='q';stirStart()}})},['stir']],
+ [2,'Stir the goulash',()=>{hm=0;sick=1;qprops.hLost=0;qEx({d:6,lv:{night:1,mor:1,q:2},goal:'stove',hud:'',qx:{n6:1},room:'kitchen',sp:[46,104,'u'],in:[46,104]},()=>fadeTo(()=>{}));after(.5,()=>{if(qx){mode='q';stirHow()}})},['stir']],
  [2,'Take your temperature',()=>{hm=0;sick=1;qEx({d:9,lv:{mor:4,q:2},goal:'mirror',hud:'',room:'bath',sp:[40,104,'u'],in:[40,104]},()=>fadeTo(()=>{}));after(.5,()=>{if(qx){mode='q';thStart()}})},['thermo']],
  [3,'Dippin Donuts drive-thru',()=>{MGM.dt=1;dtDay(0)},['dtMemo','dtOrder','dtPull','dtTalk']],
  [3,'Pack the SUV',()=>c3Pack(),['pack']],
@@ -11139,7 +11145,7 @@ const lowGood=(n,a,b)=>n<=a?3:n<=b?2:1,hiGood=(n,a,b)=>n>=a?3:n>=b?2:1,pl=(n,w)=
 const MGR={
  'Say when at the bar':()=>BAR&&BAR.res.length&&(()=>{const p=BAR.res.filter(x=>x===0).length;return {s:hiGood(p,3,2),l:p+' / 3 PERFECT POURS',h:p<3?'Stop every pour on the gold line for three stars':''}})(),
  'Keep your cool':()=>C1H&&C1H.cool&&{s:lowGood(C1H.cool.missed,0,2),l:C1H.cool.missed?pl(C1H.cool.missed,'BEAD')+' OF SWEAT SEEN':'NO SWEAT',h:C1H.cool.missed?'Wipe away every bead for three stars':''},
- 'Stir the goulash':()=>qx&&qx.stir&&(()=>{const S=qx.stir,b=S.burns,p=S.spl;return {s:b===0&&p<=1?3:b<=1?2:1,l:b||p?[b?pl(b,'SCORCH'):'',p?p+(p===1?' SPLASH':' SPLASHES'):''].filter(Boolean).join(' · '):'PIPING HOT, NOT A DROP SPILLED',h:b||p>1?'Keep it moving, but gently, for three stars':''}})(),
+ 'Stir the goulash':()=>qx&&qx.stir&&(()=>{const S=qx.stir,b=S.burns,p=S.spl;return {s:b===0&&p<=1?3:b<=1?2:1,l:b||p?[b?pl(b,'SCORCH'):'',p?p+(p===1?' SPLASH':' SPLASHES'):''].filter(Boolean).join(' · '):'PIPING HOT, NOT A DROP SPILLED',h:b||p>1?'Keep the SPEED needle in the green for three stars':''}})(),
  'Take your temperature':()=>qx&&qx.th&&{s:lowGood(qx.th.rel||0,0,1),l:qx.th.rel?pl(qx.th.rel,'EARLY PEEK'):'STEADY THE WHOLE TIME',h:qx.th.rel?'Hold until it beeps for three stars':''},
  'Dance with Hunter':()=>dance&&{s:hiGood(dance.sc,15,10),l:dance.sc+' / 15 HEARTS',h:dance.sc<15?(dance.sc<10?(10-dance.sc)+' more hearts for two stars':(15-dance.sc)+' more hearts for three stars'):''},
  'Bring in the groceries':()=>bags&&bags.tr&&{s:lowGood(bags.tr.drops,0,1),l:bags.tr.drops?pl(bags.tr.drops,'SPILL'):'NOT ONE WOBBLE',h:bags.tr.drops?'Keep the tray level for three stars':''},
