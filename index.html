@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.7</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.8</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -11162,6 +11162,13 @@ const AWT={m:null,t:0},AWM={
  shoot:()=>awVs(SP,S=>{S.res=true;S.ph='end'},S=>[true,S.sc]),
  race:()=>awVs(RC,S=>{S.res=true;S.fin=S.jfin?S.jfin-1:S.fin||60;S.ph='end'},S=>[true,S.fin]),
  fiesta:()=>awVs(DN,S=>{S.sc=Math.max(S.sc||0,(S.J||0)+10);S.res=true;S.ph='end'},S=>[true,S.sc]),
+ snow:()=>{const S=c7&&c7.sn;if(S&&!S.aw){S.aw=1;S.bank=0;S.t=S.dur;mode='c7';S.steer=0;setHud('');try{tiltOff()}catch(e){}after(.5,snEnd)}},
+ pet:()=>{const D=c7&&c7.dn;if(D&&c7.pets<6){c7.pets=5;petTap(D.x,D.y-4)}},
+ poop:()=>{const P=c7&&c7.pp;if(P&&!P.aw){P.aw=1;P.hits=0;P.ob=[];P.t=P.dur;mode='c7';setHud('');after(.4,ppEnd)}},
+ frisbee:()=>{const F=c7&&c7.fb;if(F&&!F.aw){F.aw=1;F.n=F.max;F.perf=F.max;F.best=F.max;mode='c7';after(.6,fbEnd)}},
+ taste:()=>{const B=c8&&c8.tb;if(B&&B.cur<30){B.caught=0;B.sus=0;B.cur=30}},
+ stand:()=>{const S=c8&&c8.st;if(!S||S.aw)return;S.aw=1;while(S.pi<8){const i=S.pi++,g=groomsmen[i],b=bridesmaids[i];g.fit=0;b.hold='bouquetP';at(g,...GSL[i],'u');at(b,160-GSL[i][0],84,'u');c8.walkers.push(g,b)}
+  c8.walkers.forEach(p=>{const P=p.path&&p.path.length?p.path[p.path.length-1]:p.tx!=null?[p.tx,p.ty]:null;if(P){p.x=P[0];p.y=P[1]}p.tx=null;p.path=null;p.moving=false});S.t=S.dur;mode='c8';setHud('');S.hold=0;try{tiltOff()}catch(e){}after(.6,c8Doors)},
  road:()=>{const R=rd;if(R&&!R.end){R.ev=1e9;R.d=1;roadUpdate(0)}},
  thermo:()=>{const H=qx&&qx.th;if(H&&!H.done){H.warn=1;H.v=1;thUpd(0)}}};
 /* the arcade games against J: mark a win and hand the result straight back */
