@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.6</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.32.7</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -11152,8 +11152,20 @@ const AWT={m:null,t:0},AWM={
  tennis:()=>{const C=c5&&c5.ct;if(C&&C.mode!=='done'){C.score=16;C.wins=Math.max(C.wins||0,8);tnEnd()}},
  hunt:()=>{const H=c5&&c5.hu;if(H&&!H.cur&&!H.got)huNext();if(H&&H.cur&&!H.cur.stamp&&!H.got){H.cur.good=1;huTap(10,240)}},
  desk:()=>{const D=c5&&c5.dk;if(D&&!D.aw){D.aw=1;D.score=TIX.length;deskEnd()}},
+ claw:()=>{const C=CL;if(C&&C.ph!=='end'){C.won=1;C.ph='end';C.drop=null;sfx('chime');after(.8,()=>{const cb=C.cb;cb&&cb(1)})}},
+ skee:()=>{const S=SK;if(S&&!S.end&&!S.ball){S.score=Math.max(S.score,S.JT+120);S.disp=S.score;S.i=S.n;S.end=1;mode='skeeEnd';sfx('fanfare');after(1,()=>{const cb=S.cb;cb&&cb(S.score)})}},
+ makeup:()=>{const M=c6&&c6.mk;if(M&&!M.aw){M.aw=1;M.n=0;M.sm=[];M.s=MKS.length;mkDone()}},
+ fork:()=>{const F=c6&&c6.fk;if(F&&!F.pop){F.prog=1;F.tears=0;F.dmg=0;F.pop=1;hold=0;mode='c6';setHud('');sfx('snap');after(.8,fkDone)}},
+ nerves:()=>{const N=c6&&c6.ng,M=c6&&c6.meal;if(N&&N.t<N.dur){if(M){M.wine=0;M.fly=[]}N.ob=[];N.t=N.dur}},
+ quiz:()=>{const Q=TQ;if(Q&&!Q.aw){Q.aw=1;Q.sc=[Math.max(Q.sc[0],Q.sc[1]+3),Q.sc[1]];Q.ph='end';Q.t=0;sfx('fanfare');after(1,()=>{const cb=Q.cb;cb&&cb(true,Q.sc)})}},
+ fight:()=>awVs(FT,S=>{S.ph='end';S.P.win=true;S.J.win=false;S.J.ko=1;S.tie=0},S=>[true]),
+ shoot:()=>awVs(SP,S=>{S.res=true;S.ph='end'},S=>[true,S.sc]),
+ race:()=>awVs(RC,S=>{S.res=true;S.fin=S.jfin?S.jfin-1:S.fin||60;S.ph='end'},S=>[true,S.fin]),
+ fiesta:()=>awVs(DN,S=>{S.sc=Math.max(S.sc||0,(S.J||0)+10);S.res=true;S.ph='end'},S=>[true,S.sc]),
  road:()=>{const R=rd;if(R&&!R.end){R.ev=1e9;R.d=1;roadUpdate(0)}},
  thermo:()=>{const H=qx&&qx.th;if(H&&!H.done){H.warn=1;H.v=1;thUpd(0)}}};
+/* the arcade games against J: mark a win and hand the result straight back */
+function awVs(S,set,args){if(!S||S.done)return;S.done=1;set(S);sfx('fanfare');after(1,()=>{const cb=S.cb;cb&&cb(...args(S))})}
 function awUpd(){if(!AUTOW()||MGM||dlg){AWT.m=null;return}const f=AWM[mode];if(!f){AWT.m=null;return}if(AWT.m!==mode){AWT.m=mode;AWT.t=T}if(T-AWT.t>.6)try{f()}catch(e){AWT.m='x'}}
 function mgRate(i){if(AUTOW())return {s:3,l:'AUTO-WIN',h:''};const n=MGAMES[i][1],f=MGR[n];let r=null;try{r=f&&f()}catch(e){}return r||null}
 // which game is being played right now, in the story or from the menu
