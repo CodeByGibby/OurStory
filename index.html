@@ -241,7 +241,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.34.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.34.1</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3004,7 +3004,7 @@ function hxItems(){const R=hx.room,st=hx.stage,d=hx.day;{const C=c4Items(R)||c5I
   {id:'door',x:2,y:34,w:16,h:62,spot:[12,106],face:'l',lines:[{n:'Hunter',t:'(The front door. Dippin Donuts is out there somewhere.)'}]},
   {id:'hall',x:56,y:132,w:24,h:12,spot:[70,136],face:'d',label:'HALL',lx:62,ly:138,exit:{to:'hroom',out:[74,150],spawn:[70,150,'u'],walk:[70,128],fx:-8}}];
  if(R==='hroom')return [
-  ...(hx.f?[{id:'abi',x:hx.f.x-6,y:hx.f.y-22,w:12,h:24,spot:[hx.f.x+(hx.f.x<40?10:-10),hx.f.y],face:hx.f.x<40?'l':'r',lines:()=>[[{n:'Abigail',t:st==='tour'?'I missed this room. ...I did not miss the smell.':'Dippin Donuts. Now. Please.'}],[{n:'Abigail',t:st==='tour'?'The Mark Miller poster is still up. Of course it is.':'I am not a person until I have had my iced latte.'}]]}]:[]),
+  ...(hx.f?[{id:'abi',x:hx.f.x-6,y:hx.f.y-22,w:12,h:24,spot:[hx.f.x+(hx.f.x<40?10:-10),hx.f.y],face:hx.f.x<40?'l':'r',lines:()=>[[{n:'Abigail',t:st==='tour'?'I missed this room. ...I did not miss the smell.':'Dippin Donuts. Now. Please.'}],[{n:'Abigail',t:st==='tour'?'The Mark Miller poster is still up. Of course it is.':'I am not a person until I have had my iced coffee.'}]]}]:[]),
   {id:'closet',x:2,y:28,w:16,h:66,spot:[10,104],fn:hxCloset},
   {id:'go',x:50,y:8,w:12,h:18,spot:[70,112],lines:[{n:'Hunter',t:'(Mark Miller. Hood up, shades on. The GOAT. This poster stays up forever.)'}]},
   {id:'cal',x:66,y:8,w:12,h:18,spot:[70,112],lines:()=>hx.day>=0&&st!=='tour'?[{n:'',t:'TEXAS IN '+C3DAYS[d]+' DAYS.'},{n:'Hunter',t:'(Abigail circled that date before she ever met me. Texas was always the plan.)'}]:[{n:'Hunter',t:'(Abigail already circled a date on my calendar. Texas.)'}]},
@@ -3383,10 +3383,10 @@ function vHroom(t){
 
 /* ---- donut drive-thru ---- */
 const DTX=20;
-const DTI=[{id:'iced',n:'ICED COFFEE'},{id:'latte',n:'ICED LATTE'},{id:'hot',n:'HOT COFFEE'},{id:'glazed',n:'GLAZED DONUT'},{id:'sprink',n:'SPRINKLE DONUT'},{id:'holes',n:'DONUT HOLES'},{id:'sand',n:'EGG SANDWICH'},{id:'hash',n:'HASH BROWNS'}];
+const DTI=[{id:'iced',n:'ICED COFFEE'},{id:'latte',n:'CARAMEL ICED COFFEE',m:['CARAMEL','ICED COFFEE']},{id:'hot',n:'HOT COFFEE'},{id:'glazed',n:'GLAZED DONUT'},{id:'sprink',n:'SPRINKLE DONUT'},{id:'holes',n:'DONUT HOLES'},{id:'sand',n:'EGG SANDWICH'},{id:'hash',n:'HASH BROWNS'}];
 const DT_ORD=[['latte','hot'],['latte','hot','holes'],['latte','hot','sand','hash']];
 function dtIcon(id,x,y,bg){
- if(id=='iced'||id=='latte'){const c=id=='iced'?'#6a3a1a':'#c89a6a';r(x+3,y+1,10,1,'#bfe6ff');r(x+4,y+2,8,13,'#dff2ff');r(x+5,y+4,6,10,c);if(id=='latte')r(x+5,y+4,6,2,'#f4e6d0');r(x+6,y+6,2,2,'#fff');r(x+8,y+9,2,2,'#e8f8ff');r(x+9,y-2,1,6,'#3a9a4a')}
+ if(id=='iced'||id=='latte'){const c=id=='iced'?'#6a3a1a':'#c89a6a';r(x+3,y+1,10,1,'#bfe6ff');r(x+4,y+2,8,13,'#dff2ff');r(x+5,y+4,6,10,c);if(id=='latte'){r(x+5,y+4,6,2,'#f4e6d0');r(x+6,y+5,1,1,'#c8782a');r(x+8,y+4,1,1,'#c8782a');r(x+10,y+5,1,1,'#c8782a')}r(x+6,y+6,2,2,'#fff');r(x+8,y+9,2,2,'#e8f8ff');r(x+9,y-2,1,6,'#3a9a4a')}
  else if(id=='hot'){r(x+4,y+4,8,11,'#f4f4f8');r(x+3,y+3,10,2,'#c8c8d0');r(x+4,y+8,8,3,'#d86a2a');const s=Math.floor(T*4)%2;r(x+6+s,y,1,2,'#fff');r(x+9-s,y-1,1,2,'#fff')}
  else if(id=='glazed'||id=='sprink'){disc(x+8,y+9,6,'#c8843a',1);disc(x+8,y+8,5,id=='glazed'?'#f0d090':'#ff9ccb',1);disc(x+8,y+8,2,bg,1);if(id=='sprink'){r(x+5,y+5,1,1,'#7ee8fa');r(x+11,y+6,1,1,'#ffd86b');r(x+5,y+11,1,1,'#fff');r(x+11,y+11,1,1,'#7ee8fa');r(x+8,y+4,1,1,'#fff')}}
  else if(id=='holes'){r(x+2,y+8,12,7,'#f4e6d0');r(x+2,y+8,12,1,'#d86a2a');disc(x+5,y+7,2,'#c8843a',1);disc(x+9,y+6,2,'#5a3a2a',1);disc(x+12,y+7,2,'#f0d090',1)}
@@ -3459,12 +3459,12 @@ function drawMemo(){const ord=DT_ORD[c3Day],h=34+ord.length*22,y0=64;r(28,y0+2,1
 const tileAt=(i)=>[12+(i%2)*70,52+(i/2|0)*42,66,38];
 function drawMenu(){const ord=DT_ORD[c3Day];r(6,34,148,194,'#2a1a10');r(8,36,144,190,'#1a3a2a');txt('MENU',72,41,'#f8c060',1);
  DTI.forEach((it,i)=>{const [x,y,w,h]=tileAt(i),got=dtS.got.includes(it.id),bad=dtS.wrongI===i&&dtS.wrong>0,bg=bad?'#8a2a2a':got?'#3a7a4a':'#24503a';
-  r(x,y,w,h,'#0e2a1a');r(x+1,y+1,w-2,h-2,bg);dtIcon(it.id,x+25,y+4,bg);txt(it.n,x+33-it.n.length*2,y+27,'#fff',1);if(got){r(x+w-9,y+4,2,2,'#fff');r(x+w-7,y+6,2,2,'#fff');r(x+w-5,y+2,2,4,'#fff')}});
+  r(x,y,w,h,'#0e2a1a');r(x+1,y+1,w-2,h-2,bg);dtIcon(it.id,x+25,y+4,bg);(it.m||[it.n]).forEach((l,k,a)=>txt(l,x+33-l.length*2,y+27-(a.length-1-k)*6,'#fff',1));if(got){r(x+w-9,y+4,2,2,'#fff');r(x+w-7,y+6,2,2,'#fff');r(x+w-5,y+2,2,4,'#fff')}});
  const s='GOT '+dtS.got.length+' OF '+ord.length;r(40,232,80,12,'rgba(0,0,0,.55)');txt(s,80-s.length*2,236,'#ffd86b',1)}
 function dtDay(n){c3Day=n;setLoc('dt');fade=1;fd=-1;dtS={cx:-15,v:0,got:[],worker:0,hand:0,wrong:0,wrongI:-1,msg:null};mode='dtTalk';
- const L=[[{n:'',t:'The Good Life, Day 1. First stop of the day: Dippin Donuts.'},{n:'Abigail',t:'I want an iced latte. And you want a hot coffee. Do NOT mess this up.'},{n:'Hunter',t:'Iced latte, hot coffee. Easy.'},{n:'',t:'HOW TO PLAY: memorize the order, then tap the right items on the menu board. Then tap to brake right at the window!'}],
+ const L=[[{n:'',t:'The Good Life, Day 1. First stop of the day: Dippin Donuts.'},{n:'Abigail',t:'I want an iced coffee with caramel and cream. And you want a hot coffee. Do NOT mess this up.'},{n:'Hunter',t:'Caramel iced coffee, hot coffee. Easy.'},{n:'',t:'HOW TO PLAY: memorize the order, then tap the right items on the menu board. Then tap to brake right at the window!'}],
   [{n:'',t:'Day 2 of the good life.'},{n:'Abigail',t:'Same as yesterday... plus donut holes. Obviously.'},{n:'Hunter',t:'Obviously.'}],
-  [{n:'',t:'Day 3. A fresh unemployment deposit just hit. KA-CHING!'},{n:'Abigail',t:'Big breakfast today. Iced latte, hot coffee, an egg sandwich AND hash browns.'},{n:'Hunter',t:'Ooh. Big spender.'},{n:'Abigail',t:"You're the one making four times your paycheck!"}]][n];
+  [{n:'',t:'Day 3. A fresh unemployment deposit just hit. KA-CHING!'},{n:'Abigail',t:'Big breakfast today. Caramel iced coffee, hot coffee, an egg sandwich AND hash browns.'},{n:'Hunter',t:'Ooh. Big spender.'},{n:'Abigail',t:"You're the one making four times your paycheck!"}]][n];
  L.push({n:'Speaker',t:'(crackle) Welcome! What can I get for ya?'});
  after(1,()=>say(L,()=>{mode='dtMemo';setHud('Memorize the order!')}))}
 function dtMenuTap(x,y){const ord=DT_ORD[c3Day];const i=DTI.findIndex((it,j)=>{const [tx,ty,w,h]=tileAt(j);return x>=tx&&x<tx+w&&y>=ty&&y<ty+h});if(i<0)return;const id=DTI[i].id;
@@ -3480,7 +3480,7 @@ function dtWindow(){dtS.worker=1;dtS.wt=T;sfx('window');after(.85,()=>say([{n:'W
 /* days 2 and 3 in the story: no minigame, the car just rolls up to the window while they talk */
 function dtQuick(n){c3Day=n;setLoc('dt');fade=1;fd=-1;dtS={cx:-15,v:0,got:DT_ORD[n].slice(),worker:0,hand:0,wrong:0,wrongI:-1,msg:null};mode='dtTalk';setHud('');
  const L=[null,[{n:'',t:'Day 2 of the good life.'},{n:'Abigail',t:'Same as yesterday... plus donut holes. Obviously.'},{n:'Hunter',t:'Obviously.'}],
-  [{n:'',t:'Day 3. A fresh unemployment deposit just hit. KA-CHING!'},{n:'Abigail',t:'Big breakfast today. Iced latte, hot coffee, an egg sandwich AND hash browns.'},{n:'Hunter',t:'Ooh. Big spender.'},{n:'Abigail',t:"You're the one making four times your paycheck!"}]][n];
+  [{n:'',t:'Day 3. A fresh unemployment deposit just hit. KA-CHING!'},{n:'Abigail',t:'Big breakfast today. Caramel iced coffee, hot coffee, an egg sandwich AND hash browns.'},{n:'Hunter',t:'Ooh. Big spender.'},{n:'Abigail',t:"You're the one making four times your paycheck!"}]][n];
  after(1,()=>say(L,()=>{dtS.fixcb=dtWindow;dtS.fix=1}))}
 function dtNext(){const n=c3Day;if(MGM&&MGM.dt&&!MGM.done){if(n<2)fadeTo(()=>{dtS=null;setLoc('newsbg');card(n==0?'Day 2':'Day 3')},1.6),after(2.6,()=>{$('card').style.opacity=0;dtDay(n+1)});else{MGM.done=1;fadeTo(mgFinish)}return}if(n<2){fadeTo(()=>{dtS=null;setLoc('newsbg');card(n==0?'The next day...<br><br><span style="color:#ff4a3a">11:47 AM</span>':'A week later...<br><br><span style="color:#ff4a3a">12:03 PM</span>')},2.4);after(3.4,()=>{fade=1;fd=-1;c3Morning(n+1)})}
  else{fadeTo(()=>{dtS=null;setLoc('newsbg');card('A few weeks of the good life later...')},2.6);after(3.6,()=>{$('card').style.opacity=0;c3School()})}}
@@ -6447,7 +6447,7 @@ function bunkNight(t){const N=c5.nt;if(!N)return;if(N.tvT!=null&&N.tvT>=.5){cx.g
 
 function c5Club(){setLoc('court');mode='c5';c5.ct={style:0,top:client,tx:40,crowd:0};abi.x=36;
  after(1,()=>say([{n:'',t:'At the Hamptons club...'},{n:'Client',t:'You’re late. And the sun is in my eyes. Fix it.'},{n:'Abigail',t:'I... can’t move the sun, ma’am.'},{n:'Client',t:'Then what am I paying for?'},
-  {n:'',t:'After the lesson, she grabs a coffee. It costs eleven dollars.'},{n:'Abigail',t:'ELEVEN dollars? For an iced latte?! I miss Dippin Donuts. I miss Hunter.'}],()=>fadeTo(c5Lonely)))}
+  {n:'',t:'After the lesson, she grabs a coffee. It costs eleven dollars.'},{n:'Abigail',t:'ELEVEN dollars? For an iced coffee?! I miss Dippin Donuts. I miss Hunter.'}],()=>fadeTo(c5Lonely)))}
 function c5Split(){setLoc('split');mode='c5';after(1,()=>say([{n:'',t:'One week in. Late at night, Abigail calls.'},{n:'Abigail',t:'Hunter? Are you awake?'},{n:'Hunter',t:'Always, for you. What’s wrong?'},
  {n:'Abigail',t:'I want to come home.'},{n:'Abigail',t:'I don’t have a plan. I don’t have a job. But I know I can’t be this far away from you.'},{n:'Hunter',t:'Abigail... I’ve been lying in bed all week just thinking about our Dippin Donuts runs. I miss you so much.'},
  {n:'Abigail',t:'Then it’s decided. I’m coming home. We’ll figure out the rest together.',c:[{l:'"I’ll come get you."',f:()=>say([{n:'Hunter',t:'Fly home to Missouri. I’ll be at the airport. Then we’ll drive down to Texas together and get all your stuff.'},{n:'Abigail',t:'Ten hours to Texas. Again.'},{n:'Hunter',t:'I’d drive a hundred.'}],c5Airport)}]}]))}
@@ -6544,7 +6544,7 @@ function t5Items(){const I=[];
  I.push({id:'window',x:0,y:0,w:70,h:58,spot:[62,84],face:'u',lines:[[{n:'Abigail',t:'(Somewhere out there’s a plane with my name on it. And not his.)'}],[{n:'Abigail',t:'(That one is ours. Americana, gate C14. Big shiny silver bird.)'}],[{n:'Abigail',t:'(I wonder if he can see the planes from the highway.)'}]]});
  I.push({id:'board',x:74,y:6,w:50,h:38,spot:[99,86],face:'u',lines:[[{n:'',t:'AM 1427 · DALLAS/FT WORTH · ON TIME'},{n:'Abigail',t:'(On time. Of course it is. The one day I wanted a delay.)'}],[{n:'Abigail',t:'(Still on time. Rude.)'}]]});
  I.push({id:'dunkin',x:126,y:26,w:32,h:36,spot:[142,86],face:'u',fn:()=>{if(T5.cof){say([{n:'Barista',t:'Back for a second one?'},{n:'Abigail',t:'Do NOT tempt me.'}]);return}
-  say([{n:'Barista',t:'Welcome to Dippin Donuts! What can I get you?'},{n:'Abigail',t:'A large iced latte, please. It’s been a morning.'},{n:'Barista',t:'Coming right up!',anim:()=>{T5.cof=1;sfx('pour')}},{n:'Abigail',t:'(It tastes like every Dippin run with Hunter. Great. Now I’m sad AND caffeinated.)'}])}});
+  say([{n:'Barista',t:'Welcome to Dippin Donuts! What can I get you?'},{n:'Abigail',t:'A large iced coffee with caramel and cream, please. It’s been a morning.'},{n:'Barista',t:'Coming right up!',anim:()=>{T5.cof=1;sfx('pour')}},{n:'Abigail',t:'(It tastes like every Dippin run with Hunter. Great. Now I’m sad AND caffeinated.)'}])}});
  I.push({id:'poster',x:76,y:46,w:22,h:14,spot:[87,86],face:'u',lines:[[{n:'Abigail',t:'(The Arch. All of Missouri in one poster.)'},{n:'Abigail',t:'(I’m going to miss the Arch. ...I’m going to miss HIM more. Obviously.)'}],[{n:'Abigail',t:'(Bye, Arch. Keep an eye on him for me.)'}]]});
  I.push({id:'kiosk',x:64,y:60,w:18,h:22,spot:[73,86],face:'u',lines:[{n:'Abigail',t:'(The kiosk. Bag tags first.)'}]});
  I.push({id:'agent',x:18,y:54,w:44,h:22,spot:[56,86],face:'u',ay:50,lines:()=>T5.tags?[{n:'Agent',t:'Next!'}]:[{n:'Agent',t:'Bag tags first, hon. The kiosks are right over there.'}]});
@@ -6981,7 +6981,7 @@ function lnItems(){const I=[],n=()=>{hx.seen=(hx.seen||0)+1;if(hx.seen>=2)after(
  const L=(id,x,y,w,h,spot,face,lines)=>I.push({id,x,y,w,h,spot,face,fn:()=>{const k=hx.cnt[id]||0;hx.cnt[id]=k+1;say(lines[k%lines.length],k?null:n)}});
  I.push({id:'stand',x:62,y:76,w:18,h:32,spot:[70,112],face:'u',fn:()=>{if(hr.ring){lnAnswer();return}const k=hx.cnt.stand||0;hx.cnt.stand=k+1;say([[{n:'Hunter',t:'(Photos from Texas on my laptop. The River Walk. The light show. The peacock photobomb.)'},{n:'Hunter',t:'(...I’m not crying. It’s allergies. At 2 AM. In my room.)'}],[{n:'Hunter',t:'(I keep scrolling back to the sunset one.)'}]][k%2],k?null:n)}});
  L('bed',20,76,42,52,[66,128],'l',[[{n:'Hunter',t:'(Her side of the bed. It still smells like her shampoo.)'}],[{n:'Hunter',t:'(I keep reaching over in my sleep. She’s not there.)'}]]);
- L('window',28,8,24,28,[10,104],'u',[[{n:'Hunter',t:'(Three Dippin Donuts cups on the windowsill. I can’t bring myself to throw them out.)'}],[{n:'Hunter',t:'(Somewhere out there, in New York, Abigail is paying eleven dollars for an iced latte.)'}]]);
+ L('window',28,8,24,28,[10,104],'u',[[{n:'Hunter',t:'(Three Dippin Donuts cups on the windowsill. I can’t bring myself to throw them out.)'}],[{n:'Hunter',t:'(Somewhere out there, in New York, Abigail is paying eleven dollars for an iced coffee.)'}]]);
  L('cal',66,8,12,18,[70,108],'u',[[{n:'Hunter',t:'(She was supposed to be ten hours away. Now she’s twenty.)'}]]);
  L('go',50,8,12,18,[70,108],'u',[[{n:'Hunter',t:'(Mark Miller. Hood up, shades on. Even The GOAT can’t cheer me up tonight.)'}]]);
  I.push({id:'closet',x:2,y:28,w:16,h:66,spot:[10,104],face:'u',fn:lnStudio});
