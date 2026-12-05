@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.4</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.5</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3337,9 +3337,13 @@ function vKitchen(t){
 /* ---- Hunter's room ---- */
 /* Hunter's gaming and music station, on the right-hand side of his room: three monitors, a mic on an arm,
    a MIDI keyboard, foam on the walls and a PC that never stops glowing */
+/* Hunter's room: dark brown hardwood, long boards with staggered seams */
+function hrFloor(x0,w){r(x0,92,w,52,'#4a2e1e');for(let y=92,row=0;y<144;y+=5,row++){r(x0,y,w,1,'#3a2216');r(x0,y+1,w,1,'#56361f');
+ for(let x=((row*23)%37)-37;x<w;x+=37){const sx=x0+x;if(sx>=x0&&sx<x0+w)r(sx,y+1,1,4,'#3a2216')}
+ for(let k=0;k<3;k++){const gx=x0+((row*17+k*29+x0)%w);r(gx,y+3,4,1,'#44291b')}}}
 function hrDesk(t){const off=hr.sleep||hr.solo||hr.close,hue=k=>'hsl('+Math.round((k*40+t*70)%360)+',90%,62%)';
  r(80,0,80,92,'#5a7aa8');for(let x=84;x<160;x+=6)r(x,0,3,92,'#5674a2');r(80,90,80,2,'#d8d8e4');
- r(80,92,80,52,'#7a6a8a');for(let i=0;i<70;i++)r(80+(stars[i].x*3)%80,93+((stars[i].y*7)%50),1,1,'#6e5e7e');
+ hrFloor(80,80);
  // foam panels either side, a shelf with a little plant and a speaker
  [[84,12],[148,12]].forEach(([x0,y0])=>{for(let j=0;j<5;j++)for(let i=0;i<2;i++){const x=x0+i*6,y=y0+j*6;r(x,y,5,5,'#262632');r(x+1,y+1,3,1,'#363644');r(x+1,y+3,3,1,'#363644')}});
  r(100,30,40,2,'#8a5a3a');r(100,32,40,1,'#5a3a2a');r(103,24,5,6,'#1a1a22');disc(105,27,1,'#4a4a56',1);r(132,26,5,4,'#c87a4a');r(131,22,2,4,'#4a9a4a');r(134,20,2,6,'#5ab05a');r(136,23,2,3,'#4a9a4a');r(116,26,10,4,'#2a2a34');r(117,27,3,2,'#e8e0d0');r(121,27,4,2,'#ff5f9e');
@@ -3378,7 +3382,7 @@ function vHroom(t){
   if(hr.rec){disc(11,57,5,'#ff3a3a',.15);for(let i=0;i<3;i++){const k=(t*3+i)%1;r(13+k*8|0,52-i*3,1,1,'#ffd86b')}}}
  else{r(3,29,14,63,'#8a6a4a');for(let y=32;y<88;y+=3)r(4,y,12,1,'#7a5a3a');r(15,60,1,2,'#e0b84a')}
  r(1,20,18,7,'#1a1a22');const on=hr.rec&&Math.floor(t*3)%2;disc(4,23,1,on?'#ff3a3a':'#6a2a2a',1);txt('REC',7,21,on?'#ff3a3a':'#8a8a96',1);
- r(0,92,80,52,'#7a6a8a');for(let i=0;i<70;i++)r(stars[i].x%80,93+(stars[i].y%50),1,1,'#6e5e7e');hrDesk(t);r(64,124,14,14,'#4a6a9a');r(65,125,12,12,'#5a7aaa');
+ hrFloor(0,80);hrDesk(t);r(64,124,14,14,'#4a6a9a');r(65,125,12,12,'#5a7aaa');
  cx.globalAlpha=hr.solo||hr.close?.06:.08;for(let d=0;d<54;d++)r(34-d*.25,36+d,18,1,hr.solo||hr.close?'#c8d8ff':'#fff6c0');cx.globalAlpha=1;
  r(20,74,42,18,'#5a3a2a');r(20,74,42,2,'#8a5a3a');r(22,78,38,1,'#4a2a1a');
  r(21,88,40,40,'#e8e0f0');r(23,89,16,6,'#fff');r(43,89,16,6,'#fff');r(23,94,16,1,'#d8d0e0');r(43,94,16,1,'#d8d0e0');
