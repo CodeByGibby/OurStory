@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.10</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.35.11</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -1170,7 +1170,7 @@ const LTP={
  hroom:{mul:'#e8eaf6',B:[[30,49,33,16,40,112,'#eef4ff',.11]]},
  troom:{mul:'#fff3ea',B:[[46,59,33,30,48,124,'#fff6e8',.13]]},
  term5:{mul:'#eff4fa',sa:.08,B:[[0,30,45,4,48,124,'#f4f8ff',.08]]},
- dorm2:{mul:'#fff1e0',L:[[64,58,14,'#ffd890',.28,.02]]},
+ dorm2:{mul:'#fff1e0',L:[[71.5,58,14,'#ffd890',.28,.02]]},
  home:{mul:'#fff0df',L:[[35,10,22,'#ffe0a0',.2,.03]]},
  home6:()=>c6.day?{mul:'#fff3e6',B:[[20,38,36,30,56,124,'#fff4e0',.13]]}
   :{mul:'#d2cae8',sa:.16,sh:'#0a0620',k:1.6,L:[[37,48,24,'#ffc070',.34,.04],[37,96,28,'#ffc070',.12,.03,'f'],[51,66,13,'#6aa0ff',.22,.25],
@@ -3109,7 +3109,7 @@ function vDorm2(t){cx.drawImage(bgC('dorm2',80,144,()=>{for(let y=0;y<90;y++)for
  const DD=[{y:116,f:()=>{r(62,94,14,22,'#d8d8e0');r(62,94,14,1,'#fff');r(63,100,1,4,'#999');r(62,115,14,1,'#9a9aa8')}},
   {y:122,f:()=>{r(34,116,18,7,'#2a4a8a');r(34,116,18,1,'#4a6aaa');r(48,111,2,6,'#e0e0e0');r(46,110,6,2,'#c8c8c8');r(44,112,2,5,'#e0e0e0')}},
   {y:132,f:()=>[[16,126],[22,120],[28,126]].forEach(([x,y])=>{r(x,y,8,7,'#c89a5a');r(x,y,8,1,'#e0b878');r(x+3,y,2,7,'#e8d8a8')})}];
- ambBeam(30,34,18,10,60,'#fff2c8',.11,t);ambMotes(30,40,30,52,t,9);r(71,58,1,6,'#3a3a46');r(69,55,5,3,'#5ad06a');r(70,64,3,1,'#3a3a46');cx.globalCompositeOperation='lighter';disc(72,60,7,'#fff0b0',.08);cx.globalCompositeOperation='source-over';
+ ambBeam(30,34,18,10,60,'#fff2c8',.11,t);ambMotes(30,40,30,52,t,9);r(71,58,1,6,'#3a3a46');r(69,55,5,3,'#5ad06a');r(70,64,3,1,'#3a3a46');cx.globalCompositeOperation='lighter';disc(71,59,7,'#fff0b0',.08);cx.globalCompositeOperation='source-over';
  for(let i=0;i<4;i++){r(2+i*5,38,4,6,'#f4f4f8');r(3+i*5,39,2,3,['#ff9ccb','#7ec8f0','#ffd86b','#8be28b'][i])}r(1,37,21,1,'#8a6a4a');
  [abi,hunter].forEach(p=>DD.push({y:p.y,f:()=>person(p,t)}));DD.sort((a,b)=>a.y-b.y).forEach(d=>d.f());hxDraw(t)}
 
