@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.0</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.1</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -450,14 +450,15 @@ function body0(p,t){
  r(x-3,y-16,6,6,p.skin);r(x+2,y-15,1,5,sh(p.skin,.88));r(x-3,y-11,6,1,sh(p.skin,.93));
  const EY=eyeX(p,x),e=EY[2];
  if(up)r(x-3,y-17,6,7,p.hair);else{
-  r(x-3,y-17,6,3,p.hair);NR=1;r(x-2,y-17,4,1,sh(p.hair,1.7));if(e){const bx=e>0?x-3:x+2;r(bx,y-14,2,p.hl?3:2,p.hair);if(p.hl)r(e>0?x-3:x+3,y-14,1,4,p.hair);r(e>0?x+3:x-3,y-14,1,1,p.hair)}else{r(x-3,y-14,1,1,p.hair);r(x+3,y-14,1,1,p.hair)}
+  r(x-3,y-17,6,3,p.hair);NR=1;if(p.bald){r(x-2,y-17,4,3,p.skin);r(x-1,y-17,2,1,sh(p.skin,1.08))}else r(x-2,y-17,4,1,sh(p.hair,1.7));if(e){const bx=e>0?x-3:x+2;r(bx,y-14,2,p.hl?3:2,p.hair);if(p.hl)r(e>0?x-3:x+3,y-14,1,4,p.hair);r(e>0?x+3:x-3,y-14,1,1,p.hair)}else{r(x-3,y-14,1,1,p.hair);r(x+3,y-14,1,1,p.hair)}
   if(p.face!=='happy'&&p.face!=='laugh'){r(EY[0],y-13,1,1,p.eye);r(EY[1],y-13,1,1,p.eye);r(EY[0],y-12,1,1,sh(p.eye,.55));r(EY[1],y-12,1,1,sh(p.eye,.55))}r(EY[4],y-11,1,1,'#b0585a');
-  EY[3].forEach(c=>r(c,y-12,1,1,'rgba(255,110,140,.55)'));NR=0}
+  EY[3].forEach(c=>r(c,y-12,1,1,'rgba(255,110,140,.55)'));NR=0;
+  if(p.wnk&&!MONO){const k=T-p.wnk.t,i=Math.floor(k/.42),f=k-i*.42;if(i<p.wnk.n&&f<.3){const s=p.wnk.s,we=EY[s>0?1:0],oe=EY[s>0?0:1];/* the winking eye shuts to a line; the other brow goes up */rN(we,y-13,1,1,p.skin);rN(we,y-12,1,1,'#3a2420');rN(we-s,y-12,1,1,'#3a2420');rN(oe,y-15,1,1,sh(p.hair,.5))}}}
  if(p.face&&!up&&!MONO&&!(p.lid>.35)&&!p.zz)drawFace(p,x,y);
  // eyebrows only when the face is emoting: raised for happy/laugh/surprised, inner ends up for worried/sad, inner ends down when annoyed
  if(p.face&&BROWS[p.face]&&!up&&!MONO&&!(p.lid>.35)&&!p.zz){const bc=sh(p.hair,.55),J=p.face==='happy'||p.face==='laugh',el=J?(e?(e>0?x-1:x-2):x-2):EY[0],er=J?(e?(e>0?x+2:x+1):x+2):EY[1],B=(xx,yy)=>rN(Math.max(x-3,Math.min(x+3,xx)),yy,1,1,bc),k=BROWS[p.face];
   if(k===1){B(el,y-15);B(er,y-15)}else if(k===2){B(el-1,y-14);B(el,y-15);B(er+1,y-14);B(er,y-15)}else{B(el-1,y-15);B(el,y-14);B(er+1,y-15);B(er,y-14)}}
- if(!up&&!photo&&!(p.lid>.35)&&!p.zz&&p.face!=='laugh'&&p.face!=='happy'&&p.face!=='surprised'){if(p._bp==null)p._bp=Math.random()*5;if((t+p._bp)%(3.3+p._bp*.35)<.13){rN(EY[0],y-13,1,1,p.skin);rN(EY[1],y-13,1,1,p.skin)}}
+ if(!up&&!photo&&!(p.lid>.35)&&!p.zz&&p.face!=='laugh'&&p.face!=='happy'&&p.face!=='surprised'&&!(p.wnk&&T-p.wnk.t<p.wnk.n*.42)){if(p._bp==null)p._bp=Math.random()*5;if((t+p._bp)%(3.3+p._bp*.35)<.13){rN(EY[0],y-13,1,1,p.skin);rN(EY[1],y-13,1,1,p.skin)}}
  if(p.plaid){r(x-3,y-8,6,1,sh(p.top,.6));r(x-1,y-10,1,6,sh(p.top,.6));r(x+1,y-10,1,6,'#a83a2a')}
  if(p.cap){r(x-3,y-18,6,3,p.cap);r(x-3,y-18,6,1,sh(p.cap,1.3));if(!up)r(p.dir==='l'?x-6:x+2,y-16,4,1,sh(p.cap,.7));if(p.capDot&&!up&&p.dir==='d')r(x-1,y-17,2,1,p.capDot)}
  if(p.hat==='ear'&&!MONO){const e=p.dir==='l'?-1:p.dir==='r'?1:0,tw=(t*1.3+(p.ph||0))%2.6<.18;[x-4,x+4].forEach(c=>{if(e&&(c-x)*e>0)return;rN(c,y-12,1,1,p.hatC);if(tw){rN(c,y-13,1,1,'#ffffff');rN(c,y-11,1,1,'#ffffff')}})}
@@ -7299,18 +7300,14 @@ function h6Items(){return [
  {id:'win',x:14,y:6,w:30,h:36,spot:[36,100],face:'u',lines:[{n:'Abigail',t:'(It’s late. The whole street is asleep. Except us.)'}]}]}
 
 /* ---------- 2a. the first jewelry store: Dale, who will not stop winking ---------- */
-const dale=mk('hunter',40,88,{n:'Dale',skin:'#e8c0a8',hair:'#b8b4ac',hl:0,eye:'#3a3434',top:'#7a6a3a',stripe:0,collar:'#d8d0b0',pants:'#3a3a34',shoe:'#111',beard:1,dir:'d'});
+const dale=mk('hunter',40,88,{n:'Dale',skin:'#e8c0a8',hair:'#b8b4ac',hl:0,eye:'#3a3434',top:'#7a6a3a',stripe:0,collar:'#d8d0b0',pants:'#3a3a34',shoe:'#111',beard:1,bald:1,dir:'d'});
 Object.assign(NC,{Dale:'#8a6a2a'});Object.assign(VOICE,{Dale:150});
 /* a wink, aimed at Hunter: n winks in a row, with a click and a little glint */
-const dWink=(n=1)=>()=>{c6.dwk={t:T,n};for(let i=0;i<n;i++)after(i*.42,()=>{sfx('click');after(.06,()=>sfx('jewel'))})};
-function daleDraw(t){const D=dale;if(D.gone)return;person(D,t);const x=Math.round(D.x),y=Math.round(D.y);
- /* balding crown with one hopeful comb-over strand, and a thin gold chain */const SK=D.skin;r(x-2,y-17,5,3,SK);r(x-1,y-17,2,1,sh(SK,1.1));r(x-2,y-16,3,1,D.hair);r(x+1,y-15,1,1,D.hair);r(x-2,y-9,4,1,'#d8b048');r(x,y-8,1,1,'#e8c860');
- const W=c6.dwk;if(!W||D.dir!=='d')return;const k=T-W.t,per=.42,i=Math.floor(k/per),f=k-i*per;if(i>=W.n)return;
- const side=hunter.x>=D.x?1:-1,ex=x+2*side,oe=x-2*side,shut=f<.3;
- if(shut){/* the wink: eye squeezed into a line, cheek pushed up, the other brow shooting up */rN(ex,y-13,1,1,D.skin);rN(ex,y-12,1,1,D.skin);r(ex-1,y-12,3,1,'#3a2420');r(ex,y-11,1,1,'rgba(230,120,110,.55)');
-  r(oe,y-15-(W.n>1&&i%2?1:0),1,1,'#4a4440');r(oe-side,y-15,1,1,'#4a4440');
-  /* the glint */const g=f/.3,gx=ex+side*3,gy=y-16;cx.globalAlpha=1-g*.6;r(gx,gy,1,1,'#ffffff');const a=1+Math.round(g*2);r(gx-a,gy,1,1,'#fff6c0');r(gx+a,gy,1,1,'#fff6c0');r(gx,gy-a,1,1,'#fff6c0');r(gx,gy+a,1,1,'#fff6c0');cx.globalAlpha=1}}
-function c6Creep(){setLoc('jewel0');fade=1;fd=-1;mode='c6';c6.dwk=null;Object.assign(dale,{x:40,y:88,dir:'d',gone:0,moving:false,tx:null});at(abi,-8,124,'r');at(hunter,-18,126,'r');
+const dWink=(n=1)=>()=>{c6.dwk={t:T,n};dale.wnk={t:T,n,s:hunter.x>=dale.x?1:-1};for(let i=0;i<n;i++)after(i*.42,()=>{sfx('click');after(.06,()=>sfx('jewel'))})};
+function daleDraw(t){const D=dale;if(D.gone)return;person(D,t);const W=D.wnk;if(!W||D.dir!=='d'||D.moving)return;
+ const k=T-W.t,i=Math.floor(k/.42),f=k-i*.42;if(i>=W.n||f>=.3)return;
+ /* a small glint off to the side of his head, clear of his face */const x=Math.round(D.x),y=Math.round(D.y),g=f/.3,gx=x+W.s*7,gy=y-17;cx.globalAlpha=1-g*.6;r(gx,gy,1,1,'#ffffff');const a=1+Math.round(g*2);r(gx-a,gy,1,1,'#fff6c0');r(gx+a,gy,1,1,'#fff6c0');r(gx,gy-a,1,1,'#fff6c0');r(gx,gy+a,1,1,'#fff6c0');cx.globalAlpha=1}
+function c6Creep(){setLoc('jewel0');fade=1;fd=-1;mode='c6';c6.dwk=null;Object.assign(dale,{x:40,y:88,dir:'d',gone:0,moving:false,tx:null,wnk:null});at(abi,-8,124,'r');at(hunter,-18,126,'r');
  c4Enter({room:'jewel0',p:abi,follow:hunter,stage:'jewel0',goals:[{room:'jewel0',id:'counter',hud:'Look at the rings',fn:crCounter},{room:'jewel0',id:'door',hud:'Sneak out before Dale comes back',fn:crOut}]},[[18,124],[8,126]],()=>{abi.dir=hunter.dir='r';
   say([{n:'',t:'The first jewelry store in the mall. Just looking. Totally, completely just looking.'},{n:'Dale',t:'(from behind the counter) Well, hello there.',anim:dWink(1)},
    {n:'Hunter',t:'...Hi.'},{n:'Abigail',t:'(whispering) Did he just wink at you?'},{n:'Hunter',t:'(whispering) I think it was a twitch.'}],c4Go)})}
