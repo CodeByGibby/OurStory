@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.1</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.2</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3000,7 +3000,7 @@ function hxExit(e,after){const p=hx.p;hx.phase='out';go(p,[[e.out[0],e.out[1]]],
   if(e.to==='hroom')hxCam(0,1);hx.phase='in';go(p,[[e.walk[0],e.walk[1]]],40);if(hx.f)go(hx.f,[[e.walk[0]+(e.fx||-8),e.walk[1]+2]],40);hx.arrive=()=>{hx.phase=null;hxHud();if(after)after();else if(hx.onEnter)hx.onEnter(e.to)}})}
 function hxEnterRoom(room){if(room==='kitchen'){kit.peek=0;kit.door=0;kit.dk=kit.dc=null;kit.ppl=[mom,...hxPpl()]}else if(room==='hroom'){hr=Object.assign(hr||{},{sleep:0,solo:0,clock:hr&&hr.clock||'10:02',ppl:hxPpl()})}}
 function hxUpdate(dt){if(!hx)return;hxCam(dt);c4RoomUpd(dt);c5RoomUpd(dt);c6RoomUpd(dt);c7RoomUpd(dt);c8RoomUpd(dt);if(!hx)return;if(hx.tap){hx.tap.t+=dt;if(hx.tap.t>.4)hx.tap=null}if(hx.room==='txhouse')mv(roomie,dt);
- const p=hx.p;if(hx.f&&(hx.fstay||hx.phase))mv(hx.f,dt);if(dlg&&!hx.phase){p.moving=false;if(hx.f&&!hx.fstay){const f=hx.f;if(f.tx!=null)mv(f,dt);else f.moving=false;if(f.tx==null&&f.mvT!==T){f.mvT=T;if(f._wasMv)f.dir=p.dir}f._wasMv=f.tx!=null}return}/* a 'stand' goal (a place in a queue): just walking onto the spot starts it, by stick or by tap, no button needed */if(mode==='hx'&&!hx.phase&&!hx.arrive){const g=hxGoal();if(g&&g.room===hx.room){const si=(!hx.pend||hx.pend.id===g.id)&&hxItems().find(i=>i.stand&&i.id===g.id&&Math.abs(p.x-i.spot[0])<=7&&Math.abs(p.y-i.spot[1])<=5);if(si){hx.pend=null;hx.tap=null;hx.phase='step';go(p,[[si.spot[0],si.spot[1]]],34);waitTill(()=>p.tx==null,()=>{if(!hx)return;hx.phase=null;p.moving=false;hxUse(si)});return}}}const J=mode==='hx'&&!hx.phase&&!hx.arrive&&joyStep(p,dt,(x,y)=>hxWalkable(HXF[hx.room],x,y,1),hx.sp||44);if(!J)mv(p,dt);
+ const p=hx.p;if(hx.f&&(hx.fstay||hx.phase))mv(hx.f,dt);if(dlg&&!hx.phase){p.moving=false;if(hx.f&&!hx.fstay){const f=hx.f;if(f.tx!=null)mv(f,dt);else f.moving=false;if(f.tx==null&&f.mvT!==T){f.mvT=T;if(f._wasMv)f.dir=p.dir}f._wasMv=f.tx!=null}return}/* a 'stand' goal (a place in a queue): just walking onto the spot starts it, by stick or by tap, no button needed */if(mode==='hx'&&!hx.phase&&!hx.arrive){const g=hxGoal();if(g&&g.room===hx.room){const si=(!hx.pend||hx.pend.id===g.id)&&hxItems().find(i=>i.stand&&i.id===g.id&&(i.zone?p.x>=i.zone[0]&&p.x<=i.zone[2]&&p.y>=i.zone[1]&&p.y<=i.zone[3]:Math.abs(p.x-i.spot[0])<=7&&Math.abs(p.y-i.spot[1])<=5));if(si){hx.pend=null;hx.tap=null;hx.phase='step';{const P=[[si.spot[0],si.zone?p.y:si.spot[1]]];if(si.zone)P._r=1;go(p,P,34)}waitTill(()=>p.tx==null,()=>{if(!hx)return;hx.phase=null;p.moving=false;hxUse(si)});return}}}const J=mode==='hx'&&!hx.phase&&!hx.arrive&&joyStep(p,dt,(x,y)=>hxWalkable(HXF[hx.room],x,y,1),hx.sp||44);if(!J)mv(p,dt);
  if(hx.f&&!hx.fstay&&!hx.phase){const f=hx.f;{const bx=p.x+(p.dir==='l'?9:p.dir==='r'?-9:-7),by=p.y+(p.dir==='u'?6:p.dir==='d'?-4:1);if(Math.hypot(f.x-bx,f.y-by)>4&&(f.tx==null||Math.hypot(f.tx-bx,f.ty-by)>6)){const [cx2,cy2]=hxClamp(bx,by);go(f,hxRoute(f,cx2,cy2),46)}mv(f,dt);if(f.tx==null)f.dir=p.dir}}
  if(J){hx.mv1=1;joyExit(dt,p,hxJE());return}
  if(p.tx!=null)hx.mv1=1;
@@ -7307,7 +7307,7 @@ const dWink=(n=1)=>()=>{c6.dwk={t:T,n};dale.wnk={t:T,n,s:hunter.x>=dale.x?1:-1};
 function daleDraw(t){const D=dale;if(D.gone)return;person(D,t);const W=D.wnk;if(!W||D.dir!=='d'||D.moving)return;
  const k=T-W.t,i=Math.floor(k/.42),f=k-i*.42;if(i>=W.n||f>=.3)return;
  /* a small glint off to the side of his head, clear of his face */const x=Math.round(D.x),y=Math.round(D.y),g=f/.3,gx=x+W.s*7,gy=y-17;cx.globalAlpha=1-g*.6;r(gx,gy,1,1,'#ffffff');const a=1+Math.round(g*2);r(gx-a,gy,1,1,'#fff6c0');r(gx+a,gy,1,1,'#fff6c0');r(gx,gy-a,1,1,'#fff6c0');r(gx,gy+a,1,1,'#fff6c0');cx.globalAlpha=1}
-function c6Creep(){setLoc('jewel0');fade=1;fd=-1;mode='c6';c6.dwk=null;Object.assign(dale,{x:40,y:88,dir:'d',gone:0,moving:false,tx:null,wnk:null});at(abi,-8,124,'r');at(hunter,-18,126,'r');
+function c6Creep(){setLoc('jewel0');fade=1;fd=-1;mode='c6';c6.dwk=null;Object.assign(dale,{x:40,y:88,dir:'d',gone:0,out:0,bt:0,moving:false,tx:null,path:null,wnk:null});at(abi,-8,124,'r');at(hunter,-18,126,'r');
  c4Enter({room:'jewel0',p:abi,follow:hunter,stage:'jewel0',goals:[{room:'jewel0',id:'counter',hud:'Look at the rings',fn:crCounter},{room:'jewel0',id:'door',hud:'Sneak out before Dale comes back',fn:crOut}]},[[18,124],[8,126]],()=>{abi.dir=hunter.dir='r';
   say([{n:'',t:'The first jewelry store in the mall. Just looking. Totally, completely just looking.'},{n:'Dale',t:'(from behind the counter) Well, hello there.',anim:dWink(1)},
    {n:'Hunter',t:'...Hi.'},{n:'Abigail',t:'(whispering) Did he just wink at you?'},{n:'Hunter',t:'(whispering) I think it was a twitch.'}],c4Go)})}
@@ -7316,7 +7316,7 @@ function crCounter(done){const A=abi,H=hunter;hx.phase='seq';hx.fstay=1;go(H,hxR
   {n:'Dale',t:'This one here is real popular with fellas who want to make a... lasting impression.',anim:dWink(1)},
   {n:'Abigail',t:'(whispering) Why does he keep DOING that?',anim:()=>{A.dir='r';H.dir='l'}},{n:'Hunter',t:'(whispering) I don’t know. I don’t like it.'},
   {n:'Dale',t:'And THIS one... well. She’ll say yes to this one.',anim:()=>{A.dir=H.dir='u';dWink(3)()}},{n:'Hunter',t:'...That was three. He winked three times.'},
-  {n:'Dale',t:'Tell you what. Let me grab the GOOD tray from the back.',anim:dWink(1)},{n:'',t:'Dale shuffles off through the bead curtain.',anim:()=>{dale.dir='r';go(dale,[[60,88],[70,86]],24)}},
+  {n:'Dale',t:'Tell you what. Let me grab the GOOD tray from the back.',anim:dWink(1)},{n:'',t:'Dale shuffles off through the bead curtain.',anim:()=>{dale.dir='r';dale.out=1;const P=[[58,88],[71,88]];P._r=1;go(dale,P,22)}},
   {n:'Abigail',t:'(whispering) Hunter. We are leaving.',anim:()=>{A.dir='r';H.dir='l'}},{n:'Hunter',t:'(whispering) Quietly. Go. GO.'}],()=>{hx.phase=null;hx.fstay=0;hx.sp=26;done()})})}
 function crOut(done){hx.phase='seq';hx.fstay=1;sfx('ding');abi.dir=hunter.dir='l';
  say([{n:'',t:'*ding-a-ling* goes the bell over the door.'},{n:'Dale',t:'(from the back) Don’t you two go anywhere now!',anim:()=>{sfx('click');after(.07,()=>sfx('jewel'))}},{n:'Hunter',t:'(whispering) RUN.'}],
@@ -7327,7 +7327,7 @@ function j0Items(){return [
  {id:'sign',x:12,y:42,w:28,h:16,spot:[24,116],face:'u',lines:[{n:'Hunter',t:'(“WE BUY GOLD.” Handwritten. Taped up crooked. Very reassuring.)'}]},
  {id:'mints',x:12,y:76,w:8,h:8,spot:[16,116],face:'u',lines:[{n:'Abigail',t:'(A bowl of mints. They’ve all melted into one big mint.)'}]},
  {id:'counter',x:24,y:84,w:32,h:20,spot:[36,116],face:'u'},
- {id:'door',x:-6,y:100,w:14,h:44,spot:[4,124],face:'l',stand:1}]}
+ {id:'door',x:-6,y:100,w:14,h:44,spot:[4,124],face:'l',stand:1,zone:[-10,104,10,144]}]}
 function vJewel0(t){cx.drawImage(bgC('jewel0',80,144,()=>{
   /* tired wood panelling, a stained drop ceiling */
   r(0,0,80,86,'#6a4a32');for(let x=3;x<80;x+=6){r(x,10,1,76,'#5a3e2a');r(x+1,10,1,76,'#74543a')}
@@ -7354,8 +7354,10 @@ function vJewel0(t){cx.drawImage(bgC('jewel0',80,144,()=>{
  /* the fluorescent tube flickers, of course */
  {const f=(Math.sin(t*23)+Math.sin(t*7.3)>1.6)?.35:1;cx.globalAlpha=f;r(24,10,32,2,'#eef6e8');cx.globalAlpha=f*.06;r(10,12,60,74,'#e8ffe0');cx.globalAlpha=1}
  /* the beads sway after Dale goes through */
- if(dale.gone&&T-dale.gone<1.6){const k=T-dale.gone;for(let i=0;i<7;i++){const dx=Math.round(Math.sin(k*9+i)*(1.6-k)*.8);for(let y=46;y<86;y+=4)r(63+i*2+dx,y,1,1,'#d8a050')}}
- if(!dale.gone){if(dale.tx==null&&dale.x>=69)dale.gone=T;else daleDraw(t)}
+ /* Dale walks into the doorway: he fades into the dark behind the beads, which stay in front of him and swing as he passes */
+ if(!dale.gone){const f=dale.out?Math.max(0,Math.min(1,(dale.x-62)/8)):0;cx.globalAlpha=1-f*.85;daleDraw(t);cx.globalAlpha=1}
+ {const BC0=['#c87a3a','#a85a2a','#d8a050'];if(dale.gone&&T-dale.gone<1.8){const k=T-dale.gone,a=1-k/1.8;r(62,38,14,48,'#2a1a14');for(let i=0;i<7;i++){const dx=Math.round(Math.sin(k*8+i*.9)*a*1.5);for(let y=40;y<86;y+=2)r(63+i*2+(y>50?dx:0),y,1,1,BC0[(i+y/2)%3|0])}}
+  else if(dale.out&&!dale.gone&&dale.x>61)for(let i=0;i<7;i++)for(let y=40;y<86;y+=2)r(63+i*2,y,1,1,BC0[(i+y/2)%3|0])}
  /* the counter front is redrawn over Dale's legs */
  r(6,84,68,3,'#5a3a22');r(6,84,68,1,'#7a5434');r(8,87,64,16,'#a8bcb4');r(8,87,64,1,'#c8d8d0');r(10,89,60,12,'#7a2a34');for(let i=0;i<9;i++){const x=13+i*6;ell(x,95,2,1,i%3?'#e8c040':'#dfe3ec');r(x,94,1,1,'#7a2a34');if(Math.floor(t*2+i*1.7)%9==0)r(x,93,1,1,'#fff')}
  r(6,103,68,2,'#4a2e1a');r(52,74,12,10,'#b8903a');r(52,74,12,1,'#d8b058');r(54,76,8,3,'#2a2a24');r(55,77,2,1,'#8ad87a');for(let i=0;i<4;i++)r(53+i*3,80,2,1,'#e8d8a8');
@@ -8605,7 +8607,7 @@ function vLobby(t){cx.drawImage(bgC('lobby',160,144,()=>{for(let y=0;y<92;y++)fo
  D.push({y:hunter.y,f:()=>person(hunter,t)});D.sort((a,b)=>a.y-b.y).forEach(d=>d.f());hxDraw(t)}
 
 function c6Items(R){if(!hx)return null;if(R==='home6')return h6Items();if(R==='jewel0')return j0Items();if(R==='jewel')return jwItems();if(R==='barcade')return bcItems();if(R==='kcdt')return dtItems();if(R==='lobby')return lbItems();return null}
-function c6RoomUpd(dt){if(!hx)return;const R=hx.room;if(R==='barcade'){mv(jay,dt);mv(abi,dt);c6Pocket(dt)}if(R==='kcdt'){c6Pocket(dt);if(c6.coin)c6.coin.t+=dt}if(R==='jewel'&&c6.sweat>0)c6.sweat-=dt;if(R==='jewel0'&&dale.tx!=null)mv(dale,dt)}
+function c6RoomUpd(dt){if(!hx)return;const R=hx.room;if(R==='barcade'){mv(jay,dt);mv(abi,dt);c6Pocket(dt)}if(R==='kcdt'){c6Pocket(dt);if(c6.coin)c6.coin.t+=dt}if(R==='jewel'&&c6.sweat>0)c6.sweat-=dt;if(R==='jewel0'){if(dale.tx!=null)mv(dale,dt);if(dale.out&&!dale.gone){if(dale.x>62&&!dale.bt)dale.bt=T;if(dale.tx==null&&dale.x>=68)dale.gone=T}}}
 
 /* ---- makeup minigame ---- */
 const MKS=[{n:'FOUNDATION',c:'#fbe0c4',tg:[{x:80,y:120,rad:16}]},{n:'BLUSH',c:'#ff8aa8',tg:[{x:62,y:126,rad:6},{x:98,y:126,rad:6}]},
