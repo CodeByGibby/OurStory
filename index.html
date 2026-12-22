@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.11</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.12</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -9949,25 +9949,37 @@ function balcTown(){cx.translate(8,-18);const VX=BVX,VY=BVY;
  r(-8,96,96,3,'#5e586c');r(-8,96,96,1,'#7a7488');r(-8,98,96,1,'#3e3a4c');r(53,96,19,3,'#2e2c3c');r(-8,99,96,17,'#2e2c3c');
  for(let x=-6;x<88;x+=8)r(x,107,4,1,'#c8a040');for(let x=54;x<71;x+=3)r(x,99,2,3,'#c8c4d0');
 }
+/* Main Street traffic. u is how far down the road a car is (0 = lost in the distance, 3 = under the balcony). Light: 8s green, 1.5s amber, red to 16s */
+function balcTraffic(){const C=['#4a5a7a','#8a3a42','#6a6a76','#3a6a5a','#a08a5a'],END=3,V=.3,STOP=2.03,GAP=.36;
+ let B=c8.btr;if(!B)B=c8.btr={t:1,last:T,n:4,a:2.2,b:1.5,cars:[{u:2.1,v:V,sd:-1,c:C[0]},{u:1.1,v:V,sd:-1,c:C[2]},{u:.8,v:V,sd:1,c:C[1]},{u:1.9,v:V,sd:1,c:C[3]}]};
+ let dt=Math.max(0,Math.min(.25,T-B.last));B.last=T;
+ while(dt>0){const d=Math.min(dt,.05);dt-=d;B.t+=d;const ph=B.t%16,go=ph<7;
+  B.a-=d;B.b-=d;const near=B.cars.filter(c=>c.sd<0).reduce((m,c)=>Math.min(m,c.u),9);
+  if(B.a<=0&&near>GAP+.2){B.cars.push({u:0,v:V,sd:-1,c:C[B.n++%5]});B.a=3+Math.random()*3}
+  if(B.b<=0&&go){B.cars.push({u:END,v:V,sd:1,c:C[B.n++%5]});B.b=2.4+Math.random()*3}
+  B.cars.forEach(c=>{let room=9;if(c.sd<0){B.cars.forEach(o=>{if(o!==c&&o.sd<0&&o.u>c.u)room=Math.min(room,o.u-c.u-GAP)});if(!go&&c.u<=STOP+.01)room=Math.min(room,STOP-c.u)}
+   const want=Math.max(0,Math.min(V,room*1.1));c.v+=Math.max(-.5*d,Math.min(.22*d,want-c.v));if(want<c.v)c.v=Math.max(want,c.v-.5*d);if(room<=.004)c.v=0;c.u-=c.sd*c.v*d});
+  B.cars=B.cars.filter(c=>c.sd<0?c.u<END:c.u>0)}
+ return B}
 /* the moving parts: cars, traffic lights, lamps, glowing glass */
 function balcLife(t){const VX=BVX,VY=BVY;
- /* cars on Main Street: headlights come toward us on the left, tail lights head away on the right, then cross the junction and pass below */
- const L=[];for(let i=0;i<3;i++){const u=((t*.07)+i/3)%1;L.push([1/(8-7.35*u),-1,i])}for(let i=0;i<3;i++){const u=((t*.06)+i/3+.17)%1;L.push([1/(.65+7.35*u),1,i])}
- L.sort((a,b)=>a[0]-b[0]).forEach(([k,sd,i])=>{const x=Math.round(VX+sd*4.4*k),y=Math.round(VY+30*k);if(y>118||k<.13)return;const w=Math.max(2,Math.round(6*k)),h=Math.max(1,Math.round(4.5*k)),x0=x-(w>>1),c=['#4a5a7a','#7a3a42','#5a5a66'][i];
-  if(k>.3){r(x0,y-h,w,h,c);r(x0+1,y-h-Math.round(1.6*k),w-2,Math.max(1,Math.round(2*k)),'#1a1a2a');r(x0,y-1,w,1,'#14141e')}
-  const ly=y-Math.max(1,Math.round(2.2*k)),lc=sd<0?'#fff6d0':'#ff4a3a';r(x0,ly,1,1,lc);r(x0+w-1,ly,1,1,lc);
-  cx.globalCompositeOperation='lighter';if(sd<0){disc(x,ly,Math.max(1,Math.round(4*k)),'#ffe8a0',.12);if(k>.4)ell(x,y+2,Math.round(4*k),1,'#ffe8a0',.1)}else disc(x,ly,Math.max(1,Math.round(3*k)),'#ff4a3a',.12);cx.globalCompositeOperation='source-over'});
+ /* traffic: cars grow out of the distance, wait at the red, then cross the junction and slide out of sight under the balcony; others come out from under it and shrink away */
+ const B=balcTraffic(),ph=B.t%16;
+ B.cars.slice().sort((a,b)=>a.u-b.u).forEach(({u,sd,c})=>{const k=.13*Math.exp(u),x=Math.round(VX+sd*4.4*k),y=Math.round(VY+30*k),w=Math.max(2,Math.round(6*k)),h=Math.max(1,Math.round(3.6*k)),x0=x-(w>>1),al=Math.max(0,Math.min(1,u/.35)),q=Math.max(1,Math.round(1.1*k));cx.globalAlpha=al;
+  if(k>.24){const rh=Math.max(1,Math.round(2.4*k)),in1=Math.max(k>.5?1:0,Math.round(.7*k));r(x0,y-h,w,h,c);r(x0+in1,y-h-rh,w-in1*2,rh,sh(c,.85));if(k>.45)r(x0+in1+(k>1?1:0),y-h-rh+1,w-in1*2-(k>1?2:0),Math.max(1,rh-1),'#1c2236');r(x0,y-h,w,1,sh(c,1.25));if(k>.6){r(x0,y-1,q,1,'#0c0c14');r(x0+w-q,y-1,q,1,'#0c0c14')}if(k>1)r(x0+q+1,y-Math.round(h*.45),w-q*2-2,1,sh(c,.6))}
+  const ly=y-Math.max(1,Math.round(2.1*k)),lc=sd<0?'#fff6d0':'#ff4a3a';r(x0,ly,q,q,lc);r(x0+w-q,ly,q,q,lc);
+  cx.globalCompositeOperation='lighter';if(sd<0){ell(x,y+1,Math.round(4*k)+1,1,'#ffe8a0',.1*al);ell(x,ly,Math.round(4*k)+1,Math.max(1,Math.round(2*k)),'#ffe8a0',.1*al)}else ell(x,ly,Math.round(3.4*k)+1,Math.max(1,Math.round(1.6*k)),'#ff4a3a',.1*al);cx.globalCompositeOperation='source-over';cx.globalAlpha=1});
  /* street lamps marching away down both sidewalks */
  [.3,.42,.6,.86].forEach(k=>[-1,1].forEach(sd=>{const x=Math.round(VX+sd*10.8*k),y=Math.round(VY+30*k),h=Math.round(13*k);r(x,y-h,1,h,'#16141f');r(x,y-h-1,1,1,'#fff0c0');cx.globalCompositeOperation='lighter';disc(x,y-h-1,Math.max(1,Math.round(4*k)),'#ffd890',.16);cx.globalCompositeOperation='source-over'}));
  /* the light at the corner */
- {const q=t%12,g=q<6?2:q<7.5?1:0;[[51,96],[73,96]].forEach(([x,y])=>{r(x,y-13,1,13,'#16141f');r(x-1,y-17,3,6,'#1a1a24');['#ff4a3a','#ffc040','#4ae08a'].forEach((c,j)=>{r(x,y-16+j*2,1,1,j===g?c:'#33303e');if(j===g){cx.globalCompositeOperation='lighter';disc(x,y-16+j*2,2,c,.18);cx.globalCompositeOperation='source-over'}})})}
+ {const g=ph<8?2:ph<9.5?1:0;[[51,96],[73,96]].forEach(([x,y])=>{r(x,y-13,1,13,'#16141f');r(x-1,y-17,3,6,'#1a1a24');['#ff4a3a','#ffc040','#4ae08a'].forEach((c,j)=>{r(x,y-16+j*2,1,1,j===g?c:'#33303e');if(j===g){cx.globalCompositeOperation='lighter';disc(x,y-16+j*2,2,c,.18);cx.globalCompositeOperation='source-over'}})})}
  /* lamps along the near street */
  [-4,80].forEach(x=>{r(x,84,1,14,'#16141f');r(x-1,83,3,1,'#16141f');r(x-1,81,3,2,'#fff0c0');cx.globalCompositeOperation='lighter';disc(x,82,5,'#ffd890',.14);cx.globalCompositeOperation='source-over'});
  /* the church glows: stained glass breathing, the belfry, the open doors, floodlights on the stone */
  cx.globalCompositeOperation='lighter';const g=.5+.5*Math.sin(t*1.1);disc(24,63,9,'#8a9aff',.05+.04*g);disc(24,63,5,'#ffd890',.08+.05*g);disc(10,57,6,'#ffd890',.13);ell(24,88,9,7,'#ffd890',.13);ell(24,97,11,3,'#ffd890',.12);
  for(let y=78;y<94;y+=2){cx.globalAlpha=.03+(y-78)*.004;r(4,y,33,2,'#ffc880')}cx.globalAlpha=1;disc(10,23,4,'#ffe8b0',.1);cx.globalCompositeOperation='source-over';
- /* now and then a car goes by between the hotel and the church */
- {const q=(t%13)/6;if(q<1){const x=Math.round(-26+q*124);r(x,106,14,5,'#6a4a7a');r(x+3,103,8,3,'#1e1e30');r(x+3,103,8,1,'#86649a');r(x+7,103,1,3,'#6a4a7a');r(x+2,110,3,2,'#0e0e16');r(x+10,110,3,2,'#0e0e16');r(x+13,107,1,2,'#fff6d0');r(x,107,1,2,'#ff4a3a');cx.globalCompositeOperation='lighter';ell(x+19,111,5,1,'#ffe8a0',.12);cx.globalCompositeOperation='source-over'}}}
+ /* while Main Street waits, a car goes by between the hotel and the church */
+ if(ph>11.2&&ph<15.6){{const x=Math.round(-26+(ph-11.2)/4.4*124);r(x,106,14,5,'#6a4a7a');r(x+3,103,8,3,'#1e1e30');r(x+3,103,8,1,'#86649a');r(x+7,103,1,3,'#6a4a7a');r(x+2,110,3,2,'#0e0e16');r(x+10,110,3,2,'#0e0e16');r(x+13,107,1,2,'#fff6d0');r(x,107,1,2,'#ff4a3a');cx.globalCompositeOperation='lighter';ell(x+19,111,5,1,'#ffe8a0',.12);cx.globalCompositeOperation='source-over'}}}
 function vBalc8(t){const bh=c8.bh||0;if(bh&&!c8.bT)c8.bT=T;const zt=c8.bT?Math.min(1,(T-c8.bT)/14):0,z=1+zt*zt*(3-2*zt)*.14;
  cx.save();if(z>1.001)PZ={sx:82-82/z,sy:256-256/z,sw:160/z,sh:288/z};
  for(let y=0;y<96;y+=2){const k=y/96;r(-8,y,96,2,`rgb(${Math.round(12+k*44)},${Math.round(12+k*22)},${Math.round(40+k*46)})`)}
