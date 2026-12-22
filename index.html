@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.6</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.7</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -9465,11 +9465,11 @@ function vTasting(t){const B=c8.tb||{dishes:[],show:0,box:0,w:'watch',pos:-3,ht:
  /* floor */
  r(0,176,160,24,'#a87a4a');for(let y=180;y<200;y+=6)r(0,y,160,1,'#946a3e');
  /* waiter */
- const wd=B.w==='watch'?'l':B.w==='warn'?'d':'u';spriteAt(waiter,138,180,3,t,wd);if(B.w==='warn'&&Math.floor(T*8)%2)txt('!',137,110,'#e0302a',2);
+ const wd=B.end?'d':B.w==='watch'?'l':B.w==='warn'?'d':'u';/* once the trays are done he faces them to talk */spriteAt(waiter,138,180,3,t,wd);if(!B.end&&B.w==='warn'&&Math.floor(T*8)%2)txt('!',137,110,'#e0302a',2);
  if(B.w==='watch'&&(B.sus||0)>.6){r(124,124,1,1,'#3a2a1a')}
  /* chairs + couple */
  [58,102].forEach(x=>{r(x-13,128,26,60,'#6a3a1e');r(x-11,130,22,4,'#8a5a32');r(x-13,126,26,3,'#8a5a32')});
- const ch=B.chew>0&&Math.floor(T*10)%2,hd=B.hd>0?2:0,look=B.w==='warn'?'r':'d';
+ const ch=B.chew>0&&Math.floor(T*10)%2,hd=B.hd>0?2:0,look=!B.end&&B.w==='warn'?'r':'d';
  spriteAt(abi,58,208+(ch?1:0)+hd,4,t,look);spriteAt(hunter,102,208+(ch?0:1)+hd,4,t,look);
  if((B.full||0)>.7&&Math.floor(T*3)%2){r(44,150,2,3,'#9ad0f0');r(116,148,2,3,'#9ad0f0')}
  /* table */
@@ -9487,7 +9487,7 @@ function vTasting(t){const B=c8.tb||{dishes:[],show:0,box:0,w:'watch',pos:-3,ht:
     return}
    drawTray(i,x,y,i===B.cur?B.bt||0:0,false,t)});
   /* the growing stack of finished plates, off to the side */
-  const np=B.dishes.filter((d,i)=>d&&B.t-(d===2?(B.et||{})[i]:B.ht[i])>1.05).length;for(let j=0;j<np;j++){const py=244-j*2;ell(34,py+1,13,2,'#8a909c');ell(34,py,13,2,'#e2e6ee');r(23,py,22,1,'#c8ccd6')}if(np){ell(34,244-(np-1)*2,9,1,'#f4f6fa');if(np>=10)txt(String(np),28,236-(np-1)*2,'#8a6a5a',1)}
+  const np=B.dishes.filter((d,i)=>d&&B.t-(d===2?(B.et||{})[i]:B.ht[i])>1.05).length;for(let j=0;j<np;j++){const py=244-j*2;ell(34,py+1,13,2,'#8a909c');ell(34,py,13,2,'#e2e6ee');r(23,py,22,1,'#c8ccd6')}if(np){ell(34,244-(np-1)*2,9,1,'#f4f6fa');if(np>=10){const ny=236-(np-1)*2;txt(String(np),28,ny,ny<184?'#fff6e0':'#8a6a5a',1)}}
   cx.restore()}
  r(0,248,160,40,'#ece6da');r(0,248,160,2,'#fff');for(let x=6;x<160;x+=10)r(x,250,1,38,'#ddd6c8');
  /* Abigail's purse, getting fuller */
@@ -9513,12 +9513,12 @@ function tbUpdate(dt){const B=c8.tb;if(!B)return;if(B.show){B.dt+=dt;if(B.lock>0
  if(B.wt<=0){if(B.w==='watch'){B.w='away';B.wt=1.3+Math.random()*1.4}else if(B.w==='away'){B.w='warn';B.wt=.55}else{B.w='watch';B.wt=1.4+Math.random()*1.6}}
  waiter.dir=B.w==='watch'?'l':B.w==='warn'?'d':'u';if(B.w==='watch')B.sus=Math.min(1,B.sus+dt*.1);
  if(B.sus>=1){B.sus=.4;B.caught++;sfx('buzz');bark([{n:'Waiter',t:['Is... everything alright with the food?','You have barely touched the '+FOODS[B.cur%12].toLowerCase()+'.','Should I tell the chef you hate it?'][B.caught%3]}])}
- if(B.cur>=30||B.t>60){mode='c8';setHud('');after(.8,tbEnd)}}
+ if(B.cur>=30||B.t>60){mode='c8';B.end=1;waiter.dir='d';setHud('');after(.8,tbEnd)}}
 function tbNext(B){B.cur++;B.bt=0;sfx('step')}
 function tbTap(sx){const B=c8.tb;if(B.cur>=30||B.lock>0)return;if(sx<80){if(B.full>=1){c8Msg('TOO FULL!');sfx('miss');return}B.full=Math.min(1,B.full+.07);B.chew=.4;sfx('bite');if(B.w==='watch')B.sus=Math.max(0,B.sus-.16);
   B.bt++;if(B.bt>=3){B.dishes[B.cur]=2;(B.et||(B.et={}))[B.cur]=B.t;B.eat++;B.lock=.3;tbNext(B)}}
  else{if(B.w==='watch'){B.sus=Math.min(1,B.sus+.3);c8Msg('HE SAW THAT!');sfx('alert');return}B.dishes[B.cur]=1;B.ht[B.cur]=B.t;B.hold=.34;B.lock=.62;B.box++;B.hd=.3;sfx('box');tbNext(B);if(B.box%5==0)c8Msg(['SNEAKY!','SMOOTH!','STEALTHY!'][B.box/5%3|0],.8)}}
-function tbEnd(){const B=c8.tb;say([{n:'',t:'Trays eaten: '+B.eat+'. Trays smuggled into to-go boxes: '+B.box+'. Awkward moments: '+B.caught+'.'},{n:'Waiter',t:'Wow! You two really cleaned your plates!'},
+function tbEnd(){const B=c8.tb;B.end=1;waiter.dir='d';say([{n:'',t:'Trays eaten: '+B.eat+'. Trays smuggled into to-go boxes: '+B.box+'. Awkward moments: '+B.caught+'.'},{n:'Waiter',t:'Wow! You two really cleaned your plates!'},
  {n:'Hunter',t:'(clutching a purse full of to-go boxes) It was all SO good.'},{n:'Abigail',t:'We’ll... definitely be thinking about it later.'},{n:'',t:'They ate leftovers for a week.'}],()=>c6Card('Next stop: the bakery.',2.2,c8Bakery))}
 const baker=mk('hunter',60,84,{n:'Baker',skin:'#f1c9a0',hair:'#3a2a1a',hl:0,eye:'#3a2a1a',top:'#f4f4f8',stripe:0,collar:0,pants:'#3a3a4a',shoe:'#111',cap:'#ffffff',dir:'d'});
 const florist=mk('morgan',40,84,{n:'Florist',skin:'#c98e62',hair:'#2a1a12',hl:2,eye:'#2a1a12',top:'#5a8a5a',apron:1,pants:'#3a3a4a',shoe:'#111',dir:'d'});
