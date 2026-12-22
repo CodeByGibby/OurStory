@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.10</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.11</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -9901,27 +9901,88 @@ function c8Balcony(){try{songStop(2)}catch(e){}c8.rec=0;c8Extra.forEach(p=>{cons
   ()=>{c8.bh=2;sfx('kiss');phAfter('mrmrs',4,()=>{fadeTo(()=>{setLoc('newsbg');card('<span style="color:#ffd86b;font-size:1.2em">May 22, 2021</span><br><br><span style="color:#ff9ccb;font-size:1.3em">Mr. &amp; Mrs. Hughes</span><br><br>♥')},3.6);
    after(5.4,()=>{$('card').style.opacity=0;save.set(8);hunter.hold=null;c6Dress();Object.assign(abi,{gown:0,veil:0,tears:0});hunter.tears=0;Object.assign(morgan,{gown:0});
     showEnd('CHAPTER 8<br>THE WEDDING','♥ Complete ♥<br><br><small>Progress saved ✓</small>','<button onclick="startEp()">Epilogue ▶</button>')})})}))}
+/* the view from the balcony: the church they were married in, right across the street, and Main Street running off through downtown.
+   Everything on Main Street hangs off one vanishing point (62,64): k is nearness, 1 = the corner by the church. */
+const BVX=62,BVY=64;
+function balcTown(){cx.translate(8,-18);const VX=BVX,VY=BVY;
+ /* dark treetops at the edge of town */
+ for(let x=-8;x<88;x++){const h=Math.round(3+Math.sin(x*.7)*1.2+((x*13)%3)*.6);r(x,VY+4-h,1,h+2,'#171630')}
+ r(-8,VY+3,96,60,'#1d1c30');
+ /* Main Street: sidewalks, then asphalt, widening toward us */
+ for(let y=VY+2;y<98;y++){const k=(y-VY)/30,w=Math.round(9*k),q=Math.round(12.5*k);r(VX-q,y,q*2+1,1,'#5a5468');r(VX-w,y,w*2+1,1,'#2e2c3c');if(y>VY+5&&Math.floor(60/(y-VY)*3)%2)r(VX,y,1,1,'#c8a040')}
+ /* a block of storefronts either side: near k, far k, height at k=1, wall, trim */
+ const row=(sd,L)=>L.forEach(([k0,k1,H,c,c2,aw],bi)=>{const x0=Math.round(VX+sd*12.5*k0),x1=Math.round(VX+sd*12.5*k1);
+  for(let x=x1;sd<0?x>=x0:x<=x0;x+=sd){const k=Math.abs(x-VX)/12.5;if(k<.12)continue;const by=Math.round(VY+30*k),h=Math.round(H*k);r(x,by-h,1,h,c);r(x,by-h,1,1,c2);
+   const sf=Math.max(1,Math.round(7*k)),col=Math.abs(x-x0);r(x,by-sf,1,sf,col%4===3?c:'#ffcf80');if(k>.45){r(x,by-sf-1,1,Math.max(1,Math.round(1.6*k)),aw);r(x,by-1,1,1,'#7a5a3a')}
+   if(col%3===1&&k>.3)for(let fl=1;fl*9+3<H;fl++){const wy=by-Math.round((fl*9+4)*k);r(x,wy,1,Math.max(1,Math.round(3*k)),(x*7+fl*3+bi)%4?'#ffd890':'#2a2740')}}});
+ row(-1,[[.42,.3,30,'#4a3a40','#6a5058','#7a3a3a'],[.56,.42,24,'#6a3e38','#8a584a','#3a6a5a'],[.78,.56,29,'#54424c','#76606a','#a04848']]);
+ row(1,[[.36,.24,28,'#43364a','#605068','#3a5a7a'],[.52,.36,34,'#6e4038','#8e5c4c','#a04848'],[.74,.52,25,'#7a5a48','#9a765e','#3a6a5a'],[1,.74,32,'#5c3630','#80503e','#c08a3a']]);
+ /* the corner building's front, facing us */
+ r(75,58,14,36,'#6a4036');r(75,58,14,1,'#a06a54');r(75,59,14,1,'#4a2a26');for(let y=61;y<94;y+=2)for(let x=75+(y>>1)%2*2;x<88;x+=4)r(x,y,1,1,'#5e362e');
+ for(let f=0;f<2;f++)for(let k=0;k<3;k++){const x=77+k*4,y=63+f*9;r(x,y,2,5,(k+f)%3===1?'#2a2740':'#ffd890');r(x,y+5,2,1,'#a87a62');r(x,y-1,2,1,'#a87a62')}
+ r(75,81,14,13,'#3a2a2a');r(76,84,5,9,'#ffdc98');r(82,84,6,9,'#ffcf80');r(78,87,1,6,'#d09a58');r(75,81,14,3,'#a04848');for(let x=76;x<88;x+=2)r(x,81,1,3,'#e8d8c8');
+ /* the church, limestone, lit from below */
+ const st='#a89a86',sd='#8a7c6c',hi='#c8baa2',dk='#5e5248',rf='#3a3448';
+ /* side aisle, with its row of stained glass */
+ r(32,76,13,18,sd);r(32,75,13,1,hi);for(let y=68;y<76;y++)r(32,y,Math.round(9+(y-68)*.55),1,(y%2)?rf:'#443d54');
+ /* the front gable */
+ for(let y=52;y<66;y++){const w=Math.round((y-52)*.86);r(24-w,y,w*2+1,1,st);r(24-w-1,y,2,1,hi);r(24+w,y,2,1,dk)}
+ r(12,66,25,28,st);r(12,66,1,28,hi);r(36,66,1,28,dk);for(let y=68;y<94;y+=4)for(let x=13+((y>>2)%2)*3;x<36;x+=6)r(x,y,4,1,'#9c8e7a');
+ /* bell tower and spire */
+ for(let y=28;y<48;y++){const w=Math.round((y-28)*.25);r(10-w,y,w*2+1,1,rf);r(10-w,y,1,1,'#5a5270')}
+ r(4,48,13,46,st);r(4,48,1,46,hi);r(16,48,1,46,dk);r(3,47,15,2,hi);r(3,49,15,1,dk);r(3,64,15,1,hi);r(3,65,15,1,dk);for(let y=68;y<94;y+=4)for(let x=5+((y>>2)%2)*3;x<15;x+=5)r(x,y,3,1,'#9c8e7a');
+ r(7,52,7,10,dk);r(8,51,5,1,dk);r(8,53,5,9,'#ffd890');r(10,53,1,9,'#c89a58');r(8,57,5,1,'#c89a58');
+ r(10,21,1,7,'#ffe8b0');r(8,23,5,1,'#ffe8b0');
+ /* tall lancet in the tower */r(9,69,3,1,dk);r(8,70,5,12,dk);[['#3a6ac8',70],['#c83a3a',73],['#e0b84a',76],['#3aa86a',79]].forEach(([c,y])=>r(9,y,3,3,c));
+ /* rose window */
+ disc(24,63,6,dk,1);disc(24,63,5,'#3a4a9a',1);[[0,-4],[3,-3],[4,0],[3,3],[0,4],[-3,3],[-4,0],[-3,-3]].forEach(([a,b],i)=>r(24+a,63+b,1,1,['#e0b84a','#e07a3a','#c83a3a','#ff9ccb'][i%4]));r(23,62,3,3,'#e0b84a');r(24,63,1,1,'#fff6d8');[[-2,-2],[2,-2],[-2,2],[2,2]].forEach(([a,b])=>r(24+a,63+b,1,1,'#3aa86a'));
+ /* lancets either side of the doors */
+ [15,31].forEach((x,i)=>{r(x,75,3,1,dk);r(x-1,76,5,12,dk);[['#9a4ac8','#c83a3a'],['#e0b84a','#3aa86a'],['#3a6ac8','#e07a3a']].forEach((c,j)=>r(x,76+j*4,3,3,c[i]))});
+ [38,42].forEach((x,i)=>{r(x-1,80,3,9,dk);r(x,79,1,1,dk);[['#c83a3a','#3a6ac8'],['#e0b84a','#9a4ac8'],['#3aa86a','#e0b84a']].forEach((c,j)=>r(x-1,80+j*3,2,2,c[i]))});
+ /* doors standing open, light spilling down the steps, pink flowers left from today */
+ r(20,76,9,1,hi);r(19,77,11,15,hi);r(20,78,9,14,dk);r(21,77,7,1,dk);r(21,79,7,13,'#ffe0a0');r(22,80,5,12,'#fff0c8');r(20,79,1,13,'#6a3a22');r(28,79,1,13,'#6a3a22');
+ [[18,91],[30,91],[18,88],[30,88],[19,79],[29,79],[21,76],[27,76],[24,75]].forEach(([x,y],i)=>{r(x,y,2,2,i%2?'#ff7eb6':'#ff9ccb');r(x,y,1,1,'#ffd0e4')});
+ r(17,92,15,1,'#d8cab2');r(16,93,17,1,'#b8aa94');r(15,94,19,1,'#d8cab2');r(14,95,21,1,'#a89a86');
+ /* church lawn, hedge and a tree at the corner */
+ r(-8,92,12,3,'#22342e');r(34,93,12,2,'#22342e');for(let x=-8;x<3;x+=2)r(x,91,1,1,'#2e4a3a');for(let x=36;x<46;x+=2)r(x,92,1,1,'#2e4a3a');r(45,87,1,7,'#3a2a22');disc(45,83,4,'#1e3a30',1);disc(44,82,2,'#28503c',1);[[43,81],[46,83],[44,85],[47,81],[42,84]].forEach(([x,y])=>r(x,y,1,1,'#ffe0a0'));disc(-2,82,6,'#1e3a30',1);disc(-3,80,3,'#28503c',1);r(-2,87,1,6,'#3a2a22');
+ /* the street between the church and the hotel */
+ r(-8,96,96,3,'#5e586c');r(-8,96,96,1,'#7a7488');r(-8,98,96,1,'#3e3a4c');r(53,96,19,3,'#2e2c3c');r(-8,99,96,17,'#2e2c3c');
+ for(let x=-6;x<88;x+=8)r(x,107,4,1,'#c8a040');for(let x=54;x<71;x+=3)r(x,99,2,3,'#c8c4d0');
+}
+/* the moving parts: cars, traffic lights, lamps, glowing glass */
+function balcLife(t){const VX=BVX,VY=BVY;
+ /* cars on Main Street: headlights come toward us on the left, tail lights head away on the right, then cross the junction and pass below */
+ const L=[];for(let i=0;i<3;i++){const u=((t*.07)+i/3)%1;L.push([1/(8-7.35*u),-1,i])}for(let i=0;i<3;i++){const u=((t*.06)+i/3+.17)%1;L.push([1/(.65+7.35*u),1,i])}
+ L.sort((a,b)=>a[0]-b[0]).forEach(([k,sd,i])=>{const x=Math.round(VX+sd*4.4*k),y=Math.round(VY+30*k);if(y>118||k<.13)return;const w=Math.max(2,Math.round(6*k)),h=Math.max(1,Math.round(4.5*k)),x0=x-(w>>1),c=['#4a5a7a','#7a3a42','#5a5a66'][i];
+  if(k>.3){r(x0,y-h,w,h,c);r(x0+1,y-h-Math.round(1.6*k),w-2,Math.max(1,Math.round(2*k)),'#1a1a2a');r(x0,y-1,w,1,'#14141e')}
+  const ly=y-Math.max(1,Math.round(2.2*k)),lc=sd<0?'#fff6d0':'#ff4a3a';r(x0,ly,1,1,lc);r(x0+w-1,ly,1,1,lc);
+  cx.globalCompositeOperation='lighter';if(sd<0){disc(x,ly,Math.max(1,Math.round(4*k)),'#ffe8a0',.12);if(k>.4)ell(x,y+2,Math.round(4*k),1,'#ffe8a0',.1)}else disc(x,ly,Math.max(1,Math.round(3*k)),'#ff4a3a',.12);cx.globalCompositeOperation='source-over'});
+ /* street lamps marching away down both sidewalks */
+ [.3,.42,.6,.86].forEach(k=>[-1,1].forEach(sd=>{const x=Math.round(VX+sd*10.8*k),y=Math.round(VY+30*k),h=Math.round(13*k);r(x,y-h,1,h,'#16141f');r(x,y-h-1,1,1,'#fff0c0');cx.globalCompositeOperation='lighter';disc(x,y-h-1,Math.max(1,Math.round(4*k)),'#ffd890',.16);cx.globalCompositeOperation='source-over'}));
+ /* the light at the corner */
+ {const q=t%12,g=q<6?2:q<7.5?1:0;[[51,96],[73,96]].forEach(([x,y])=>{r(x,y-13,1,13,'#16141f');r(x-1,y-17,3,6,'#1a1a24');['#ff4a3a','#ffc040','#4ae08a'].forEach((c,j)=>{r(x,y-16+j*2,1,1,j===g?c:'#33303e');if(j===g){cx.globalCompositeOperation='lighter';disc(x,y-16+j*2,2,c,.18);cx.globalCompositeOperation='source-over'}})})}
+ /* lamps along the near street */
+ [-4,80].forEach(x=>{r(x,84,1,14,'#16141f');r(x-1,83,3,1,'#16141f');r(x-1,81,3,2,'#fff0c0');cx.globalCompositeOperation='lighter';disc(x,82,5,'#ffd890',.14);cx.globalCompositeOperation='source-over'});
+ /* the church glows: stained glass breathing, the belfry, the open doors, floodlights on the stone */
+ cx.globalCompositeOperation='lighter';const g=.5+.5*Math.sin(t*1.1);disc(24,63,9,'#8a9aff',.05+.04*g);disc(24,63,5,'#ffd890',.08+.05*g);disc(10,57,6,'#ffd890',.13);ell(24,88,9,7,'#ffd890',.13);ell(24,97,11,3,'#ffd890',.12);
+ for(let y=78;y<94;y+=2){cx.globalAlpha=.03+(y-78)*.004;r(4,y,33,2,'#ffc880')}cx.globalAlpha=1;disc(10,23,4,'#ffe8b0',.1);cx.globalCompositeOperation='source-over';
+ /* now and then a car goes by between the hotel and the church */
+ {const q=(t%13)/6;if(q<1){const x=Math.round(-26+q*124);r(x,106,14,5,'#6a4a7a');r(x+3,103,8,3,'#1e1e30');r(x+3,103,8,1,'#86649a');r(x+7,103,1,3,'#6a4a7a');r(x+2,110,3,2,'#0e0e16');r(x+10,110,3,2,'#0e0e16');r(x+13,107,1,2,'#fff6d0');r(x,107,1,2,'#ff4a3a');cx.globalCompositeOperation='lighter';ell(x+19,111,5,1,'#ffe8a0',.12);cx.globalCompositeOperation='source-over'}}}
 function vBalc8(t){const bh=c8.bh||0;if(bh&&!c8.bT)c8.bT=T;const zt=c8.bT?Math.min(1,(T-c8.bT)/14):0,z=1+zt*zt*(3-2*zt)*.14;
  cx.save();if(z>1.001)PZ={sx:82-82/z,sy:256-256/z,sw:160/z,sh:288/z};
  for(let y=0;y<96;y+=2){const k=y/96;r(-8,y,96,2,`rgb(${Math.round(12+k*44)},${Math.round(12+k*22)},${Math.round(40+k*46)})`)}
- cx.globalAlpha=.07;for(let i=0;i<5;i++)ell(16+i*14,34+((i*7)%9),18,3,i%2?'#8a6aa8':'#6a8ab8',1);cx.globalAlpha=1;
+ for(let i=0;i<5;i++)ell(16+i*14,34+((i*7)%9),18,3,i%2?'#8a6aa8':'#6a8ab8',.09);
  for(let i=0;i<60;i++){const s2=stars[i%stars.length];cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.3+s2.p+i));r((s2.x+i*7)%80,(s2.y+i*3)%72,1,1,i%9?'#ffffff':'#ffe8b0');cx.globalAlpha=1}
  cx.globalCompositeOperation='lighter';disc(64,16,16,'#fff6d8',.06);disc(64,16,10,'#fff6d8',.08);cx.globalCompositeOperation='source-over';disc(64,16,6,'#fff6d8',1);disc(62,14,2,'#e8e0c0',1);disc(66,18,1,'#e8e0c0',1);
  {const sh=(t%9)/1.1;if(sh<1){const x=Math.round(6+sh*46),y=Math.round(6+sh*16);for(let i=0;i<8;i++){cx.globalAlpha=(1-i/8)*(1-sh*.6);r(x-i*2,y-i,2,1,'#ffffff');cx.globalAlpha=1}}}
  /* fireworks: heart bursts */
  if(bh>=1){for(let f=0;f<3;f++){const per=2.4,ph=(t+f*.8)%per,id=Math.floor((t+f*.8)/per)+f*17;if(ph>1.6)continue;const fx=14+((id*29)%52),fy=18+((id*13)%22),col=['#ff5f9e','#ffd86b','#9ad8ff','#ff9ccb'][id%4];
   if(ph<.35){const yy=Math.round(92-(92-fy)*(ph/.35));r(fx,yy,1,2,'#ffe8b0')}else{const u=(ph-.35)/1.25,R=2+u*9;cx.globalAlpha=Math.max(0,1-u);for(let a=0;a<6.28;a+=.26){const hx=16*Math.pow(Math.sin(a),3),hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));r(Math.round(fx+hx/16*R),Math.round(fy+hy/16*R+u*u*4),1,1,col)}cx.globalAlpha=1;if(u<.15){cx.globalCompositeOperation='lighter';disc(fx,fy,4,col,.25);cx.globalCompositeOperation='source-over'}}}}
- /* far skyline */
- for(let x=-8;x<88;x++){const h=Math.round(14+Math.sin(x*.5)*3+((x*13)%6));r(x,90-h,1,h,'#1c1a34')}
- [[-6,8,26],[4,6,20],[12,9,30],[26,7,18],[50,8,26],[60,7,20],[70,10,28],[82,6,22]].forEach(([x,w,h],i)=>{r(x,90-h,w,h,'#26223e');r(x,90-h,w,1,'#34304e');for(let yy=90-h+2;yy<88;yy+=3)for(let xx=x+1;xx<x+w-1;xx+=2)if(((xx*7+yy*5+i)%6)<2){const tw=((xx*3+yy+Math.floor(t*.5))%23)===0;r(xx,yy,1,1,tw?'#3a3450':'#ffd890')}});
- r(36,58,8,32,'#2a2440');tri(40,44,58,.35,'#2a2440');r(39,42,2,3,'#ffd890');r(38,43,4,1,'#ffd890');r(38,70,4,6,'#ffd890');disc(40,73,7,'#ffd890',.14);r(39,60,2,4,'#ffd890');
- /* river with moon reflection */
- r(-8,90,96,6,'#1e2850');for(let y=91;y<96;y+=2)for(let x=((y+Math.floor(t*2))%5);x<80;x+=7)r(x,y,3,1,'#2c3a6a');for(let y=90;y<96;y++){cx.globalAlpha=.5;r(62+Math.round(Math.sin(t*3+y)*1.5),y,4,1,'#fff6d8');cx.globalAlpha=1}
- for(let i=0;i<14;i++){const x=(i*11+3)%80;r(x,89,1,1,'#ffe8b0')}
- /* sky lanterns */
+ /* sky lanterns, rising from somewhere behind downtown */
  for(let i=0;i<7;i++){const k=((t*.035)+i*.143)%1,x=Math.round(6+((i*23)%70)+Math.sin(t*.8+i)*3),y=Math.round(98-k*90);if(y>94)continue;cx.globalAlpha=Math.min(1,(1-k)*2.2);disc(x,y,3,'#ffb050',.25);r(x-1,y-1,3,3,'#ff9a3a');r(x,y-1,1,1,'#ffe0a0');r(x-1,y+2,3,1,'#c86a2a');cx.globalAlpha=1}
+ cx.drawImage(bgC('balcTown',96,100,balcTown),-8,18);balcLife(t);
  /* balcony floor + string lights */
- r(-8,96,96,48,'#4e4052');for(let y=98;y<144;y+=6)for(let x=((y/6)%2)*6-6;x<88;x+=12)r(x,y,6,6,'#5a4a60');cx.globalAlpha=.18;r(28,112,28,32,'#ffd890');cx.globalAlpha=1;
+ r(-8,116,96,28,'#4e4052');for(let y=116;y<144;y+=6)for(let x=(((y-116)/6)%2)*6-6;x<88;x+=12)r(x,y,6,6,'#5a4a60');cx.globalAlpha=.18;r(28,118,28,26,'#ffd890');cx.globalAlpha=1;
  for(let i=0;i<44;i++){const x=-2+i*2,y=4+Math.round(Math.sin(i/44*Math.PI)*5);r(x,y,1,1,'#3a2a2a');if(i%3==1){const g=.55+.45*Math.sin(t*2+i);cx.globalAlpha=g;r(x,y+1,2,2,DF[(i/3|0)%4]);cx.globalCompositeOperation='lighter';disc(x+1,y+2,3,DF[(i/3|0)%4],.12*g);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}}
  /* railing */
  r(-8,100,96,2,'#1a1a22');r(-8,100,96,1,'#4a4a56');for(let x=2;x<80;x+=6){r(x,102,1,14,'#1a1a22');disc(x,106,1,'#2a2a34',1)}r(-8,115,96,2,'#1a1a22');
