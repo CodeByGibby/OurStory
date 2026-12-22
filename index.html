@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.15</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.16</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -10432,10 +10432,24 @@ function vEpStudio(t){
  // music notes
  if(ep.notes){for(let i=0;i<4;i++){const k=((T-ep.notes)*.8+i/4)%1,x=Math.round(40+Math.sin(k*6+i)*8+i*3),y=Math.round(92-k*50);cx.globalAlpha=1-k;r(x,y,1,4,'#2a2a34');r(x-2,y+3,2,2,'#2a2a34');r(x+1,y,2,1,'#2a2a34');cx.globalAlpha=1}}
  // album cover reveal
- if(ep.cover){const k=Math.min(1,(T-ep.cover)/.5),e=1-Math.pow(1-k,3),sz=Math.round(44*e),x0=40-(sz>>1),y0=34-(sz>>1);if(sz>4){r(x0-1,y0-1,sz+2,sz+2,'#2a1a14');cx.save();cx.beginPath();cx.rect(x0,y0,sz,sz);cx.clip();cx.translate(x0,y0);cx.scale(sz/44,sz/44);
-   r(0,0,44,44,'#fbe8c8');for(let y=0;y<44;y+=4)r(0,y,44,2,'#f6dcb4');r(0,30,44,14,'#4a7ab0');for(let x=0;x<44;x+=4)r(x,30,2,14,'#5a8ac0');
-   ell(14,32,10,4,'#f4f4f8');ell(14,31,6,2,'#fff6c8');disc(13,31,2,'#ffc020',1);r(21,27,7,6,'#d8a060');r(21,27,7,1,'#e8b878');r(24,22,10,8,'#f4f4f8');r(25,23,8,2,'#b07a4a');r(34,24,2,4,'#f4f4f8');for(let i=0;i<3;i++)r(27+i*2,18-(Math.floor(T*3+i)%3),1,2,'#ffffff');
-   txt('ENGLISH',8,3,'#c2417a',1);txt('BREAKFAST',4,10,'#2a1a14',1);heart(38,3,'#ff5f9e',1);cx.restore();cx._c=null}}}
+ if(ep.cover){const k=Math.min(1,(T-ep.cover)/.5),e=1-Math.pow(1-k,3),sz=Math.round(44*e),x0=40-(sz>>1),y0=34-(sz>>1);if(sz>4){r(x0-1,y0-1,sz+2,sz+2,'#2a1a14');cx.drawImage(bgC('ebCover',44,44,ebCover),x0,y0,sz,sz);
+   /* a glint sliding over the jam */if(k>=1){const g=(T-ep.cover)%3.2;if(g<.5){const q=Math.round(g/.5*8);cx.globalAlpha=.75;[0,1,2].forEach(n=>{const u=17+q-n,v=27+n;if(ebHeart(u,v,22,30.2,4.6))r(x0+u,y0+v,1,1,'#ffd0d8')});cx.globalAlpha=1}}}}}
+/* the "English Breakfast" cover: a heart-shaped jam biscuit on duck-egg blue */
+const ebHeart=(x,y,cx0,cy0,R)=>{const a=(x+.5-cx0)/R,b=-(y+.5-cy0)/R,q=a*a+b*b-1;return q*q*q-a*a*b*b*b<0};
+function ebCover(){r(0,0,44,44,'#a8d4dc');r(0,0,44,1,'#c0e2e8');r(0,43,44,1,'#8cbcc6');
+ const X=22,Y=30,R=11.2,C='#e8b468',HI='#f8d898',DK='#c88a40',ED='#a86c2c';
+ for(let y=14;y<44;y++)for(let x=4;x<41;x++){
+  const top=ebHeart(x,y,X,Y,R),bot=ebHeart(x,y-2,X,Y,R),sh0=ebHeart(x-1,y-3,X,Y,R);
+  if(top){const up=!ebHeart(x,y-1,X,Y,R)||!ebHeart(x-1,y,X,Y,R),dn=!ebHeart(x,y+1,X,Y,R)||!ebHeart(x+1,y,X,Y,R);
+   let c=up?HI:dn?DK:C;
+   if(ebHeart(x,y,X,Y+.2,6.1)){c=ED;if(ebHeart(x,y,X,Y+.2,4.9)){c='#d02840';if(!ebHeart(x,y-1,X,Y+.2,4.9))c='#981830';else if(!ebHeart(x,y+1,X,Y+.2,4.9))c='#e84860'}}
+   r(x,y,1,1,c)}
+  else if(bot)r(x,y,1,1,ebHeart(x,y-1,X,Y,R)?'#fff0d8':ED);
+  else if(sh0)r(x,y,1,1,'#80aeb8')}
+ /* little baked-in dimples round the rim, a shine on the jam, and crumbs */
+ [[13,25],[16,21],[28,21],[31,25],[14,30],[30,30],[17,34],[27,34],[22,38]].forEach(([x,y])=>{if(ebHeart(x,y,X,Y,R-1))r(x,y,1,1,DK)});
+ r(19,27,2,1,'#ffb8c4');r(18,28,1,1,'#ffb8c4');[[5,38],[7,40],[36,37],[38,40],[35,41]].forEach(([x,y],i)=>r(x,y,i%2?2:1,1,i%2?C:DK));
+ txt('ENGLISH',8,3,'#c02840',1);txt('BREAKFAST',4,10,'#2a1a14',1)}
 
 function epPeople(t,extra){const L=(ep.ppl||[abi,hunter]).map(p=>({y:p.y,f:()=>person(p,t)}));(extra||[]).forEach(e=>L.push(e));L.sort((a,b)=>a.y-b.y).forEach(e=>e.f())}
 
