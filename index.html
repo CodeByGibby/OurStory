@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.14</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.15</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -3037,7 +3037,7 @@ function hxItems(){const R=hx.room,st=hx.stage,d=hx.day;{const C=c4Items(R)||c5I
   {id:'out',x:56,y:132,w:24,h:12,spot:[70,136],face:'d',label:'KITCHEN',lx:50,ly:138,exit:{to:'kitchen',out:[74,150],spawn:[70,150,'u'],walk:[64,122],fx:-8}}];
  if(R==='dorm2')return [
   {id:'abi',x:abi.x-6,y:abi.y-22,w:12,h:24,spot:[abi.x+10,abi.y+2],face:'l'},
-  {id:'bag',x:34,y:114,w:18,h:10,spot:[44,130],lines:[{n:'Hunter',t:'(Her tennis bag. Three rackets, a hundred grips, and one very lucky headband.)'}]},
+  {id:'bag',x:34,y:114,w:18,h:10,spot:[44,130],lines:[{n:'Hunter',t:'(Her tennis bag. Three racquets, a hundred grips, and one very lucky headband.)'}]},
   {id:'fridge',x:62,y:94,w:14,h:22,spot:[56,120],face:'r',lines:[{n:'Hunter',t:'(The mini fridge. ESPECIALLY the mini fridge.)'}]},
   {id:'photo',x:50,y:56,w:10,h:12,spot:[52,102],lines:[{n:'Hunter',t:'(A photo of her family back home in England. Everybody is squinting in the sun.)'}]},
   {id:'notes',x:58,y:12,w:20,h:24,spot:[57,102],lines:[{n:'Hunter',t:'(Sticky notes from her friends. "Don’t forget us, Texas girl!" "Bring back cowboy boots.")'}]},
@@ -6332,7 +6332,7 @@ function n2Room(oy,who,t){const N=N2||{t:0,i:-1,end:0,sleep:0,call:0,ft:-9},H=wh
  cx.globalAlpha=.06;for(let d=0;d<24;d++)r(wx+2+(H?d*.5:-d*.5),oy+20+d,14,1,'#c8d8ff');cx.globalAlpha=1;
  if(H){ /* Hunter's room: poster, desk */
   r(62,oy+5,12,15,'#3a5a8a');r(63,oy+6,10,13,'#5a7ab0');heart(65,oy+10,'#ff5f9e');
- }else{ /* Abigail's new room: moving boxes + racket */
+ }else{ /* Abigail's new room: moving boxes + racquet */
   [[4,oy+20,14,9],[6,oy+13,10,7],[22,oy+22,10,7]].forEach(([x,y,w,h])=>{r(x,y,w,h,'#a8804a');r(x,y,w,1,'#c8a06a');r(x+w/2-1|0,y,2,h,'#8a6438')});txt('TX',8,oy+23,'#5a3a1a',1);
   ell(30,oy+12,3,4,'#e86a2a',1);ell(30,oy+12,2,3,'#3a2a44',1);r(30,oy+16,1,7,'#2a2a34');
  }
@@ -10443,7 +10443,7 @@ function epPeople(t,extra){const L=(ep.ppl||[abi,hunter]).map(p=>({y:p.y,f:()=>p
 function epVillage(){setLoc('epvillage');mode='ep';epDress();ep.ppl=[abi,hunter,mumUK,dadUK];[mumUK,dadUK].forEach(p=>{p.sit=0;p.hold=null;p.kneel=0});
  at(mumUK,40,99,'d');at(dadUK,32,99,'d');at(abi,92,116,'l');at(hunter,102,120,'l');ep.mv=[abi,hunter,mumUK,dadUK];go(abi,[[54,112]],24);go(hunter,[[64,116]],24);
  after(.6,()=>say([{n:'',t:'A short drive later... the house Abigail grew up in.'},{n:'Abigail',t:'There it is! That’s my old bedroom window, right up there. And THAT driveway is where I first learned to hit a tennis ball.'},
-  {n:'Hunter',t:'Tiny Abigail. With a tiny racket.'},{n:'Abigail',t:'And a very serious face.'}],()=>waitTill(()=>abi.tx==null,()=>{abi.dir='l';hunter.dir='l';
+  {n:'Hunter',t:'Tiny Abigail. With a tiny racquet.'},{n:'Abigail',t:'And a very serious face.'}],()=>waitTill(()=>abi.tx==null,()=>{abi.dir='l';hunter.dir='l';
   say([{n:'Mum',t:'There they are! Oh, come HERE, you two!',anim:()=>{go(mumUK,[[44,112]],34);go(dadUK,[[38,106]],26)}},
    {n:'Mum',t:'We watched you get married on a laptop. Now let me hug you PROPERLY.',anim:()=>{waitTill(()=>mumUK.tx==null,()=>{mumUK.dir='r';for(let i=0;i<5;i++)after(i*.25,()=>burst(50,94,'#ff5f9e'));sfx('kiss')})}},
    {n:'Dad',t:'Welcome home, love. And welcome, Hunter.',anim:()=>{dadUK.dir='r'}},{n:'Mum',t:'The kettle’s on. PROPER tea.',anim:()=>{hunter.hold='mug';sfx('mug')}},
@@ -10552,7 +10552,7 @@ function epCoach(){setLoc('epcoach');mode='ep';wardGot('a_coach');epDress();Obje
  Object.assign(epP1,{top:OWG,collar:'#f4f4f8',skirt:'#f4f4f8',shoe:'#f4f4f8'});Object.assign(epP2,{top:'#f4f4f8',stripe:OWG,collar:OWG,skirt:OWG,shoe:'#f4f4f8'});
  at(abi,72,104,'l');at(epP1,34,52,'d');at(epP2,40,134,'u');ep.ppl=[abi,epP1,epP2];ep.mv=[];
  after(.8,()=>say([{n:'',t:'Meanwhile, Abigail went back to where her American adventure first began...'},{n:'',t:'...as a coach for the Owls University tennis team. The same team she once played on.'},
-  {n:'Abigail',t:'Racket in front of you! Move your feet! ...YES! That’s it!',anim:()=>sfx('blip')},{n:'Player',t:'Coach, were you this good when you played here?'},{n:'Abigail',t:'(smiling) Better.'},
+  {n:'Abigail',t:'Racquet in front of you! Move your feet! ...YES! That’s it!',anim:()=>sfx('blip')},{n:'Player',t:'Coach, were you this good when you played here?'},{n:'Abigail',t:'(smiling) Better.'},
   {n:'Abigail',t:'(Same courts. Other side of the net.)'}],()=>{abi.cap=0;fadeTo(epCrumpet)}))}
 function vEpCoach(t){
  // sky, trees, light poles
