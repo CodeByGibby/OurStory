@@ -250,7 +250,7 @@ img.em{height:1.12em;width:1.12em;vertical-align:-.22em;margin:0 .08em;image-ren
 <div id="g">
 <canvas id="c"></canvas>
 <canvas id="gfx"></canvas>
-<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.12</button></div>
+<div id="title" class="wait"><canvas id="logo" width="128" height="76" aria-label="Our Story"></canvas><p>created by<br>Hunter Hughes</p><p>for his loving wife</p><div id="btns"><button id="bPlay">&#9654;&nbsp;Play</button><div class="row"><button id="bNew" style="display:none">New game</button><button id="bAl" style="display:none">Photo album</button><button id="bCh" style="display:none">Chapters</button><button id="bMg" style="display:none">Minigames</button></div></div><p id="a2hs"></p><button id="bDbg" style="display:none">dev menu &middot; v1.36.13</button></div>
 <div id="gift"><canvas id="giftc" width="96" height="96"></canvas><p class="g1">For Abigail &#9829;</p><p class="g2" id="gtap" style="display:none">Turn your sound on &#128266;<br>then tap the present</p><div id="lockp"><p class="lq">Enter a very special day<br>to unlock your present</p><div class="wheels"><div class="wh" data-k="d"><span class="lb">DAY</span><button data-s="1">&#9650;</button><b class="v">1</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="m"><span class="lb">MONTH</span><button data-s="1">&#9650;</button><b class="v">JAN</b><button data-s="-1">&#9660;</button></div><div class="wh" data-k="y"><span class="lb">YEAR</span><button data-s="1">&#9650;</button><b class="v">2026</b><button data-s="-1">&#9660;</button></div></div><button id="unl">&#128274; Unlock</button><p class="lm" id="lmsg">&nbsp;</p></div></div>
 <button id="snd" aria-label="Pause"></button>
 <div id="pause"><h2>PAUSED</h2><label>Music <span id="vmL"></span><input id="vm" type="range" min="0" max="100"></label><label>Sound effects <span id="vsL"></span><input id="vs" type="range" min="0" max="100"></label><label>Ambient sounds <span id="vaL"></span><input id="va" type="range" min="0" max="100"></label><button id="pRes">Resume</button><button id="pOut">Outfits</button><button id="pHap" class="alt">Vibration: ON</button><button id="pTilt" class="alt">Tilt controls: ON</button><button id="pDev" class="alt">Dev mode: OFF</button><button id="pMenu" class="alt">Main menu</button></div>
@@ -4759,11 +4759,27 @@ function paintTry(){return phPaint(t=>{/* the same country club as the tryout: c
  r(27,44,1,4,'#2a2a34');r(27,42,1,2,'#c8c8d0');const P=[[27,35],[25,36],[29,36],[24,38],[30,38],[24,40],[30,40],[25,42],[29,42],[26,43],[28,43],[27,34]];r(25,37,5,5,'#e8eef4');P.forEach(([x,y])=>r(x,y,1,1,'#e86a8a'));r(26,36,3,1,'#e86a8a');r(26,43,3,1,'#e86a8a');r(27,46,2,2,abi.skin);
  disc(46,54,1,'#d8f040',1);r(45,53,1,1,'#fff');
  txt('STAFF',3,27,'#ffffff',1)})}
-function paintMrs(){return phPaint(t=>{for(let y=0;y<40;y++)r(0,y,60,1,`rgb(${20+y|0},${18+y*.6|0},${54+y*.8|0})`);for(let i=0;i<14;i++)r((i*23)%60,(i*11)%28,1,1,'#fff');disc(48,9,3,'#fff4d0',1);
- for(let i=0;i<9;i++){const h=6+(i*7)%9;r(i*7,40-h,6,h,'#1a1430');if(i%2)r(i*7+2,40-h+2,1,1,'#ffd86b');r(i*7+4,40-h+4,1,1,'#ffd86b')}
- r(0,40,60,20,'#3a2a3a');r(0,44,60,1,'#2a1a2a');for(let x=1;x<60;x+=4)r(x,44,1,10,'#1a1220');r(0,44,60,1,'#4a3a4a');
- const g={gown:3,gc:'#fbfbff',top:'#fbfbff',veil:0,hold:null,leo:0,skirt:0};phPose(abi,25,55,'d',g);phPose(hunter,35,55,'d',{...TUX,hold:'phone'});
- heart(28,26,'#ff5f9e',1);txt('MR+MRS',6,3,'#ffd86b',1)})}
+function paintMrs(){return phPaint(t=>{/* the same view as the balcony: the church on the left, Main Street running off on the right */
+ for(let y=0;y<44;y+=2){const k=y/44;r(0,y,60,2,`rgb(${Math.round(12+k*44)},${Math.round(12+k*22)},${Math.round(40+k*46)})`)}
+ [[2,6],[17,3],[23,9],[28,4],[31,15],[27,19],[45,12],[52,17],[57,11],[20,14],[36,22],[1,17]].forEach(([x,y],i)=>r(x,y,1,1,i%4?'#fff':'#ffe8b0'));disc(40,14,3,'#fff6d8',1);r(39,13,2,1,'#e8e0c0');
+ for(let x=0;x<60;x++)r(x,28-((x*13)%3),1,20,'#171630');
+ /* street, sidewalks, shopfronts */
+ const V=50,H0=27;for(let y=H0;y<46;y++){const k=(y-H0)/18,w=Math.round(6*k),q=Math.round(8.5*k);r(V-q,y,q*2+1,1,'#5a5468');r(V-w,y,w*2+1,1,'#2e2c3c');if(y>H0+3&&y%4<2)r(V,y,1,1,'#c8a040')}
+ [[-1,'#54424c','#76606a'],[1,'#6e4038','#8e5c4c']].forEach(([sd,c,hi])=>{for(let d=2;d<=9;d++){const x=V+sd*d,k=d/8.5,by=Math.round(H0+18*k),h=Math.round(20*k);r(x,by-h,1,h,c);r(x,by-h,1,1,hi);r(x,by-Math.max(1,Math.round(4*k)),1,Math.max(1,Math.round(4*k)),d%3?'#ffcf80':c);if(d%2&&d>3){r(x,by-Math.round(9*k),1,2,'#ffd890');r(x,by-Math.round(14*k),1,2,d%3?'#ffd890':'#2a2740')}}});
+ [[47,34],[54,34],[45,39],[56,39]].forEach(([x,y])=>{r(x,y-3,1,4,'#16141f');r(x,y-4,1,1,'#fff0c0')});r(48,35,1,1,'#fff6d0');r(46,35,1,1,'#fff6d0');r(52,32,1,1,'#ff4a3a');
+ /* church: steeple, gable, rose window, stained glass, open doors */
+ const st='#a89a86',hi='#c8baa2',dk='#5e5248';r(6,2,1,5,'#ffe8b0');r(5,3,3,1,'#ffe8b0');for(let y=7;y<17;y++){const w=Math.round((y-7)*.36);r(6-w,y,w*2+1,1,'#3a3448');r(6-w,y,1,1,'#5a5270')}
+ for(let y=16;y<25;y++){const w=y-16;r(18-w,y,w*2+1,1,st);r(18-w,y,1,1,hi);r(18+w,y,1,1,dk)}r(10,25,17,20,st);r(26,25,1,20,dk);
+ r(2,18,9,27,st);r(2,18,1,27,hi);r(10,18,1,27,dk);r(1,17,11,1,hi);r(1,26,11,1,hi);r(4,20,5,5,dk);r(5,20,3,5,'#ffd890');r(6,20,1,5,'#c89a58');
+ r(5,30,3,8,dk);['#3a6ac8','#c83a3a','#e0b84a','#3aa86a'].forEach((c,i)=>r(5,30+i*2,3,2,c));
+ disc(18,24,3,dk,1);disc(18,24,2,'#3a4a9a',1);r(17,24,3,1,'#e0b84a');r(18,23,1,3,'#e0b84a');r(18,24,1,1,'#fff6d8');[[17,23],[19,25]].forEach(([x,y])=>r(x,y,1,1,'#c83a3a'));[[19,23],[17,25]].forEach(([x,y])=>r(x,y,1,1,'#3aa86a'));
+ r(12,32,2,7,dk);r(12,32,2,2,'#9a4ac8');r(12,35,2,2,'#e0b84a');r(12,37,2,2,'#3a6ac8');r(16,32,6,13,hi);r(17,33,4,12,'#ffe8b0');[[15,32],[17,30],[20,30],[22,32]].forEach(([x,y],i)=>r(x,y,2,2,i%2?'#ff7eb6':'#ff9ccb'));
+ cx.globalCompositeOperation='lighter';disc(18,24,5,'#8a9aff',.08);disc(6,22,4,'#ffd890',.12);cx.globalCompositeOperation='source-over';
+ /* the balcony: railing, floor, flowers */
+ r(0,45,60,8,'#2e2c3c');r(0,44,60,1,'#4a4a56');r(0,45,60,1,'#1a1a22');for(let x=2;x<60;x+=4)r(x,46,1,7,'#1a1a22');r(0,52,60,1,'#1a1a22');r(0,53,60,7,'#4e4052');for(let x=0;x<60;x+=8)r(x+((x/8)%2),56,4,2,'#5a4a60');
+ r(0,48,5,7,'#7a4a3a');r(0,48,5,1,'#9a6a4a');disc(2,45,3,'#2e5a36',1);r(1,43,2,2,'#ff9ccb');r(3,45,2,2,'#ffffff');
+ const g={gown:3,gc:'#fbfbff',top:'#fbfbff',veil:0,hold:null,leo:0,skirt:0};phPose(abi,29,57,'d',g);phPose(hunter,39,57,'d',{...TUX,hold:'phone'});
+ heart(32,28,'#ff5f9e',1);txt('MR+MRS',34,3,'#ffd86b',1)})}
 const PASK={
  coop:{q:{n:'Morgan',t:'Wait! You two HAVE to get a picture of tonight.'},y:'Dance floor selfie!',no:'Nah, let’s just remember it.',who:()=>[],img:paintCoop,aft:[{n:'Morgan',t:'(cackling) You’re welcome for the photobomb.'}]},
  official:{q:{n:'Abigail',t:'Wait. Can we take a picture? I want to remember this exact moment.'},y:'Couch selfie',no:'Just stay like this.',who:()=>[],
