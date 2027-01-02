@@ -175,7 +175,7 @@ let SL=0;
 const IN={down:0,x0:0,y0:0,x:0,y:0,t0:0,sw:0,id:null};
 function go(s){if(scr&&scr.exit)scr.exit();scr=s;IN.down=0;ui.innerHTML='';size();if(s.enter)s.enter();if(s.ui)s.ui();devButton()}
 function frame(ts){if(!on)return;let dt=(ts-lastTs)/1000||0;lastTs=ts;dt=Math.min(dt,.05);size();saveT+=dt;if(saveT>.5){saveT=0;try{autosave()}catch(e){}}
- try{devTick(dt,d=>{tm+=d;if(scr&&scr.upd)scr.upd(d)});withCx(bg,()=>{r(0,0,BW,BH,'#0e0828');if(scr&&scr.draw)scr.draw(tm);devOverlay()})}catch(e){console.error(e)}
+ try{devTick(dt,d=>{tm+=d;if(scr&&scr.upd)scr.upd(d)});withCx(bg,()=>{r(0,0,BW,BH,'#0e0828');if(scr&&scr.draw)scr.draw(tm);talkEnd();devOverlay()})}catch(e){console.error(e)}
  const w=WD?BW*Math.max(2,Math.round(VW*DS/BW)):BW*(typeof DS!=='undefined'?DS:4);if(dcv.width!==w||dcv.height!==BH*w/BW){dcv.width=w;dcv.height=BH*w/BW}dctx.imageSmoothingEnabled=false;dctx.drawImage(buf,0,0,dcv.width,dcv.height);
  try{if(typeof AU!=='undefined'){AU.want=mus()}}catch(e){}requestAnimationFrame(frame)}
 let MUS='crzHub';function mus(){return MUS}
@@ -496,7 +496,7 @@ function ppl(k,x,y,t,dir,walk){try{if(!PEO[k]){const base={buzz:['morgan',{n:'Bu
   fan2:['hunter',{n:'Superfan',skin:'#8a5a3a',hair:'#1a1a1a',hl:0,eye:'#2a2a2a',top:'#f08a2a',stripe:'#f08a2a',collar:'#f08a2a',pants:'#3a4a6b',shoe:'#1a1a1a',cap:'#f08a2a'}],
   fan3:['abi',{n:'Superfan',skin:'#f6d2b0',hair:'#c0502a',hl:2,eye:'#3a7a5a',top:'#f08a2a',skirt:'#3a4a6b',pants:'#3a4a6b',shoe:'#fff6e0'}],
   hunter:['hunter',{}],abi:['abi',{}]}[k]||['hunter',{n:k,top:k.startsWith('#')?k:'#5a7a4a',stripe:k.startsWith('#')?k:'#5a7a4a',collar:'#fff6e0',hair:'#3a2a1a',skin:'#e8c0a0',pants:'#3a3a4a'}];PEO[k]=mk(base[0],x,y,base[1])}
- const p=PEO[k];p.x=x;p.y=y;p.dir=dir||'d';p.moving=!!walk;p.hold=null;p.sit=0;p.tag=0;person(p,t)}catch(e){r(x-3,y-18,6,18,'#888')}}
+ talkAt(PNM[k]||k,x,y);const p=PEO[k];p.x=x;p.y=y;p.dir=dir||'d';p.moving=!!walk;p.hold=null;p.sit=0;p.tag=0;person(p,t)}catch(e){r(x-3,y-18,6,18,'#888')}}
 
 /* pixel icons for menus: drawn once, cached as data URLs */
 const ICN={};
@@ -1297,7 +1297,7 @@ function borrow(name,t,lt,pre){const Wd=window,sv={corgi:Wd.corgi,crumpet:Wd.cru
  try{if(pre&&pre.before)pre.before();Wd[name](t);if(lt){loc=lt;try{ltDraw(t,0)}catch(e){}}}catch(e){console.warn('borrow',name,e)}
  finally{loc=L0;Object.assign(Wd,sv);if(E)Object.assign(E,es);if(pre&&pre.after)pre.after()}}
 /* the game's corgi at story scale, recoloured for rivals, with gear on top */
-function gcorgi(x,y,o){const C=typeof o.c==='string'?COATS[o.c]:o.c,t=o.t||0,run=o.st==='run';x=Math.round(x);y=Math.round(y)-(o.jy|0);
+function gcorgi(x,y,o){if(TK.box){talkAt(o.c==='red'?'Donut':'@'+o.c,x,y)}const C=typeof o.c==='string'?COATS[o.c]:o.c,t=o.t||0,run=o.st==='run';x=Math.round(x);y=Math.round(y)-(o.jy|0);
  const N='#2a1a1a',W2=C.w,FL=sh(W2,.94);ell(x,y+(o.jy|0),8,1,'#000',.18);cx.save();if(o.dir==='l'){cx.translate(2*x+1,0);cx.scale(-1,1)}
  if(o.st==='sit'){r(x-4,y-7,7,7,C.b);r(x-5,y-5,1,5,C.b);r(x+3,y-6,1,5,C.b);r(x-4,y-7,7,1,C.l);if(C.k)r(x-4,y-7,5,2,C.k);r(x,y-6,3,5,W2);r(x,y-1,1,1,W2);r(x+2,y-1,1,1,W2);r(x-6,y-2,3,2,C.b);r(x-7,y-3,1,2,W2);
   r(x-1,y-12,6,5,C.b);r(x-1,y-12,6,1,C.l);r(x+1,y-12,1,3,W2);r(x+2,y-9,3,2,W2);r(x+5,y-9,1,1,N);r(x+3,y-11,1,1,N);if(o.tongue)r(x+3,y-7,1,1,'#ff7e9e');
@@ -1354,7 +1354,7 @@ function gear2(x,y,g,pose,run){if(!g)return;const sit=pose==='sit',lie=pose==='l
  else if(h==='crown'){r(hx,ty,5,2,'#ffd86b');r(hx,ty-1,1,1,'#ffd86b');r(hx+2,ty-2,1,2,'#ffd86b');r(hx+4,ty-1,1,1,'#ffd86b');r(hx+2,ty+1,1,1,'#d8352f')}
  else if(h==='cap'){r(hx,ty+1,5,2,'#2a6ad8');r(hx+4,ty+2,3,1,'#1e4aa8')}}
 /* Coach Gus at story scale */
-function gus2(x,y,t,dir,talk){x=Math.round(x);y=Math.round(y);ell(x,y,11,1,'#000',.2);cx.save();if(dir==='l'){cx.translate(2*x+1,0);cx.scale(-1,1)}
+function gus2(x,y,t,dir,talk){talkAt('Coach Gus',x,y);x=Math.round(x);y=Math.round(y);ell(x,y,11,1,'#000',.2);cx.save();if(dir==='l'){cx.translate(2*x+1,0);cx.scale(-1,1)}
  const B='#a8682e',K='#2a2026',Wt='#f6efe2',E='#6a3e1c',N='#2a1a1a',bob=talk?Math.floor(t*8)%2:0,wag=Math.floor(t*3)%2;
  r(x-8,y-2,2,2,Wt);r(x-5,y-2,2,2,sh(Wt,.94));r(x+4,y-2,2,2,sh(Wt,.94));r(x+7,y-2,2,2,Wt);
  r(x-9,y-7,18,5,B);r(x-9,y-7,18,1,sh(B,1.12));r(x-7,y-7,12,2,K);r(x-6,y-3,13,1,Wt);r(x+6,y-6,3,4,Wt);r(x-11,y-9-wag,2,3,B);r(x-11,y-10-wag,2,1,Wt);
@@ -1362,9 +1362,14 @@ function gus2(x,y,t,dir,talk){x=Math.round(x);y=Math.round(y);ell(x,y,11,1,'#000
  r(hx-1,hy+1,2,9,E);r(hx,hy+9,1,1,E);r(hx-1,hy-2,6,2,'#d8352f');r(hx+5,hy-1,3,1,'#a02a2a');r(hx+1,hy-2,2,1,'#fff6e0');
  r(hx+2,hy+6,1,2,'#3a3a4a');r(hx+1,hy+8,2,1,'#ffd86b');cx.restore()}
 /* our two people, sitting or standing, without disturbing the story's own copies */
-function p2(k,x,y,t,dir,sit,walk){const p=k==='abi'?abi:k==='hunter'?hunter:null;if(!p){ppl(k,x,y,t,dir,walk);return}
+function p2(k,x,y,t,dir,sit,walk){const p=k==='abi'?abi:k==='hunter'?hunter:null;if(!p){ppl(k,x,y,t,dir,walk);return}talkAt(PNM[k],x,y);
  const keep=['x','y','dir','sit','sitF','hold','moving','tx','ty','reach','tag'].reduce((o,q)=>(o[q]=p[q],o),{});Object.assign(p,{x,y,dir:dir||'d',sit:sit?1:0,sitF:sit?1:0,hold:null,moving:!!walk,tx:null,ty:null,reach:null,tag:0});
  try{person(p,t)}finally{Object.assign(p,keep)}}
+/* the speech box points at whoever is talking: everybody drawn says who they are and where; the lowest match wins */
+const PNM={buzz:'Buzz',viv:'Vivian',pup:'Pup-Cup Lady',vet:'Vet',nigel:'Sir Nigel Pomfrey',baron:'Baron von Snoot',fan1:'Superfan',fan2:'Superfan',fan3:'Superfan',abi:'Abigail',hunter:'Hunter'},TK={n:'',k:null,box:null,at:null};
+const talkOf=n=>{const b=Object.values(BOSS).find(q=>q.h===n);return b&&!Object.values(PNM).includes(n)?b.hc:n==='Sir Nigel'?'Sir Nigel Pomfrey':n};
+function talkAt(n,x,y){if(!TK.box||n!==TK.k||cx!==bg)return;const M=cx.getTransform(),X=M.a*x+M.e,Y=M.d*y+M.f;if(!TK.at||Y>TK.at[1])TK.at=[X,Y]}
+function talkEnd(){const b=TK.box;if(!b)return;if(!b.isConnected){TK.box=null;return}const a=TK.at;TK.at=null;if(a)tailAt(b,a[0]/BW,a[1]/BH,20/BH);else tailAt(b,-9)}
 const ppl2=(k,x,y,t,dir)=>p2(k,x,y,t,dir,0);
 
 /* ---- rooms ---- */
@@ -1875,7 +1880,7 @@ function estSign(x,y,kind,a){if(a===0)return;cx.globalAlpha=a==null?1:a;const C=
  if(kind){ptxt('DONUT PARK',x,y-17,'#ffd86b',1,'c');ptxt('ALL DOGS',x,y-10,C.t,1,'c');ptxt('WELCOME',x,y-4,C.t,1,'c');heart(x-22,y-19,'#ff7eb6')}
  else{ptxt('COMING SOON',x,y-18,C.t,1,'c');ptxt('FLUFFINGTON',x,y-11,'#a02a3a',1,'c');ptxt('ESTATES',x,y-5,C.t,1,'c')}cx.globalAlpha=1}
 /* the limo again, with the Baron in the back window and his hat through the sunroof */
-function baronLimo(x,y,o,t){limo(x,y,o);x=Math.round(x);y=Math.round(y);const wx=o.dir==='l'?x+5:x-5;
+function baronLimo(x,y,o,t){talkAt('Baron von Snoot',x+(o.dir==='l'?5:-5),y);limo(x,y,o);x=Math.round(x);y=Math.round(y);const wx=o.dir==='l'?x+5:x-5;
  r(wx-2,y-15,5,4,'#f4dcc8');r(wx-2,y-12,5,1,'#d8d4cc');r(wx+(o.dir==='l'?-1:1),y-14,1,1,'#2a1a2a');r(wx-1,y-15,3,1,'#2a1a2a');tophat(wx,y-17)}
 function cash(x,y,u){r(x-7,y,14,7,'#3a2a20');r(x-6,y+1,12,5,'#2a6a3a');for(let i=0;i<3;i++){r(x-6+i*4,y+1,3,5,'#3a8a4a');r(x-6+i*4,y+3,3,1,'#8be28b')}glint(x+4,y,u)}
 
@@ -2013,7 +2018,7 @@ function parkEnd(){MUS='sunset';let splat=0;const K=cutScr((C,u,t)=>venueCut('pa
   /* the Baron: limo, the hat, the mud */
   ell(64,184,12,3,'#5a3a1a',.95);r(56,183,16,1,'#6a4a2a');r(60,185,6,1,'#4a2a10');
   /* the limo parks half off the right edge, waits, then leaves without him */
-  const lx=b===3?tw(124+E0(),90,u,1.2):b===4?tw(90,130+E0(),u,1.8,.5):400;if(lx<120+E0())L.push({y:178,f:()=>limo(lx,178,{dir:b===4?'r':'l',spin:(b===3&&u<1.2)||(b===4&&u>.5)?(b===4?u:-u)*14:0,door:b===3&&u>1.1&&u<2?1:0})});
+  const lx=b===3?tw(124+E0(),90,u,1.2):b===4?tw(90,130+E0(),u,1.8,.5):400;if(lx<120+E0())L.push({y:178,f:()=>{if(b===3)talkAt('Baron von Snoot',Math.min(lx-18,76),178);limo(lx,178,{dir:b===4?'r':'l',spin:(b===3&&u<1.2)||(b===4&&u>.5)?(b===4?u:-u)*14:0,door:b===3&&u>1.1&&u<2?1:0})}});
   if(b===3){const bx=u<1.5?78:u<2.1?tw(78,60,u,.6,1.5):tw(60,64,u,.5,2.1),hx=u<1.6?bx:Math.min(72,bx+(u-1.6)*24),hy=u<1.6?165:165-Math.sin(Math.min(1,(u-1.6)/1.2)*Math.PI)*14+(u>2.8?16:0);
    if(u>1.15){const fall=u>2.6?ez((u-2.6)/.4):0;L.push({y:184,f:()=>{cx.globalAlpha=clamp((u-1.15)/.3,0,1);cx.save();cx.translate(Math.round(bx),184);cx.rotate(-fall*Math.PI/2);cx.translate(-Math.round(bx),-184);baron(bx,184,t,bx>63&&u<2.1?'l':'r',u>1.5&&u<2.6,{nohat:u>1.6,mad:1});cx.restore();cx.globalAlpha=1;
      if(fall>=1){r(Math.round(bx)-10,180,20,4,'#5a3a1a');for(let i=0;i<6;i++)r(Math.round(bx)-8+i*3,177+(i%2),2,2,'#6a4a2a')}}})}
@@ -2703,7 +2708,7 @@ function afterAny(){hub();checkGifts()}
 function talk(lines,then,scene){if(scene)go(sceneScr(scene));let i=-1,typ=null,full='';
  const cat=el('<div style="position:absolute;inset:0"></div>'),box=el('<div class="dlg fadein"><div class="nm"></div><div class="tx"></div><div class="chs"></div><span class="nx">&#9660;</span></div>');ui.appendChild(cat);ui.appendChild(box);
  const nm=box.querySelector('.nm'),tx=box.querySelector('.tx'),chs=box.querySelector('.chs'),nx=box.querySelector('.nx');
- function show(){const L=lines[i];if(L.a)L.a();nm.textContent=L.n||'';nm.style.color=NC2[L.n]||(L.n?'#e0468c':'#8a7aa8');nm.style.display=L.n?'':'none';full=L.t;tx.textContent='';chs.innerHTML='';nx.style.display='none';let k=0;
+ function show(){const L=lines[i];if(L.a)L.a();TK.box=box;TK.at=null;{const d=Object.keys(BOSS).find(q=>BOSS[q].n===L.n);TK.k=d?'@'+BOSS[d].coat:talkOf(L.n||'')||'-'}nm.textContent=L.n||'';nm.style.color=NC2[L.n]||(L.n?'#e0468c':'#8a7aa8');nm.style.display=L.n?'':'none';full=L.t;tx.textContent='';chs.innerHTML='';nx.style.display='none';let k=0;
   clearInterval(typ);typ=setInterval(()=>{k++;if(document.hidden){k=full.length}tx.textContent=full.slice(0,k);if(k%2==0&&L.n)snd('blip');if(k>=full.length){clearInterval(typ);typ=null;done()}},22)}
  function done(){const L=lines[i];if(L.c){nx.style.display='none';L.c.forEach(c=>{const b=el('<button>'+c.l+'</button>');b.onclick=e=>{e.stopPropagation();snd('confirm');if(c.f)c.f();adv(1)};chs.appendChild(b)})}else nx.style.display=''}
  function adv(force){if(typ){clearInterval(typ);typ=null;tx.textContent=full;done();return}if(lines[i]&&lines[i].c&&!force)return;i++;if(i>=lines.length){clearInterval(typ);cat.remove();box.remove();if(then)then();return}snd('adv');show()}
@@ -2778,5 +2783,5 @@ function champPhoto(h){const w0=WD;WD=0;/* the album photo is always the upright
 const after2=(s2,f)=>setTimeout(f,s2*1000);
 try{C4CAP.crzchamp='WORLD CHAMPION'}catch(e){}
 /* ---------------- entry points ---------------- */
-return {get on(){return on},get wide(){return scr&&scr.wide?1:0},open,close,dev(){if(!on)open();setTimeout(devPanel,60)},mus,_S:()=>S,_go:go,_race:ev=>{mount();load();on=1;root.style.display='block';lastTs=performance.now();requestAnimationFrame(frame);go(raceScreen(ev))},_mg:k=>{mount();load();on=1;root.style.display='block';lastTs=performance.now();requestAnimationFrame(frame);go(mgShell(MGS[k]))},_dbg:{TIERD,BAL,BOSS,raceDoneT:raceDone,weekStory,startRace,cutFence,cutBuyout,cutOffer,cutPedigree,cutLeak,cutDognap,ending,parkEnd,ppl,p2,limo,venueDraw,venueFg,homeScene,TTM,VEN,gymUpgraded,fanMeet,gusStory,loungeOffer,panScout,planPick,panTT,panCup,panWardrobe,autoTrain,startRace,HUB:()=>HUB,hv:()=>HV.v,bw:()=>[BW,BH],cutPupCup,cutVivian,cutKibble,cutCouture,cutGus,cutInjury,cutRelay,cutChew,bossWalkout,preBoss,FUN,vignette,scr:()=>scr,livingRoom,tvClose,hubScene,venueScene,homeScene,gcorgi,gus2,at2,gymBg,equip2,rdog,gus,mkc,venueArt,venueDraw,venueFg,obsDraw,disDraw,gymArt,S:()=>S,save,hub,raceScreen,MGS,mgShell,go,talk,ending,promote}};
+return {at:talkAt,get on(){return on},get wide(){return scr&&scr.wide?1:0},open,close,dev(){if(!on)open();setTimeout(devPanel,60)},mus,_S:()=>S,_go:go,_race:ev=>{mount();load();on=1;root.style.display='block';lastTs=performance.now();requestAnimationFrame(frame);go(raceScreen(ev))},_mg:k=>{mount();load();on=1;root.style.display='block';lastTs=performance.now();requestAnimationFrame(frame);go(mgShell(MGS[k]))},_dbg:{TIERD,BAL,BOSS,raceDoneT:raceDone,weekStory,startRace,cutFence,cutBuyout,cutOffer,cutPedigree,cutLeak,cutDognap,ending,parkEnd,ppl,p2,limo,venueDraw,venueFg,homeScene,TTM,VEN,gymUpgraded,fanMeet,gusStory,loungeOffer,panScout,planPick,panTT,panCup,panWardrobe,autoTrain,startRace,HUB:()=>HUB,hv:()=>HV.v,bw:()=>[BW,BH],cutPupCup,cutVivian,cutKibble,cutCouture,cutGus,cutInjury,cutRelay,cutChew,bossWalkout,preBoss,FUN,vignette,scr:()=>scr,livingRoom,tvClose,hubScene,venueScene,homeScene,gcorgi,gus2,at2,gymBg,equip2,rdog,gus,mkc,venueArt,venueDraw,venueFg,obsDraw,disDraw,gymArt,S:()=>S,save,hub,raceScreen,MGS,mgShell,go,talk,ending,promote}};
 })();
